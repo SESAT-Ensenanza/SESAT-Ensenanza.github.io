@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soporte vital avanzado pediátrico y obstétrico · CV-OBL-013 B</title>
+<!-- CV-OBL-013 B Soporte vital avanzado pediátrico y obstétrico — Hospital Tonalá Centro, SESAT.
+     Archivo único (HTML + CSS + JavaScript), funciona sin servidor.
+     Para editar textos: constantes CURSO, MODULOS, EVALUACION y LISTA. -->
+<style>
+/* Cursos virtuales sencillos HTC-SESAT — estilos, fondo claro */
+:root {
+  color-scheme: light;
+  --azul: #1F4E79; --azul2: #2D6CA3; --turq: #14A3A6; --turq-cl: #E3F5F5;
+  --verde: #2E9D5B; --verde-cl: #E6F5EC; --rojo: #B83227; --rojo-cl: #FBEAE8;
+  --ambar-cl: #FFF5E0; --fondo: #F4F7FA; --borde: #D9E2EA; --texto: #1B2733; --tenue: #536373;
+}
+* { box-sizing: border-box; }
+html { font-size: 18px; background: var(--fondo); }
+body { margin: 0; background: var(--fondo); color: var(--texto); font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; line-height: 1.6; }
+button, input, select { font: inherit; color: inherit; }
+.oculto { display: none !important; }
+:focus-visible { outline: 3px solid var(--turq); outline-offset: 2px; }
+
+header.barra { background: #fff; border-bottom: 1px solid var(--borde); position: sticky; top: 0; z-index: 10; }
+.barra-in { max-width: 900px; margin: 0 auto; padding: .6rem 1rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.marca { font-weight: 800; color: var(--azul); line-height: 1.2; }
+.marca small { display: block; font-weight: 600; color: var(--tenue); font-size: .72rem; }
+.prog { flex: 1 1 200px; }
+.prog .t { font-size: .75rem; color: var(--tenue); font-weight: 600; }
+.pbar { height: 10px; background: #E5ECF2; border-radius: 99px; overflow: hidden; }
+.pbar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--turq), var(--verde)); transition: width .5s; }
+
+main { max-width: 900px; margin: 0 auto; padding: 1.4rem 1rem 3rem; }
+.card { background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 1.5rem; box-shadow: 0 2px 10px rgba(16,42,67,.06); }
+.card + .card { margin-top: 1rem; }
+h1, h2, h3 { color: var(--azul); line-height: 1.25; margin: 0 0 .6rem; }
+h1 { font-size: 1.9rem; } h2 { font-size: 1.4rem; } h3 { font-size: 1.12rem; }
+p { margin: 0 0 .8rem; }
+.kicker { text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; font-weight: 800; color: var(--turq); margin-bottom: .2rem; }
+.tenue { color: var(--tenue); }
+ul.lst { margin: 0 0 .9rem; padding-left: 1.3rem; } ul.lst li { margin-bottom: .4rem; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border: 0; border-radius: 12px; padding: .75rem 1.3rem; font-weight: 700; cursor: pointer; min-height: 48px; font-size: 1rem; }
+.btn-p { background: var(--azul); color: #fff; } .btn-p:hover { background: #183F63; }
+.btn-s { background: #fff; color: var(--azul); border: 2px solid var(--azul); } .btn-s:hover { background: var(--fondo); }
+.btn-v { background: var(--verde); color: #fff; }
+.btn-x { background: #fff; color: var(--rojo); border: 2px solid #E7B5AF; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.acc { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 1.2rem; align-items: center; }
+.acc .der { margin-left: auto; }
+
+label { display: block; font-weight: 700; color: var(--azul); margin: .7rem 0 .3rem; }
+input[type=text], select { width: 100%; border: 2px solid var(--borde); border-radius: 10px; padding: .7rem .85rem; background: #fff; color: var(--texto); -webkit-text-fill-color: var(--texto); }
+input[type=text]:focus, select:focus { border-color: var(--turq); outline: none; }
+input::placeholder { color: #8A99A8; -webkit-text-fill-color: #8A99A8; }
+.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.aviso { font-size: .85rem; color: var(--tenue); margin-top: .5rem; }
+.error { color: var(--rojo); font-weight: 600; font-size: .9rem; min-height: 1.2rem; margin-top: .4rem; }
+
+.mods { display: grid; gap: .8rem; }
+.mod { display: flex; gap: 1rem; align-items: center; background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 1rem 1.1rem; }
+.mod .n { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 1.2rem; background: var(--turq-cl); color: #0E5A6B; flex: none; }
+.mod.hecho .n { background: var(--verde); color: #fff; }
+.mod.bloq { opacity: .6; }
+.mod .info { flex: 1; min-width: 0; }
+.mod .info b { display: block; color: var(--azul); font-size: 1.05rem; }
+.mod .info small { color: var(--tenue); }
+.estado { display: inline-block; font-size: .78rem; font-weight: 700; border-radius: 99px; padding: .1rem .6rem; margin-top: .2rem; }
+.e-ok { background: var(--verde-cl); color: #1E6B3E; } .e-cur { background: var(--ambar-cl); color: #7A4F0E; } .e-no { background: #EEF1F4; color: #5B6B7A; }
+
+.paso { font-size: .85rem; color: var(--tenue); font-weight: 600; }
+table.t { width: 100%; border-collapse: collapse; margin: .2rem 0 1rem; font-size: .95rem; }
+table.t th { background: var(--azul); color: #fff; text-align: left; padding: .5rem .7rem; }
+table.t td { padding: .5rem .7rem; border-bottom: 1px solid var(--borde); vertical-align: top; }
+table.t tr:nth-child(even) td { background: #F8FAFC; }
+.nota, .alerta, .pend { border-radius: 10px; padding: .8rem 1rem; margin: .4rem 0 1rem; border-left: 5px solid; }
+.nota { background: var(--turq-cl); border-color: var(--turq); }
+.alerta { background: var(--rojo-cl); border-color: var(--rojo); }
+.pend { background: var(--ambar-cl); border-color: #D69E2E; font-size: .9rem; }
+.pend b:first-child { color: #7A4F0E; }
+
+.preg { font-size: 1.12rem; font-weight: 700; margin-bottom: .9rem; }
+.ops { display: grid; gap: .6rem; }
+.op { text-align: left; display: flex; gap: .7rem; align-items: flex-start; background: #fff; border: 2px solid var(--borde); border-radius: 12px; padding: .75rem .9rem; cursor: pointer; min-height: 50px; }
+.op:hover:not([disabled]) { border-color: var(--turq); }
+.op .l { width: 28px; height: 28px; border-radius: 7px; background: var(--fondo); color: var(--azul); display: grid; place-items: center; font-weight: 800; flex: none; font-size: .88rem; }
+.op.sel { border-color: var(--azul); background: #F1F6FB; } .op.sel .l { background: var(--azul); color: #fff; }
+.op.bien { border-color: var(--verde); background: var(--verde-cl); } .op.bien .l { background: var(--verde); color: #fff; }
+.op.mal { border-color: var(--rojo); background: var(--rojo-cl); } .op.mal .l { background: var(--rojo); color: #fff; }
+.op[disabled] { cursor: default; }
+.fb { margin-top: 1rem; border-radius: 12px; padding: .9rem 1rem; }
+.fb.ok { background: var(--verde-cl); color: #1E5233; } .fb.no { background: var(--rojo-cl); color: #6E1F17; }
+.evq { border-top: 1px solid var(--borde); padding-top: 1.1rem; margin-top: 1.1rem; }
+.evq:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+.resultado { text-align: center; padding: 1rem 0; }
+.resultado .cal { font-size: 3rem; font-weight: 800; line-height: 1; }
+.cal.ok { color: var(--verde); } .cal.no { color: var(--rojo); }
+
+ol.pasos { counter-reset: p; list-style: none; margin: 0 0 1rem; padding: 0; }
+ol.pasos li { counter-increment: p; position: relative; padding: .55rem .7rem .55rem 3rem; border-bottom: 1px solid var(--borde); }
+ol.pasos li::before { content: counter(p); position: absolute; left: .4rem; top: .45rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--turq-cl); color: #0E5A6B; font-weight: 800; display: grid; place-items: center; font-size: .9rem; }
+.reloj { display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; background: #F1F6FB; border: 2px dashed #9DB8D3; border-radius: 12px; padding: .9rem 1rem; margin: .4rem 0 1rem; }
+.reloj > div:first-child { flex: 1 1 260px; font-size: .95rem; }
+.reloj-c { display: flex; align-items: center; gap: .8rem; }
+.reloj .seg { font-size: 1.8rem; font-weight: 800; color: var(--azul); min-width: 4.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.reloj.corre { border-color: var(--turq); background: var(--turq-cl); }
+.reloj.fin { border-color: var(--verde); background: var(--verde-cl); } .reloj.fin .seg { color: var(--verde); font-size: 1.3rem; }
+
+/* constancia */
+.comp h1 { font-size: 1.5rem; text-align: center; }
+.comp .inst { text-align: center; color: var(--tenue); margin-bottom: 1rem; }
+.chk { display: flex; gap: .6rem; align-items: flex-start; padding: .3rem 0; border-bottom: 1px dashed var(--borde); font-size: .95rem; }
+.chk .c { width: 18px; height: 18px; border: 2px solid #7F8C99; border-radius: 4px; flex: none; margin-top: .2rem; }
+.firmas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 2.5rem; text-align: center; font-size: .85rem; }
+.firmas div { border-top: 1px solid #555; padding-top: .3rem; }
+
+footer { text-align: center; color: var(--tenue); font-size: .8rem; padding: 1rem; }
+.toast { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); background: var(--azul); color: #fff; padding: .7rem 1.1rem; border-radius: 10px; z-index: 30; box-shadow: 0 6px 20px rgba(0,0,0,.18); max-width: 90vw; }
+.velo { position: fixed; inset: 0; background: rgba(16,32,48,.45); display: grid; place-items: center; padding: 1rem; z-index: 40; }
+.modal { background: #fff; border-radius: 14px; padding: 1.4rem; max-width: 520px; width: 100%; }
+
+@media (max-width: 640px) {
+  html { font-size: 17px; }
+  .card { padding: 1.1rem; }
+  .campos { grid-template-columns: 1fr; }
+  .acc .btn { flex: 1 1 auto; } .acc .der { margin-left: 0; }
+  h1 { font-size: 1.55rem; }
+  .firmas { grid-template-columns: 1fr; gap: 2rem; }
+  table.t { font-size: .88rem; }
+  table.t td { overflow-wrap: anywhere; }
+  table.t3 thead { display: none; }
+  table.t3, table.t3 tbody, table.t3 tr, table.t3 td { display: block; width: 100%; }
+  table.t3 tr { border: 1px solid var(--borde); border-radius: 10px; margin-bottom: .7rem; overflow: hidden; }
+  table.t3 td { border-bottom: 1px solid var(--borde); background: #fff !important; }
+  table.t3 td:first-child { background: #F1F6FB !important; }
+  table.t3 td:last-child { border-bottom: 0; }
+  table.t3 td:not(:first-child)::before { content: attr(data-h); display: block; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--tenue); }
+}
+@media print {
+  html, body { background: #fff; font-size: 11pt; }
+  header.barra, footer, .no-imp, .toast, .reloj { display: none !important; }
+  main { padding: 0; max-width: none; }
+  .card { border: 0; box-shadow: none; padding: 0; }
+  table.t th { background: #1F4E79 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { margin: 12mm; }
+  .comp h1 { font-size: 1.3rem; margin-bottom: .2rem; } .comp .inst { margin-bottom: .3rem; }
+  .comp table.t { margin-bottom: .5rem; font-size: 9.5pt; } .comp table.t th, .comp table.t td { padding: .22rem .5rem; }
+  .comp h3 { margin: .4rem 0 .2rem; font-size: 10.5pt; } .chk { padding: .12rem 0; font-size: 9.5pt; }
+  .firmas { margin-top: 1.6rem; } .comp > p.tenue { margin-top: .6rem !important; }
+}
+
+</style>
+</head>
+<body>
+<header class="barra oculto" id="barra"><div class="barra-in">
+  <div class="marca">Soporte vital avanzado pediátrico y obstétrico<small>CV-OBL-013 B · Hospital Tonalá Centro, SESAT</small></div>
+  <div class="prog"><div class="t" id="ptxt"></div><div class="pbar" role="progressbar" aria-label="Avance del curso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="pbar"></span></div></div>
+</div></header>
+<main id="app"></main>
+<input type="file" id="archivo" accept=".json,application/json" hidden>
+<footer>HTC-SESAT-ENS-CV-OBL-013-V2 · Jefatura de Enseñanza e Investigación · Hospital Tonalá Centro, SESAT</footer>
+<script>
+/* ==========================================================================
+   CONTENIDO — CV-OBL-013 Soporte vital avanzado · COMPONENTE B
+   Pediátrico, obstétrico y emergencias tiempo-dependientes (SCA y EVC).
+   El curso CV-OBL-013 V2 se integra por: componente A (simulador «ACLS básico»,
+   adulto, HTC-SESAT-ENS-CV-OBL-013-V1), componente B (este archivo) y
+   componente C (evaluación práctica por simulación y simulacro anual).
+   Fuentes: Consejo de Salubridad General, Manual de hospitales (MOCEBPASS)
+   v. 19.03.26, Estándar 13/38 (indispensable) y 27/31; NOM-007-SSA2-2016;
+   Lineamiento técnico «Triage obstétrico, Código Mater y Equipo de Respuesta
+   Inmediata Obstétrica» (Secretaría de Salud); GPC IMSS-020 (preeclampsia);
+   American Heart Association, Guías 2025: Parte 8 (SVA pediátrico) y
+   Parte 10 (circunstancias especiales: paro en el embarazo).
+   Fuente única para el curso HTML y para el documento de sustento (.docx).
+   Preguntas: la PRIMERA opción es la correcta (el curso las baraja al mostrarlas).
+   Casos: todos ficticios.
+   ========================================================================== */
+const CURSO = {
+  clave: "HTC-SESAT-ENS-CV-OBL-013-V2",
+  corta: "CV-OBL-013 B",
+  titulo: "Soporte vital avanzado pediátrico y obstétrico",
+  subtitulo: "Componente B del curso de soporte vital avanzado: niño grave, choque y paro pediátrico; emergencias hipertensivas del embarazo, hemorragia obstétrica y paro materno; síndrome coronario agudo y evento vascular cerebral",
+  institucion: "Hospital Tonalá Centro, SESAT · Jefatura de Enseñanza e Investigación",
+  duracion: "1 h 20 min en línea + simulación",
+  aprobacion: 80,
+  tipo: "Componente B del curso mixto obligatorio de soporte vital avanzado para el personal clínico de áreas críticas",
+  presentacion: "El soporte vital avanzado no es igual para todos los pacientes. Un niño se deteriora por causas distintas que un adulto, y una mujer embarazada tiene riesgos y prioridades propios. Este componente completa el simulador de ACLS del adulto (componente A) con lo que exige el Consejo de Salubridad General para la población **pediátrica y obstétrica**, más el reconocimiento oportuno del **síndrome coronario agudo** y del **evento vascular cerebral**. Es obligatorio para el **personal clínico de áreas críticas** y se acredita junto con el componente A y una **evaluación práctica por simulación** (componente C). Sigue las Guías 2025 de la American Heart Association y la normativa mexicana; **no otorga credenciales PALS ni ACLS**.",
+  guardado: "sva_CV-OBL-013_v2",
+  appId: "SVA_CV-OBL-013B",
+  archivo: "SVA_B",
+  constancia: "Constancia de acreditación · SVA pediátrico y obstétrico (componente B)",
+  vigenciaMeses: 12,
+  vigenciaNota: "con los componentes A y C acreditados",
+  firmas: ["Trabajador(a)", "Instructor(a) de SVA", "Jefatura de Enseñanza e Investigación"],
+  notaConstancia: "Componente B de HTC-SESAT-ENS-CV-OBL-013-V2; válida solo con los componentes A y C. Constancia institucional; no es certificación ni credencial PALS o ACLS.",
+};
+
+const MODULOS = [
+  /* ------------------------------------------------------------------ 1 */
+  { id: 1, titulo: "El niño grave y las emergencias respiratorias", min: 14,
+    objetivo: "Evaluar de forma sistemática al niño grave, clasificar las emergencias respiratorias y aplicar las intervenciones iniciales de oxigenación y ventilación, incluido el manejo del paro respiratorio.",
+    paginas: [
+      { t: "Por qué el niño es distinto", b: [
+        ["p", "En los niños, el paro cardiaco casi nunca es súbito: suele ser el **final de una insuficiencia respiratoria o de un choque no tratados**. Por eso el soporte vital avanzado pediátrico se centra en **reconocer y tratar el deterioro antes del paro**."],
+        ["tabla", ["Situación (ficticia)", "Qué enseña"], [
+          ["Un lactante con bronquiolitis llevaba horas con quejido y retracciones; se registraron los signos vitales, pero nadie avisó hasta que presentó bradicardia.", "La dificultad respiratoria progresiva es una emergencia: se escala de inmediato, no al final del turno."],
+          ["Un niño de 4 años con diarrea se veía «tranquilo»; en realidad estaba somnoliento, con llenado capilar lento y taquicardia.", "La alteración del estado de alerta y la taquicardia son signos de choque, aunque la presión arterial sea normal."]]],
+        ["nota", "La presión arterial baja es un signo **tardío** de choque en el niño. Antes aparecen taquicardia, llenado capilar lento, piel fría o moteada y cambios en el estado de alerta."]] },
+      { t: "Evaluación sistemática", b: [
+        ["pasos", [
+          "**Impresión inicial (triángulo de evaluación pediátrica), en segundos y desde la puerta:** apariencia (tono, interacción, mirada, llanto), trabajo respiratorio (ruidos, retracciones, aleteo) y circulación de la piel (palidez, moteado, cianosis).",
+          "**Si no responde, no respira o solo jadea:** active el código e inicie RCP.",
+          "**Evaluación primaria ABCDE:** vía aérea, respiración (frecuencia, esfuerzo, saturación), circulación (frecuencia, pulsos, llenado capilar, presión), estado neurológico (AVPU, glucosa) y exposición (temperatura, lesiones).",
+          "**Identifique el problema y su gravedad** (dificultad o insuficiencia respiratoria; choque compensado o hipotensivo), **intervenga y reevalúe**.",
+          "**Evaluación secundaria:** antecedentes (SAMPLE) y exploración dirigida; estudios cuando el niño esté estabilizado."]],
+        ["pendiente", "Disponibilidad de cinta de longitud para dosis pediátricas, carro rojo con insumos pediátricos y tabla de signos vitales por edad en cada área crítica."]] },
+      { t: "Tipos de emergencia respiratoria", b: [
+        ["tabla", ["Tipo", "Ejemplos", "Datos clave"], [
+          ["**Obstrucción de vía aérea superior**", "Crup, cuerpo extraño, anafilaxia", "Estridor inspiratorio, voz ronca, babeo"],
+          ["**Obstrucción de vía aérea inferior**", "Asma, bronquiolitis", "Sibilancias, espiración prolongada"],
+          ["**Enfermedad del tejido pulmonar**", "Neumonía, edema pulmonar", "Estertores, quejido, hipoxemia"],
+          ["**Control alterado de la respiración**", "Convulsiones, intoxicación, trauma craneal", "Respiración irregular o lenta con poco esfuerzo"]]],
+        ["p", "La **dificultad respiratoria** se reconoce por el aumento del esfuerzo con oxigenación aún conservada. La **insuficiencia respiratoria** aparece cuando el esfuerzo ya no basta: cianosis, saturación baja pese al oxígeno, somnolencia, respiración lenta o irregular. **Esta última requiere ventilación asistida inmediata**."]] },
+      { t: "Oxigenación, ventilación y paro respiratorio", b: [
+        ["lista", [
+          "Deje al niño consciente en la posición que le resulte cómoda, con el acompañante si es posible; dé oxígeno.",
+          "Si la ventilación es insuficiente, ventile con **bolsa-válvula-mascarilla** de tamaño adecuado y oxígeno.",
+          "**Paro respiratorio con pulso:** niño o lactante, 1 ventilación cada 2 a 3 segundos; adulto, 1 cada 6 segundos. Revise el pulso cada 2 minutos.",
+          "Las Guías 2025 insisten en **evitar la hiperventilación** y en que la vía aérea avanzada **no retrase** otras intervenciones: una buena ventilación con bolsa-mascarilla es eficaz.",
+          "Con vía aérea avanzada en el paro pediátrico: compresiones continuas y 1 ventilación cada 2 a 3 segundos, con capnografía si está disponible."]],
+        ["alerta", "Un niño con insuficiencia respiratoria que se vuelve bradicárdico (menos de 60 por minuto) con mala perfusión pese a la ventilación necesita **compresiones de inmediato**."]] },
+    ],
+    repaso: [
+      { q: "¿Qué evalúa el triángulo de evaluación pediátrica?", ops: ["Apariencia, trabajo respiratorio y circulación de la piel", "Presión, temperatura y glucosa", "Peso, talla y edad", "Pupilas, reflejos y tono"], exp: "Es una impresión rápida, desde la puerta, de tres componentes." },
+      { q: "¿Cada cuánto se ventila a un niño en paro respiratorio con pulso?", ops: ["1 ventilación cada 2 a 3 segundos", "1 cada 6 segundos", "2 cada 30 compresiones", "1 cada 10 segundos"], exp: "En niños y lactantes la frecuencia es de 20 a 30 por minuto." }],
+  },
+
+  /* ------------------------------------------------------------------ 2 */
+  { id: 2, titulo: "Choque y paro cardiaco pediátrico", min: 14,
+    objetivo: "Reconocer y clasificar el choque en el niño, iniciar su tratamiento con reevaluación continua y aplicar el algoritmo de paro cardiaco pediátrico de las Guías AHA 2025.",
+    paginas: [
+      { t: "Reconocer y clasificar el choque", b: [
+        ["tabla", ["Tipo", "Causas frecuentes", "Pista clínica"], [
+          ["**Hipovolémico**", "Diarrea, vómito, hemorragia, quemaduras", "Antecedente de pérdidas; mejora con líquidos"],
+          ["**Distributivo**", "Sepsis, anafilaxia", "Fiebre o exposición; piel caliente o fría"],
+          ["**Cardiogénico**", "Miocarditis, cardiopatía, arritmias", "Hepatomegalia, estertores; empeora con líquidos"],
+          ["**Obstructivo**", "Neumotórax a tensión, taponamiento", "Ruidos ausentes de un lado, ingurgitación yugular"]]],
+        ["p", "El choque es **compensado** mientras la presión arterial se mantiene, e **hipotensivo** cuando cae. En niños de 1 a 10 años, se considera hipotensión una presión sistólica menor de 70 + (2 × edad en años) mmHg."]] },
+      { t: "Tratamiento inicial del choque", b: [
+        ["pasos", [
+          "Oxígeno y monitorización; active la ayuda.",
+          "**Acceso vascular** rápido: intravenoso o, si no se logra en poco tiempo, **intraóseo**.",
+          "**Bolo de solución cristaloide isotónica** según la indicación médica (en general de 10 a 20 mL/kg) y **reevalúe después de cada bolo**: frecuencia, perfusión, estado de alerta, hígado y pulmones.",
+          "Suspenda los líquidos y avise si aparecen estertores, hepatomegalia o empeora la respiración (sospeche choque cardiogénico).",
+          "En el choque séptico: cultivos sin retrasar, **antibiótico temprano** y vasopresor si no responde a los líquidos, según la indicación médica.",
+          "Mida la glucosa y corrija la hipoglucemia."]],
+        ["nota", "La dosis y el tipo de líquido, los antibióticos y los vasopresores son indicación médica. El papel de todo el equipo es reconocer, administrar con seguridad y **reevaluar sin pausa**."]] },
+      { t: "Paro cardiaco pediátrico (Guías AHA 2025)", b: [
+        ["pasos", [
+          "RCP de alta calidad: un tercio del tórax, 100 a 120 por minuto; **15:2 con dos reanimadores** antes de la pubertad.",
+          "Monitor o desfibrilador: ¿ritmo desfibrilable (fibrilación o taquicardia ventricular sin pulso)?",
+          "**Desfibrilable:** descarga lo antes posible; reanude RCP 2 minutos y obtenga acceso intravenoso o intraóseo.",
+          "**No desfibrilable (asistolia o actividad eléctrica sin pulso):** **epinefrina lo antes posible**; repita cada 3 a 5 minutos.",
+          "Cada 2 minutos: revise el ritmo, cambie al compresor y busque y trate las causas reversibles (H y T)."]],
+        ["tabla", ["Elemento", "Referencia del algoritmo AHA 2025"], [
+          ["Primera descarga", "2 J/kg"],
+          ["Segunda descarga", "4 J/kg"],
+          ["Descargas siguientes", "4 J/kg o más; máximo 10 J/kg o la dosis del adulto"],
+          ["Epinefrina IV/IO", "0.01 mg/kg (concentración 0.1 mg/mL); máximo 1 mg"],
+          ["Amiodarona IV/IO (ritmo desfibrilable refractario)", "5 mg/kg en bolo (máximo 300 mg); puede repetirse hasta 3 dosis"]]],
+        ["alerta", "Las dosis las indica el líder médico y se verifican en voz alta antes de administrarlas (comunicación de circuito cerrado). Use la cinta de longitud o la tabla institucional para evitar errores de cálculo."]] },
+      { t: "Causas reversibles (H y T)", b: [
+        ["tabla", ["H", "T"], [
+          ["Hipovolemia", "Neumotórax a tensión"],
+          ["Hipoxia", "Taponamiento cardiaco"],
+          ["Hidrogeniones (acidosis)", "Tóxicos"],
+          ["Hipoglucemia", "Trombosis pulmonar"],
+          ["Hipo o hiperpotasemia", "Trombosis coronaria"],
+          ["Hipotermia", ""]]],
+        ["p", "En el niño, **la hipoxia y la hipovolemia** son las causas más frecuentes. Una ventilación eficaz y el reemplazo de volumen pueden revertir el paro."],
+        ["nota", "La reanimación del recién nacido en sala de partos sigue el programa de reanimación neonatal y no se cubre en este componente."]] },
+    ],
+    repaso: [
+      { q: "¿Cuál es la energía de la primera descarga en un paro pediátrico con ritmo desfibrilable?", ops: ["2 J/kg", "10 J/kg", "200 J fijos", "0.5 J/kg"], exp: "La segunda es 4 J/kg y las siguientes 4 J/kg o más, hasta 10 J/kg o la dosis del adulto." },
+      { q: "Tras un bolo de cristaloide, un niño en choque presenta estertores y hepatomegalia. ¿Qué hace?", ops: ["Suspende los líquidos y avisa: sospecha de choque cardiogénico", "Da otro bolo más rápido", "Lo coloca boca abajo", "Espera una hora para reevaluar"], exp: "La reevaluación tras cada bolo detecta la sobrecarga de volumen." }],
+  },
+
+  /* ------------------------------------------------------------------ 3 */
+  { id: 3, titulo: "Emergencias hipertensivas del embarazo", min: 14,
+    objetivo: "Reconocer la preeclampsia con datos de severidad, la eclampsia y el síndrome HELLP, activar el Código Mater y participar en el tratamiento inicial con sulfato de magnesio y antihipertensivos de forma segura.",
+    paginas: [
+      { t: "La emergencia obstétrica y el Código Mater", b: [
+        ["p", "La NOM-007-SSA2-2016 obliga a los establecimientos que atienden urgencias obstétricas a contar con espacios, personal capacitado, equipo, insumos y medicamentos para atenderlas. El lineamiento técnico de la Secretaría de Salud organiza esa respuesta en tres piezas:"],
+        ["tabla", ["Pieza", "Qué es"], [
+          ["**Triage obstétrico**", "Valoración rápida que clasifica a la embarazada o puérpera por gravedad para darle atención inmediata."],
+          ["**Código Mater**", "Llamado de alerta ante una emergencia obstétrica que pone en riesgo la vida de la madre o del feto."],
+          ["**Equipo de Respuesta Inmediata Obstétrica (ERIO)**", "Equipo multidisciplinario que acude al llamado y atiende la emergencia de forma coordinada."]]],
+        ["pendiente", "Procedimiento institucional de Triage obstétrico y Código Mater: medio de activación, integrantes del ERIO por turno, ubicación del carro de emergencia obstétrica y protocolo de referencia si el hospital no cuenta con atención obstétrica resolutiva."]] },
+      { t: "Reconocer la preeclampsia con datos de severidad", b: [
+        ["p", "La preeclampsia es hipertensión que aparece después de las 20 semanas de gestación, con proteinuria o daño en otros órganos. Puede presentarse también en el puerperio."],
+        ["tabla", ["Dato de severidad", "Qué observar"], [
+          ["Hipertensión severa", "Presión sistólica de 160 mmHg o más, o diastólica de 110 mmHg o más"],
+          ["Síntomas neurológicos", "Cefalea intensa, visión borrosa, fosfenos, acúfenos, hiperreflexia"],
+          ["Dolor abdominal", "Dolor en epigastrio o en hipocondrio derecho, náusea o vómito"],
+          ["Datos de laboratorio", "Plaquetas bajas, elevación de enzimas hepáticas o de creatinina"],
+          ["Otros", "Dificultad respiratoria (edema pulmonar), oliguria"]]],
+        ["lista", [
+          "**Eclampsia:** convulsiones en una mujer con preeclampsia, sin otra causa.",
+          "**Síndrome HELLP:** hemólisis, enzimas hepáticas elevadas y plaquetas bajas; puede presentarse sin hipertensión severa."]]] },
+      { t: "Tratamiento inicial: lo que hace el equipo", b: [
+        ["pasos", [
+          "**Active el Código Mater** y no deje sola a la paciente.",
+          "Si convulsiona: protéjala de lesiones, colóquela de lado (decúbito lateral izquierdo), aspire secreciones y dé oxígeno; no intente sujetarla ni introducir objetos en la boca.",
+          "Dos accesos venosos, monitorización, sonda vesical para medir la uresis y estudios de laboratorio.",
+          "**Sulfato de magnesio** para prevenir o tratar las convulsiones, según la indicación médica. En México se usa ampliamente el esquema de Zuspan: impregnación de 4 g IV en unos 20 minutos y mantenimiento de 1 g por hora.",
+          "**Antihipertensivo** cuando la presión es de 160/110 mmHg o más, según la indicación médica y la GPC (labetalol, hidralazina o nifedipino, entre otros).",
+          "Vigilancia del feto y valoración obstétrica para decidir el momento de la interrupción del embarazo, que es el tratamiento definitivo."]],
+        ["alerta", "El sulfato de magnesio es un medicamento de alto riesgo: prepárelo con doble verificación y use bomba de infusión."]] },
+      { t: "Vigilancia del sulfato de magnesio", b: [
+        ["tabla", ["Vigile", "Signo de alarma de toxicidad", "Qué hace"], [
+          ["Reflejos osteotendinosos", "Ausencia del reflejo rotuliano", "Suspenda la infusión y avise al médico"],
+          ["Frecuencia respiratoria", "Disminución marcada o depresión respiratoria", "Suspenda, ventile y avise de inmediato"],
+          ["Uresis", "Oliguria (riesgo de acumulación)", "Avise para ajustar la dosis"],
+          ["Estado de alerta", "Somnolencia excesiva", "Revise reflejos y respiración; avise"]]],
+        ["p", "El antídoto de la intoxicación por magnesio es el **gluconato de calcio**, que debe estar disponible junto a la paciente. Si la paciente que recibe magnesio entra en paro, se **suspende el magnesio y se administra calcio** (Guías AHA 2025)."],
+        ["reloj", 20, "Repase mentalmente las cuatro cosas que vigila cada hora en una paciente con sulfato de magnesio: reflejos, respiración, uresis y estado de alerta."]] },
+    ],
+    repaso: [
+      { q: "¿Qué cifra de presión arterial se considera hipertensión severa en el embarazo?", ops: ["160/110 mmHg o más", "130/80 mmHg o más", "140/90 mmHg exacta", "180/120 mmHg solamente"], exp: "La hipertensión severa es un dato de severidad que obliga a tratar." },
+      { q: "Una paciente con sulfato de magnesio no tiene reflejo rotuliano. ¿Qué hace?", ops: ["Suspende la infusión y avisa al médico", "Aumenta la velocidad de la infusión", "Lo registra al final del turno", "Le da agua por vía oral"], exp: "La pérdida del reflejo es un signo temprano de toxicidad." }],
+  },
+
+  /* ------------------------------------------------------------------ 4 */
+  { id: 4, titulo: "Hemorragia obstétrica y paro materno", min: 14,
+    objetivo: "Reconocer la hemorragia obstétrica y su gravedad, aplicar la respuesta inicial coordinada y adaptar el soporte vital avanzado al paro cardiaco durante el embarazo.",
+    paginas: [
+      { t: "Reconocer la hemorragia obstétrica", b: [
+        ["p", "La hemorragia obstétrica es una de las principales causas de muerte materna. Una definición usada en México la considera ante una pérdida de 1 000 mL o signos de hipovolemia, sea cual sea la vía de nacimiento. **La pérdida suele subestimarse**: cuantifique (pesar gasas y compresas, bolsas colectoras) en lugar de calcular a ojo."],
+        ["tabla", ["Causa (las 4 T)", "Qué es", "Pista"], [
+          ["**Tono**", "Atonía uterina, la más frecuente", "Útero blando, no contraído"],
+          ["**Trauma**", "Desgarros, rotura uterina, hematomas", "Útero contraído y sangrado persistente"],
+          ["**Tejido**", "Restos placentarios", "Placenta incompleta"],
+          ["**Trombina**", "Alteraciones de la coagulación", "Sangrado en sitios de punción, sangre que no coagula"]]],
+        ["nota", "El **índice de choque** (frecuencia cardiaca ÷ presión sistólica) ayuda a detectar la gravedad temprano. En los estudios de hemorragia obstétrica, valores de 0.9 a 1 o más se asocian con mayor necesidad de transfusión: avise de inmediato."]] },
+      { t: "Respuesta inicial coordinada", b: [
+        ["pasos", [
+          "**Active el Código Mater**; asigne roles (líder, registro de tiempos y pérdidas, accesos y medicamentos, maniobras).",
+          "Dos accesos venosos de calibre grueso, muestras para laboratorio y pruebas cruzadas; oxígeno y monitorización.",
+          "**Masaje uterino** y compresión bimanual si el útero está blando.",
+          "**Oxitocina** como uterotónico de primera línea, según la indicación médica.",
+          "**Ácido tranexámico** 1 g IV dentro de las 3 horas posteriores al diagnóstico, con una segunda dosis si el sangrado persiste, según la indicación médica.",
+          "Reposición de volumen y hemoderivados conforme al protocolo de transfusión; mantenga a la paciente caliente y mida la uresis.",
+          "Si no responde, el equipo médico decide los procedimientos quirúrgicos o la referencia."]],
+        ["pendiente", "Protocolo institucional de hemorragia obstétrica y de transfusión masiva, disponibilidad de hemoderivados las 24 horas y contenido del carro o kit de hemorragia obstétrica."]] },
+      { t: "Paro cardiaco en la embarazada (Guías AHA 2025)", b: [
+        ["pasos", [
+          "Inicie RCP de alta calidad y use el DEA o desfibrilador como en cualquier adulto; las dosis y descargas **no cambian**.",
+          "**Desplazamiento uterino manual continuo hacia la izquierda** cuando el fondo uterino está a la altura del ombligo o por encima: alivia la compresión de la aorta y la vena cava.",
+          "Priorice el **manejo temprano de la vía aérea**: en el embarazo la vía aérea difícil es frecuente.",
+          "Coloque el acceso venoso **por arriba del diafragma**.",
+          "Si recibía sulfato de magnesio, **suspéndalo y administre calcio**.",
+          "Retire los monitores fetales.",
+          "Active al equipo obstétrico y neonatal y **prepare el nacimiento de reanimación**: idealmente debe ocurrir **en los primeros 5 minutos** si no hay retorno de la circulación, según los recursos locales."]],
+        ["nota", "El nacimiento de reanimación busca, ante todo, mejorar el pronóstico de la madre y, cuando es posible, el del recién nacido. Se realiza en el lugar del paro; no se traslada a la paciente al quirófano."]] },
+      { t: "Causas propias del embarazo", b: [
+        ["tabla", ["Causa", "Ejemplo"], [
+          ["Hemorragia", "Atonía, placenta previa o acretismo, desprendimiento"],
+          ["Hipertensión", "Preeclampsia, eclampsia, hemorragia cerebral"],
+          ["Embolia", "Embolia de líquido amniótico (active transfusión masiva), tromboembolia pulmonar"],
+          ["Anestesia y medicamentos", "Toxicidad por anestésicos locales, magnesio, vía aérea fallida"],
+          ["Sepsis y cardiopatía", "Sepsis puerperal, miocardiopatía periparto"]]],
+        ["p", "Busque estas causas junto con las H y T del adulto. La atención del paro materno requiere un **equipo multidisciplinario**: reanimación, obstetricia, anestesia y neonatología."]] },
+    ],
+    repaso: [
+      { q: "¿Cuál es la causa más frecuente de hemorragia obstétrica?", ops: ["Atonía uterina (tono)", "Trombina", "Tejido", "Trauma"], exp: "La atonía es la primera causa; por eso el masaje uterino y la oxitocina son pilares." },
+      { q: "Una embarazada de 32 semanas entra en paro. Además de la RCP, ¿qué maniobra es esencial?", ops: ["Desplazamiento uterino manual continuo hacia la izquierda", "Colocarla en Trendelenburg", "Suspender las compresiones para monitorizar al feto", "Usar dosis de epinefrina más bajas"], exp: "El desplazamiento alivia la compresión aortocava y mejora la eficacia de las compresiones." }],
+  },
+
+  /* ------------------------------------------------------------------ 5 */
+  { id: 5, titulo: "Síndrome coronario agudo, evento vascular cerebral y trabajo en equipo", min: 12,
+    objetivo: "Reconocer de forma temprana el síndrome coronario agudo y el evento vascular cerebral, activar la respuesta tiempo-dependiente y describir la integración del curso con la evaluación práctica y los simulacros.",
+    paginas: [
+      { t: "Síndrome coronario agudo: el tiempo es miocardio", b: [
+        ["lista", [
+          "Sospeche ante dolor o presión en el pecho, irradiado a brazo, mandíbula o espalda, con sudoración, náusea o falta de aire. En mujeres, adultos mayores y personas con diabetes puede presentarse con síntomas atípicos.",
+          "Tome un **electrocardiograma de 12 derivaciones en los primeros 10 minutos** de la llegada o del inicio del dolor, y que lo interprete un médico de inmediato.",
+          "Monitorice, coloque acceso venoso, dé oxígeno solo si la saturación es baja y tenga el desfibrilador cerca: el riesgo de arritmias es alto.",
+          "Si hay elevación del segmento ST, el médico decide la **reperfusión** (fibrinólisis en el hospital o referencia para angioplastia) según el protocolo institucional."]],
+        ["pendiente", "Protocolo institucional de síndrome coronario agudo (código de activación, disponibilidad de fibrinolítico y red de referencia para angioplastia)."]] },
+      { t: "Evento vascular cerebral: el tiempo es cerebro", b: [
+        ["pasos", [
+          "**Reconozca:** asimetría de la cara, debilidad de un brazo o pierna, alteración del habla, pérdida súbita de la visión o del equilibrio.",
+          "**Registre la hora en que se vio bien por última vez**: decide el tratamiento.",
+          "Mida la **glucosa capilar** (la hipoglucemia puede simular un evento vascular).",
+          "**Active el código o el aviso al médico** y solicite la tomografía urgente.",
+          "Mantenga en ayuno, cabecera conforme a indicación, vigilancia neurológica y de la vía aérea."]],
+        ["tabla", ["Meta de referencia (AHA/ASA)", "Tiempo desde la llegada"], [
+          ["Estudio de imagen cerebral", "Idealmente en 20 a 25 minutos"],
+          ["Inicio del trombolítico intravenoso, si está indicado", "60 minutos o menos"]]],
+        ["pendiente", "Protocolo institucional de evento vascular cerebral (disponibilidad de tomografía y trombólisis, o criterios y red de referencia)."]] },
+      { t: "Cómo se acredita el soporte vital avanzado", b: [
+        ["tabla", ["Componente", "Contenido", "Cómo se acredita"], [
+          ["**A**", "Simulador «ACLS básico»: ritmos, algoritmos de paro del adulto, bradicardia, taquicardia y cuidados posparo", "Constancia del simulador"],
+          ["**B**", "Este curso: pediátrico, obstétrico, síndrome coronario agudo y evento vascular cerebral", "Esta constancia"],
+          ["**C**", "Evaluación práctica por simulación con un instructor de SVA y participación en el simulacro anual", "Ficha de evaluación práctica firmada"]]],
+        ["p", "El Consejo de Salubridad General exige que en cada área crítica haya **al menos una persona por turno con soporte vital avanzado vigente**, con capacitación anual teórica y práctica, simulacros al menos una vez al año e instructores con competencia respaldada por una entidad reconocida."]] },
+      { t: "Lo esencial", b: [
+        ["nota", "Lo esencial: en el niño, reconozca y trate la insuficiencia respiratoria y el choque antes del paro, reevalúe tras cada intervención y use las dosis por peso verificadas en voz alta; en el paro pediátrico, 2 J/kg, luego 4 J/kg, y epinefrina 0.01 mg/kg lo antes posible en ritmos no desfibrilables; en la embarazada, active el Código Mater, vigile el sulfato de magnesio, cuantifique la hemorragia, use oxitocina y ácido tranexámico según indicación y, en el paro, desplace el útero a la izquierda y prepare el nacimiento en 5 minutos; en el síndrome coronario agudo, electrocardiograma en 10 minutos; en el evento vascular, hora de última vez visto bien y glucosa."],
+        ["p", "Al aprobar esta parte, imprima su constancia y preséntese a la **evaluación práctica por simulación** (componente C) con su constancia del simulador de ACLS (componente A)."],
+        ["pendiente", "Análisis de riesgos que identifica las áreas críticas, designación de instructores de SVA con certificación vigente, calendario de simulación y simulacros, e integración de la competencia en el perfil de puesto y la evaluación del desempeño."]] },
+    ],
+    repaso: [
+      { q: "¿En cuánto tiempo debe tomarse el electrocardiograma a un paciente con dolor torácico sugestivo de síndrome coronario agudo?", ops: ["En los primeros 10 minutos", "En la primera hora", "Al terminar la valoración completa", "Solo si el dolor persiste 30 minutos"], exp: "El electrocardiograma temprano identifica el infarto con elevación del ST." },
+      { q: "¿Qué dato es indispensable registrar ante un probable evento vascular cerebral?", ops: ["La hora en que se vio bien por última vez", "El peso del paciente", "El grupo sanguíneo", "La última comida"], exp: "La ventana de tratamiento se cuenta desde esa hora." }],
+  },
+];
+
+/* Evaluación final: 15 reactivos, 3 por módulo. Primera opción = correcta. */
+const EVALUACION = [
+  { m: 1, q: "Un niño con dificultad respiratoria se vuelve somnoliento, con cianosis y respiración irregular. ¿Cómo se clasifica y qué requiere?", ops: ["Insuficiencia respiratoria; ventilación asistida inmediata", "Dificultad respiratoria leve; observación", "Crisis de ansiedad; sedación", "Choque compensado; solo líquidos"], exp: "La alteración del estado de alerta y la respiración irregular indican insuficiencia respiratoria." },
+  { m: 1, q: "¿Qué tipo de emergencia respiratoria sugiere el estridor inspiratorio?", ops: ["Obstrucción de la vía aérea superior", "Obstrucción de la vía aérea inferior", "Enfermedad del tejido pulmonar", "Control alterado de la respiración"], exp: "El estridor proviene de la vía aérea superior." },
+  { m: 1, q: "Según las Guías 2025, ¿qué papel tiene la vía aérea avanzada en el niño?", ops: ["No debe retrasar otras intervenciones; la ventilación con bolsa-mascarilla es eficaz", "Debe colocarse antes de iniciar compresiones", "Sustituye a la oxigenación", "Es obligatoria en todo paro"], exp: "Se recomienda evitar retrasos y la hiperventilación." },
+  { m: 2, q: "¿Qué signo de choque aparece de forma tardía en el niño?", ops: ["La hipotensión", "La taquicardia", "El llenado capilar lento", "La piel fría"], exp: "La presión cae cuando fallan los mecanismos de compensación." },
+  { m: 2, q: "En un paro pediátrico con asistolia, ¿cuándo se administra la epinefrina?", ops: ["Lo antes posible", "Después de la tercera descarga", "Solo si hay vía aérea avanzada", "A los 10 minutos de RCP"], exp: "En ritmos no desfibrilables, la epinefrina temprana se asocia con mejores resultados." },
+  { m: 2, q: "¿Cuál es la dosis de epinefrina IV/IO en el paro pediátrico según el algoritmo AHA 2025?", ops: ["0.01 mg/kg, máximo 1 mg", "0.1 mg/kg, máximo 5 mg", "1 mg fijo para todas las edades", "0.001 mg/kg"], exp: "Se usa la concentración de 0.1 mg/mL y se repite cada 3 a 5 minutos." },
+  { m: 3, q: "¿Cuál de los siguientes es un dato de severidad de la preeclampsia?", ops: ["Dolor en epigastrio o hipocondrio derecho", "Edema leve de tobillos", "Náusea del primer trimestre", "Presión arterial de 120/80 mmHg"], exp: "El dolor en epigastrio o hipocondrio derecho indica afectación hepática." },
+  { m: 3, q: "¿Qué medicamento previene y trata las convulsiones de la eclampsia?", ops: ["Sulfato de magnesio", "Diazepam como primera elección", "Oxitocina", "Ácido tranexámico"], exp: "El sulfato de magnesio es el fármaco de elección." },
+  { m: 3, q: "¿Cuál es el antídoto de la intoxicación por sulfato de magnesio?", ops: ["Gluconato de calcio", "Naloxona", "Flumazenil", "Bicarbonato de sodio"], exp: "El calcio debe estar disponible junto a la paciente." },
+  { m: 4, q: "¿Qué recomendación tiene el ácido tranexámico en la hemorragia obstétrica?", ops: ["1 g IV dentro de las 3 horas del diagnóstico, con segunda dosis si persiste", "Solo después de 24 horas", "Por vía oral cada 8 horas", "Solo como profilaxis en todos los partos"], exp: "Su beneficio depende de administrarlo temprano." },
+  { m: 4, q: "¿Por qué se cuantifica la pérdida de sangre en lugar de estimarla a simple vista?", ops: ["Porque la estimación visual suele subestimarla", "Porque es más rápido", "Porque lo pide la familia", "No es necesario cuantificar"], exp: "La subestimación retrasa la respuesta." },
+  { m: 4, q: "En el paro de una embarazada, ¿dónde se coloca el acceso venoso?", ops: ["Por arriba del diafragma", "En las extremidades inferiores", "En cualquier sitio disponible", "Solo intraóseo tibial"], exp: "Evita que la compresión del útero dificulte el retorno de los medicamentos." },
+  { m: 5, q: "¿Qué estudio se hace en los primeros 10 minutos ante un dolor torácico sugestivo de síndrome coronario agudo?", ops: ["Electrocardiograma de 12 derivaciones", "Tomografía de tórax", "Radiografía de abdomen", "Ecocardiograma programado"], exp: "Identifica el infarto con elevación del ST y guía la reperfusión." },
+  { m: 5, q: "¿Por qué se mide la glucosa capilar ante un probable evento vascular cerebral?", ops: ["Porque la hipoglucemia puede simular un evento vascular", "Para calcular la dosis de insulina", "Porque lo exige el formato de ingreso", "No es necesario"], exp: "Descartar hipoglucemia evita errores de diagnóstico." },
+  { m: 5, q: "¿Qué exige el Estándar 13/38 en cada área crítica?", ops: ["Al menos una persona por turno con soporte vital avanzado vigente", "Que todo el personal sea instructor", "Un simulacro cada cinco años", "Solo un médico con soporte vital avanzado en todo el hospital"], exp: "También exige capacitación anual teórica y práctica y simulacros al menos una vez al año." },
+];
+
+/* Evaluación práctica por simulación (componente C). Se imprime en la constancia. */
+const LISTA = {
+  titulo: "Componente C: evaluación práctica por simulación (la verifica y firma el instructor de SVA con la ficha del Anexo A).",
+  items: [
+    "Caso integrador de paro del adulto (megacódigo) con desfibrilador manual.",
+    "Paro pediátrico o niño con insuficiencia respiratoria o choque.",
+    "Eclampsia o preeclampsia con datos de severidad (Código Mater).",
+    "Hemorragia obstétrica o paro materno.",
+    "Trabajo en equipo: liderazgo, roles y comunicación de circuito cerrado.",
+    "Resultado: ☐ Competente  ☐ Requiere nueva evaluación.",
+  ],
+};
+
+/* Ficha de evaluación práctica para el documento de sustento (no se usa en el HTML). */
+const FICHA = {
+  adulto: [
+    "Dirige o integra un equipo con roles asignados y RCP de alta calidad sin interrupciones mayores de 10 segundos.",
+    "Identifica el ritmo y aplica la rama desfibrilable o no desfibrilable del algoritmo.",
+    "Desfibrila con seguridad y reanuda la RCP de inmediato.",
+    "Indica o administra los fármacos con dosis e intervalos correctos, verificados en voz alta.",
+    "Busca y trata las causas reversibles y reconoce el retorno de la circulación.",
+  ],
+  pediatrico: [
+    "Aplica el triángulo de evaluación pediátrica y la evaluación ABCDE.",
+    "Clasifica el problema respiratorio o el choque y su gravedad.",
+    "Ventila con bolsa-mascarilla a la frecuencia correcta y sin hiperventilar.",
+    "Obtiene o solicita acceso IV o IO y administra bolos con reevaluación posterior.",
+    "En paro pediátrico: 15:2, descarga de 2 y 4 J/kg y epinefrina 0.01 mg/kg en el momento correcto.",
+    "Calcula las dosis por peso o con cinta de longitud y las verifica en voz alta.",
+  ],
+  obstetrico: [
+    "Reconoce los datos de severidad o la hemorragia y activa el Código Mater.",
+    "Maneja la convulsión eclámptica con protección, posición lateral, oxígeno y aspiración.",
+    "Prepara y vigila el sulfato de magnesio con doble verificación y conoce el antídoto.",
+    "Cuantifica la pérdida, calcula el índice de choque y aplica masaje uterino.",
+    "Coordina uterotónico, ácido tranexámico y reposición conforme a la indicación.",
+    "En paro materno: desplazamiento uterino, acceso por arriba del diafragma y preparación del nacimiento en 5 minutos.",
+    "Comunica con circuito cerrado y registra tiempos y pérdidas.",
+  ],
+};
+
+if (typeof module !== "undefined") module.exports = { CURSO, MODULOS, EVALUACION, LISTA, FICHA };
+/* ==========================================================================
+   MOTOR GENÉRICO DE CURSO VIRTUAL SENCILLO — HTC-SESAT · Enseñanza
+   Registro → módulos (lecturas + preguntas de repaso) → evaluación final
+   (aprobación configurable) → constancia imprimible.
+   Todo lo específico del curso está en contenido.js (CURSO, MODULOS,
+   EVALUACION y, opcionalmente, LISTA).
+   El avance se guarda en el navegador (localStorage) y puede descargarse
+   como archivo de respaldo.
+   ========================================================================== */
+"use strict";
+const CLAVE_GUARDADO = CURSO.guardado;
+const APP_ID = CURSO.appId;
+const LISTA_V = typeof LISTA !== "undefined" ? LISTA : null;
+let RELOJ = null;
+const LET = ["A", "B", "C", "D"];
+let S = null;
+
+/* ---------- utilidades ---------- */
+const $ = (s) => document.querySelector(s);
+const app = () => document.getElementById("app");
+function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function fmt(t) { return esc(t).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>"); }
+function hoy(iso) { try { return new Date(iso).toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return iso; } }
+function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+/** Orden de opciones estable para una misma clave (no cambia al recargar). */
+function orden(n, clave) { const a = [...Array(n).keys()]; let s = hash(clave) || 1; for (let i = n - 1; i > 0; i--) { s = (Math.imul(s, 1103515245) + 12345) >>> 0; const j = s % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function vence(iso, meses) { const d = new Date(iso); d.setMonth(d.getMonth() + meses); return d.toISOString(); }
+function arriba() { window.scrollTo(0, 0); }
+function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.setAttribute("role", "status"); d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3500); }
+
+/* ---------- guardado ---------- */
+function guardar() { if (!S) return; S.mod = Date.now(); try { localStorage.setItem(CLAVE_GUARDADO, JSON.stringify(S)); } catch (e) { /* sin almacenamiento: usar respaldo */ } }
+function cargar() { try { const t = localStorage.getItem(CLAVE_GUARDADO); const o = t ? JSON.parse(t) : null; return valido(o) ? o : null; } catch (e) { return null; } }
+function valido(o) { return o && typeof o.nombre === "string" && o.mods && o.ev; }
+function nuevo(datos) { return Object.assign({ v: 1, inicio: new Date().toISOString(), mods: {}, ev: { intentos: [], actual: null, aprobado: false }, pantalla: "menu" }, datos); }
+function M(id) { if (!S.mods[id]) S.mods[id] = { pag: 0, resp: {}, hecho: false, fecha: null }; return S.mods[id]; }
+function ir(p, extra) { S.pantalla = p; Object.assign(S, extra || {}); guardar(); render(); arriba(); }
+
+function descargarRespaldo() {
+  guardar();
+  const datos = JSON.stringify({ app: APP_ID, guardado: new Date().toISOString(), estado: S });
+  const nombre = "Respaldo_" + CURSO.archivo + "_" + (S.nombre || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]+/g, "_").slice(0, 40) + ".json";
+  try { const url = URL.createObjectURL(new Blob([datos], { type: "application/json" })); const a = document.createElement("a"); a.href = url; a.download = nombre; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1500); toast("Respaldo descargado."); }
+  catch (e) { toast("Este navegador no permitió descargar el respaldo."); }
+}
+function cargarRespaldo() {
+  const inp = $("#archivo"); inp.value = "";
+  inp.onchange = () => {
+    const f = inp.files && inp.files[0]; if (!f || f.size > 1024 * 1024) return toast("El archivo no es un respaldo válido.");
+    const r = new FileReader();
+    r.onload = () => { let o = null; try { o = JSON.parse(r.result); } catch (e) { /* inválido */ }
+      if (!o || o.app !== APP_ID || !valido(o.estado)) return toast("El archivo no es un respaldo válido de este curso.");
+      S = o.estado; S.pantalla = "menu"; guardar(); render(); arriba(); toast("Avance recuperado: " + S.nombre); };
+    r.readAsText(f);
+  };
+  inp.click();
+}
+function confirmar(texto, boton, alAceptar) {
+  const v = document.createElement("div"); v.className = "velo";
+  v.innerHTML = '<div class="modal" role="dialog" aria-modal="true"><p>' + texto + '</p><div class="acc"><button class="btn btn-x" id="mSi">' + esc(boton) + '</button><button class="btn btn-s" id="mNo">Cancelar</button></div></div>';
+  document.body.appendChild(v); $("#mNo").focus();
+  $("#mNo").onclick = () => v.remove(); $("#mSi").onclick = () => { v.remove(); alAceptar(); };
+}
+
+/* ---------- progreso ---------- */
+const hechos = () => MODULOS.filter((m) => S.mods[m.id] && S.mods[m.id].hecho).length;
+function progreso() { if (!S) return 0; return Math.round((hechos() + (S.ev.aprobado ? 1 : 0)) / (MODULOS.length + 1) * 100); }
+function barra() {
+  const b = $("#barra"); if (!S) { b.classList.add("oculto"); return; }
+  b.classList.remove("oculto"); const p = progreso();
+  $("#pbar").style.width = p + "%"; $("#pbar").parentElement.setAttribute("aria-valuenow", p);
+  $("#ptxt").textContent = p + " % · " + hechos() + " de " + MODULOS.length + " módulos" + (S.ev.aprobado ? " · evaluación aprobada" : "");
+}
+
+/* ---------- pantallas ---------- */
+function render() {
+  if (RELOJ) { clearInterval(RELOJ); RELOJ = null; }
+  barra();
+  if (!S) return pRegistro();
+  ({ menu: pMenu, modulo: pModulo, evaluacion: pEvaluacion, comprobante: pComprobante }[S.pantalla] || pMenu)();
+}
+
+function pRegistro() {
+  const previo = cargar();
+  let h = '<div class="card"><div class="kicker">' + CURSO.corta + ' · ' + esc(CURSO.tipo) + '</div><h1>' + CURSO.titulo + '</h1>' +
+    '<p class="tenue"><b>' + esc(CURSO.subtitulo) + '</b></p><p>' + fmt(CURSO.presentacion) + '</p>' +
+    '<ul class="lst"><li>' + MODULOS.length + ' módulos breves de lectura, con preguntas de repaso.</li><li>Una evaluación final de ' + EVALUACION.length + ' preguntas; se aprueba con ' + CURSO.aprobacion + ' % o más.</li><li>Duración aproximada: ' + CURSO.duracion + '. Puede hacer pausas: su avance se guarda en este navegador.</li><li>Al aprobar, imprima su constancia y entréguela a su jefe inmediato.</li></ul></div>';
+  if (previo) h += '<div class="card"><h2>Continuar</h2><p>Hay un avance guardado de <b>' + esc(previo.nombre) + '</b>.</p><div class="acc"><button class="btn btn-p" id="bCont">Continuar mi curso</button><button class="btn btn-x" id="bOtro">Empezar como otra persona</button></div></div>';
+  else h += '<div class="card"><h2>Sus datos</h2>' +
+    '<div class="campos"><div><label for="fNom">Nombre completo</label><input type="text" id="fNom" maxlength="80" autocomplete="name"></div>' +
+    '<div><label for="fEmp">Número de empleado</label><input type="text" id="fEmp" maxlength="20" inputmode="numeric"></div>' +
+    '<div><label for="fPue">Puesto</label><input type="text" id="fPue" maxlength="60" placeholder="Por ejemplo: enfermera general"></div>' +
+    '<div><label for="fAre">Área o servicio</label><input type="text" id="fAre" maxlength="60" placeholder="Por ejemplo: Urgencias"></div></div>' +
+    '<p class="aviso">Estos datos solo aparecen en su constancia. No escriba información de pacientes.</p><p class="error" id="err" role="alert"></p>' +
+    '<div class="acc"><button class="btn btn-p" id="bIni">Comenzar el curso</button></div></div>';
+  h += '<div class="card"><p class="tenue" style="margin:0">¿Tiene un archivo de respaldo de otro equipo? <button class="btn btn-s" id="bCarg" style="min-height:40px;padding:.4rem .9rem;margin-left:.4rem">Cargar respaldo</button></p></div>';
+  app().innerHTML = h;
+  $("#bCarg").onclick = cargarRespaldo;
+  if (previo) {
+    $("#bCont").onclick = () => { S = previo; render(); arriba(); };
+    $("#bOtro").onclick = () => confirmar("Se borrará el avance guardado de " + esc(previo.nombre) + ". ¿Desea continuar?", "Borrar y empezar", () => { try { localStorage.removeItem(CLAVE_GUARDADO); } catch (e) { /* sin acción */ } render(); });
+  } else {
+    $("#bIni").onclick = () => {
+      const v = (id) => $(id).value.trim().replace(/\s+/g, " ");
+      const d = { nombre: v("#fNom"), empleado: v("#fEmp"), puesto: v("#fPue"), area: v("#fAre") };
+      if (d.nombre.length < 5) return ($("#err").textContent = "Escriba su nombre completo.", $("#fNom").focus());
+      if (!d.puesto || !d.area) return ($("#err").textContent = "Escriba su puesto y su área o servicio.", (d.puesto ? $("#fAre") : $("#fPue")).focus());
+      S = nuevo(d); guardar(); render(); arriba();
+    };
+  }
+}
+
+function pMenu() {
+  const todos = hechos() === MODULOS.length;
+  let h = '<div class="card"><div class="kicker">' + esc(CURSO.titulo) + ' · ' + CURSO.corta + '</div><h1>Hola, ' + esc(S.nombre.split(" ")[0]) + '</h1><p class="tenue" style="margin:0">Realice los módulos en orden. Cuando termine los ' + MODULOS.length + ', se habilita la evaluación final.</p></div><div class="mods" style="margin-top:1rem">';
+  MODULOS.forEach((m, i) => {
+    const st = S.mods[m.id]; const bloq = i > 0 && !(S.mods[MODULOS[i - 1].id] && S.mods[MODULOS[i - 1].id].hecho);
+    const estado = st && st.hecho ? '<span class="estado e-ok">Completado</span>' : (bloq ? '<span class="estado e-no">Disponible al terminar el módulo ' + (i) + '</span>' : (st && st.pag ? '<span class="estado e-cur">En curso</span>' : '<span class="estado e-cur">Pendiente</span>'));
+    h += '<div class="mod' + (st && st.hecho ? " hecho" : "") + (bloq ? " bloq" : "") + '"><div class="n">' + (st && st.hecho ? "✓" : m.id) + '</div><div class="info"><b>' + esc(m.titulo) + '</b><small>' + m.min + ' minutos</small><br>' + estado + '</div>' +
+      (bloq ? "" : '<button class="btn ' + (st && st.hecho ? "btn-s" : "btn-p") + '" data-m="' + m.id + '">' + (st && st.hecho ? "Repasar" : (st && st.pag ? "Continuar" : "Iniciar")) + '</button>') + '</div>';
+  });
+  const ev = S.ev;
+  h += '<div class="mod' + (ev.aprobado ? " hecho" : "") + (todos ? "" : " bloq") + '"><div class="n">' + (ev.aprobado ? "✓" : "★") + '</div><div class="info"><b>Evaluación final</b><small>' + EVALUACION.length + ' preguntas · aprobación ' + CURSO.aprobacion + ' %</small><br>' +
+    (ev.aprobado ? '<span class="estado e-ok">Aprobada · ' + ev.cal + ' %</span>' : (todos ? '<span class="estado e-cur">' + (ev.intentos.length ? "Intentos: " + ev.intentos.length : "Disponible") + '</span>' : '<span class="estado e-no">Disponible al terminar los ' + MODULOS.length + ' módulos</span>')) + '</div>' +
+    (ev.aprobado ? '<button class="btn btn-v" id="bComp">Ver constancia</button>' : (todos ? '<button class="btn btn-p" id="bEv">' + (ev.actual ? "Continuar" : "Presentar") + '</button>' : "")) + '</div></div>';
+  h += '<div class="acc no-imp"><button class="btn btn-s" id="bResp">Descargar respaldo</button><button class="btn btn-s" id="bCarg">Cargar respaldo</button><button class="btn btn-x der" id="bReset">Reiniciar curso</button></div>';
+  app().innerHTML = h;
+  app().querySelectorAll("[data-m]").forEach((b) => b.onclick = () => { const st = M(+b.dataset.m); if (st.hecho) st.pag = 0; ir("modulo", { mid: +b.dataset.m }); });
+  if ($("#bEv")) $("#bEv").onclick = () => ir("evaluacion");
+  if ($("#bComp")) $("#bComp").onclick = () => ir("comprobante");
+  $("#bResp").onclick = descargarRespaldo; $("#bCarg").onclick = cargarRespaldo;
+  $("#bReset").onclick = () => confirmar("Se borrará todo su avance en este navegador. ¿Desea reiniciar el curso?", "Reiniciar", () => { try { localStorage.removeItem(CLAVE_GUARDADO); } catch (e) { /* sin acción */ } S = null; render(); arriba(); });
+}
+
+function bloque(b) {
+  const [t, v, w] = b;
+  if (t === "p") return "<p>" + fmt(v) + "</p>";
+  if (t === "pasos") return '<ol class="pasos">' + v.map((x) => "<li>" + fmt(x) + "</li>").join("") + "</ol>";
+  if (t === "reloj") return '<div class="reloj"><div><b>Práctica guiada</b><br>' + fmt(w) + '</div><div class="reloj-c"><span class="seg" data-s="' + v + '">' + v + ' s</span><button class="btn btn-p" data-reloj="' + v + '">Iniciar</button></div></div>';
+  if (t === "lista") return '<ul class="lst">' + v.map((x) => "<li>" + fmt(x) + "</li>").join("") + "</ul>";
+  if (t === "tabla") return '<table class="t' + (v.length > 2 ? " t3" : "") + '"><thead><tr>' + v.map((x) => "<th>" + esc(x) + "</th>").join("") + "</tr></thead><tbody>" + w.map((r) => "<tr>" + r.map((c, k) => '<td data-h="' + esc(v[k]) + '">' + fmt(c) + "</td>").join("") + "</tr>").join("") + "</tbody></table>";
+  if (t === "nota") return '<div class="nota">' + fmt(v) + "</div>";
+  if (t === "alerta") return '<div class="alerta">' + fmt(v) + "</div>";
+  if (t === "pendiente") return '<div class="pend"><b>Pendiente de definición institucional:</b> ' + fmt(v) + "</div>";
+  return "";
+}
+function pModulo() {
+  const m = MODULOS.find((x) => x.id === S.mid); if (!m) return ir("menu");
+  const st = M(m.id); const nL = m.paginas.length, nQ = m.repaso.length, total = nL + nQ + 1;
+  const i = Math.min(st.pag, total - 1);
+  let h = '<div class="card"><div class="kicker">Módulo ' + m.id + ' de ' + MODULOS.length + ' · ' + esc(m.titulo) + '</div>' +
+    '<div class="pbar" style="margin:.3rem 0 1rem"><span style="width:' + Math.round((i + 1) / total * 100) + '%"></span></div>';
+  let puede = true;
+  if (i < nL) {
+    const pg = m.paginas[i];
+    if (i === 0) h += '<p class="tenue"><b>Objetivo:</b> ' + esc(m.objetivo) + '</p>';
+    h += '<h2>' + esc(pg.t) + '</h2>' + pg.b.map(bloque).join("");
+  } else if (i < nL + nQ) {
+    const qi = i - nL, q = m.repaso[qi], r = st.resp[qi], ord = orden(q.ops.length, "r" + m.id + "-" + qi);
+    const resp = r && r.listo;
+    h += '<h2>Repaso ' + (qi + 1) + ' de ' + nQ + '</h2><div class="preg">' + esc(q.q) + '</div><div class="ops">' +
+      ord.map((oi, k) => { let c = "op"; if (resp) { if (oi === 0) c += " bien"; else if (r.sel === oi) c += " mal"; } else if (r && r.sel === oi) c += " sel";
+        return '<button class="' + c + '" data-o="' + oi + '"' + (resp ? " disabled" : "") + '><span class="l">' + LET[k] + '</span><span>' + esc(q.ops[oi]) + '</span></button>'; }).join("") + '</div>';
+    if (resp) h += '<div class="fb ' + (r.sel === 0 ? "ok" : "no") + '" role="status"><b>' + (r.sel === 0 ? "¡Correcto! " : "La respuesta correcta es: " + esc(q.ops[0]) + ". ") + '</b>' + esc(q.exp) + '</div>';
+    else { h += '<div class="acc"><button class="btn btn-p" id="bRev"' + (r && r.sel != null ? "" : " disabled") + '>Comprobar</button></div>'; puede = false; }
+  } else {
+    h += '<h2>¡Módulo completado!</h2><p>Terminó el módulo <b>' + esc(m.titulo) + '</b>.</p><ul class="lst"><li>' + m.paginas.map((p) => esc(p.t)).join("</li><li>") + '</li></ul>';
+    if (!st.hecho) { st.hecho = true; st.fecha = new Date().toISOString(); guardar(); barra(); }
+  }
+  const ult = i === total - 1;
+  h += '<div class="acc no-imp">' + (i > 0 ? '<button class="btn btn-s" id="bAnt">Anterior</button>' : "") +
+    (ult ? '<button class="btn btn-p" id="bMenu">' + (MODULOS[m.id] && !(S.mods[m.id + 1] && S.mods[m.id + 1].hecho) ? "Ir al módulo " + (m.id + 1) : (hechos() === MODULOS.length && !S.ev.aprobado ? "Ir a la evaluación final" : "Volver al menú")) + '</button>'
+      : '<button class="btn btn-p" id="bSig"' + (puede ? "" : " disabled") + '>Siguiente</button>') +
+    '<button class="btn btn-s der" id="bSalir">Guardar y salir</button><span class="paso">Página ' + (i + 1) + ' de ' + total + '</span></div></div>';
+  app().innerHTML = h;
+  app().querySelectorAll(".op[data-o]").forEach((b) => b.onclick = () => { const qi = i - nL; st.resp[qi] = { sel: +b.dataset.o }; guardar(); render(); });
+  if ($("#bRev")) $("#bRev").onclick = () => { st.resp[i - nL].listo = true; guardar(); render(); const f = app().querySelector(".fb"); if (f) f.scrollIntoView({ block: "nearest" }); };
+  if ($("#bAnt")) $("#bAnt").onclick = () => { st.pag = i - 1; guardar(); render(); arriba(); };
+  if ($("#bSig")) $("#bSig").onclick = () => { st.pag = i + 1; guardar(); render(); arriba(); };
+  if ($("#bMenu")) $("#bMenu").onclick = () => {
+    const sig = MODULOS[m.id];
+    if (sig && !(S.mods[sig.id] && S.mods[sig.id].hecho)) ir("modulo", { mid: sig.id });
+    else if (hechos() === MODULOS.length && !S.ev.aprobado) ir("evaluacion"); else ir("menu");
+  };
+  $("#bSalir").onclick = () => ir("menu");
+  app().querySelectorAll("[data-reloj]").forEach((b) => b.onclick = () => iniciarReloj(b));
+}
+
+/** Cuenta regresiva para practicar la técnica (no se guarda). */
+function iniciarReloj(b) {
+  if (RELOJ) { clearInterval(RELOJ); RELOJ = null; }
+  const caja = b.closest(".reloj"), seg = caja.querySelector(".seg"); let n = +b.dataset.reloj;
+  app().querySelectorAll(".reloj").forEach((c) => c.classList.remove("fin", "corre"));
+  caja.classList.add("corre"); b.textContent = "Reiniciar"; seg.textContent = n + " s";
+  RELOJ = setInterval(() => { n -= 1; seg.textContent = n + " s";
+    if (n <= 0) { clearInterval(RELOJ); RELOJ = null; caja.classList.remove("corre"); caja.classList.add("fin"); seg.textContent = "¡Listo!"; b.textContent = "Repetir"; } }, 1000);
+}
+
+function pEvaluacion() {
+  if (hechos() < MODULOS.length) return ir("menu");
+  const ev = S.ev;
+  if (!ev.actual) { ev.actual = { n: ev.intentos.length + 1, resp: {}, enviado: false }; guardar(); }
+  const a = ev.actual;
+  let h = '<div class="card"><div class="kicker">Evaluación final · intento ' + a.n + '</div><h1>Evaluación final: ' + esc(CURSO.titulo) + '</h1>';
+  if (!a.enviado) h += '<p>Responda las ' + EVALUACION.length + ' preguntas y pulse «Enviar respuestas». Se aprueba con <b>' + CURSO.aprobacion + ' %</b> (' + Math.ceil(CURSO.aprobacion * EVALUACION.length / 100) + ' aciertos o más).</p>';
+  else {
+    const ok = EVALUACION.filter((q, k) => a.resp[k] === 0).length, cal = Math.round(ok / EVALUACION.length * 100), aprueba = cal >= CURSO.aprobacion;
+    h += '<div class="resultado"><div class="cal ' + (aprueba ? "ok" : "no") + '">' + cal + ' %</div><p><b>' + ok + ' de ' + EVALUACION.length + '</b> respuestas correctas · ' + (aprueba ? "Evaluación aprobada" : "Evaluación no aprobada") + '</p></div>' +
+      '<div class="acc no-imp" style="justify-content:center;margin-top:0">' + (aprueba ? '<button class="btn btn-v" id="bComp">Ver e imprimir mi constancia</button>' : '<button class="btn btn-p" id="bOtra">Volver a intentarlo</button><button class="btn btn-s" id="bMenu">Repasar los módulos</button>') + '</div>';
+  }
+  EVALUACION.forEach((q, k) => {
+    const ord = orden(q.ops.length, "e" + a.n + "-" + k), sel = a.resp[k];
+    h += '<div class="evq"><div class="preg">' + (k + 1) + '. ' + esc(q.q) + '</div><div class="ops">' +
+      ord.map((oi, j) => { let c = "op"; if (a.enviado) { if (oi === 0) c += " bien"; else if (sel === oi) c += " mal"; } else if (sel === oi) c += " sel";
+        return '<button class="' + c + '" data-q="' + k + '" data-o="' + oi + '"' + (a.enviado ? " disabled" : "") + ' aria-pressed="' + (sel === oi) + '"><span class="l">' + LET[j] + '</span><span>' + esc(q.ops[oi]) + '</span></button>'; }).join("") + '</div>' +
+      (a.enviado ? '<div class="fb ' + (sel === 0 ? "ok" : "no") + '">' + (sel === 0 ? "<b>Correcto.</b> " : "<b>Correcta: " + esc(q.ops[0]) + ".</b> ") + esc(q.exp) + '</div>' : "") + '</div>';
+  });
+  const cont = Object.keys(a.resp).length;
+  if (!a.enviado) h += '<div class="acc no-imp"><button class="btn btn-p" id="bEnv"' + (cont === EVALUACION.length ? "" : " disabled") + '>Enviar respuestas</button><span class="paso">Contestadas: ' + cont + ' de ' + EVALUACION.length + '</span><button class="btn btn-s der" id="bSalir">Guardar y salir</button></div>';
+  h += '</div>';
+  app().innerHTML = h;
+  app().querySelectorAll("[data-q]").forEach((b) => b.onclick = () => {
+    a.resp[+b.dataset.q] = +b.dataset.o; guardar();
+    const y = window.scrollY; render(); window.scrollTo(0, y);
+  });
+  if ($("#bEnv")) $("#bEnv").onclick = () => {
+    a.enviado = true; const ok = EVALUACION.filter((q, k) => a.resp[k] === 0).length, cal = Math.round(ok / EVALUACION.length * 100);
+    ev.intentos.push({ n: a.n, fecha: new Date().toISOString(), aciertos: ok, cal });
+    if (cal >= CURSO.aprobacion) { ev.aprobado = true; ev.cal = cal; ev.fecha = new Date().toISOString(); }
+    guardar(); render(); arriba();
+  };
+  if ($("#bOtra")) $("#bOtra").onclick = () => { ev.actual = null; ir("evaluacion"); };
+  if ($("#bMenu")) $("#bMenu").onclick = () => { ev.actual = null; ir("menu"); };
+  if ($("#bComp")) $("#bComp").onclick = () => { ev.actual = null; ir("comprobante"); };
+  if ($("#bSalir")) $("#bSalir").onclick = () => ir("menu");
+}
+
+function pComprobante() {
+  if (!S.ev.aprobado) return ir("menu");
+  const ev = S.ev;
+  let h = '<div class="card comp"><div class="inst">' + esc(CURSO.institucion) + '</div><h1>' + esc(CURSO.constancia) + '</h1>' +
+    '<p style="text-align:center" class="tenue">' + CURSO.clave + ' · Curso virtual · ' + CURSO.duracion + '</p>' +
+    '<table class="t"><tbody>' +
+    '<tr><th style="width:38%">Nombre</th><td>' + esc(S.nombre) + '</td></tr>' +
+    '<tr><th>Número de empleado</th><td>' + esc(S.empleado || "—") + '</td></tr>' +
+    '<tr><th>Puesto</th><td>' + esc(S.puesto) + '</td></tr>' +
+    '<tr><th>Área o servicio</th><td>' + esc(S.area) + '</td></tr>' +
+    '<tr><th>Fecha de inicio</th><td>' + hoy(S.inicio) + '</td></tr>' +
+    '<tr><th>Fecha de acreditación</th><td>' + hoy(ev.fecha) + '</td></tr>' +
+    '<tr><th>Calificación final</th><td><b>' + ev.cal + ' %</b> (mínimo aprobatorio ' + CURSO.aprobacion + ' %) · intentos: ' + ev.intentos.length + '</td></tr>' +
+    (CURSO.vigenciaMeses ? '<tr><th>Vigencia</th><td>Hasta el ' + hoy(vence(ev.fecha, CURSO.vigenciaMeses)) + (CURSO.vigenciaNota ? ', ' + esc(CURSO.vigenciaNota) : '') + '</td></tr>' : '') +
+    '</tbody></table>' +
+    '<h3>Módulos concluidos</h3><table class="t"><thead><tr><th>Módulo</th><th>Fecha</th></tr></thead><tbody>' +
+    MODULOS.map((m) => '<tr><td>' + m.id + '. ' + esc(m.titulo) + '</td><td>' + (S.mods[m.id] && S.mods[m.id].fecha ? hoy(S.mods[m.id].fecha) : "—") + '</td></tr>').join("") + '</tbody></table>' +
+    (LISTA_V ? '<h3>' + esc(LISTA_V.titulo) + '</h3>' + LISTA_V.items.map((x) => '<div class="chk"><span class="c"></span><span>' + esc(x) + '</span></div>').join("") : '') +
+    '<div class="firmas">' + CURSO.firmas.map((f, k) => '<div>' + esc(f) + '<br>' + (k === 0 ? esc(S.nombre) : 'Nombre y firma') + '</div>').join("") + '</div>' +
+    '<p class="tenue" style="font-size:.8rem;margin-top:1.5rem">' + esc(CURSO.notaConstancia) + '</p>' +
+    '<div class="acc no-imp"><button class="btn btn-p" id="bImp">Imprimir o guardar como PDF</button><button class="btn btn-s" id="bResp">Descargar respaldo</button><button class="btn btn-s der" id="bMenu">Volver al menú</button></div></div>';
+  app().innerHTML = h;
+  $("#bImp").onclick = () => window.print(); $("#bResp").onclick = descargarRespaldo; $("#bMenu").onclick = () => ir("menu");
+}
+
+/* ---------- arranque ---------- */
+document.addEventListener("DOMContentLoaded", () => { S = null; render(); });
+</script>
+</body>
+</html>

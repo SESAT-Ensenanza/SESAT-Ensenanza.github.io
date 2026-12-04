@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prevención de caídas · CV-OBL-011</title>
+<!-- CV-OBL-011 Prevención de caídas — Hospital Tonalá Centro, SESAT.
+     Archivo único (HTML + CSS + JavaScript), funciona sin servidor.
+     Para editar textos: constantes CURSO, MODULOS, EVALUACION y LISTA. -->
+<style>
+/* Cursos virtuales sencillos HTC-SESAT — estilos, fondo claro */
+:root {
+  color-scheme: light;
+  --azul: #1F4E79; --azul2: #2D6CA3; --turq: #14A3A6; --turq-cl: #E3F5F5;
+  --verde: #2E9D5B; --verde-cl: #E6F5EC; --rojo: #B83227; --rojo-cl: #FBEAE8;
+  --ambar-cl: #FFF5E0; --fondo: #F4F7FA; --borde: #D9E2EA; --texto: #1B2733; --tenue: #536373;
+}
+* { box-sizing: border-box; }
+html { font-size: 18px; background: var(--fondo); }
+body { margin: 0; background: var(--fondo); color: var(--texto); font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; line-height: 1.6; }
+button, input, select { font: inherit; color: inherit; }
+.oculto { display: none !important; }
+:focus-visible { outline: 3px solid var(--turq); outline-offset: 2px; }
+
+header.barra { background: #fff; border-bottom: 1px solid var(--borde); position: sticky; top: 0; z-index: 10; }
+.barra-in { max-width: 900px; margin: 0 auto; padding: .6rem 1rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.marca { font-weight: 800; color: var(--azul); line-height: 1.2; }
+.marca small { display: block; font-weight: 600; color: var(--tenue); font-size: .72rem; }
+.prog { flex: 1 1 200px; }
+.prog .t { font-size: .75rem; color: var(--tenue); font-weight: 600; }
+.pbar { height: 10px; background: #E5ECF2; border-radius: 99px; overflow: hidden; }
+.pbar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--turq), var(--verde)); transition: width .5s; }
+
+main { max-width: 900px; margin: 0 auto; padding: 1.4rem 1rem 3rem; }
+.card { background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 1.5rem; box-shadow: 0 2px 10px rgba(16,42,67,.06); }
+.card + .card { margin-top: 1rem; }
+h1, h2, h3 { color: var(--azul); line-height: 1.25; margin: 0 0 .6rem; }
+h1 { font-size: 1.9rem; } h2 { font-size: 1.4rem; } h3 { font-size: 1.12rem; }
+p { margin: 0 0 .8rem; }
+.kicker { text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; font-weight: 800; color: var(--turq); margin-bottom: .2rem; }
+.tenue { color: var(--tenue); }
+ul.lst { margin: 0 0 .9rem; padding-left: 1.3rem; } ul.lst li { margin-bottom: .4rem; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border: 0; border-radius: 12px; padding: .75rem 1.3rem; font-weight: 700; cursor: pointer; min-height: 48px; font-size: 1rem; }
+.btn-p { background: var(--azul); color: #fff; } .btn-p:hover { background: #183F63; }
+.btn-s { background: #fff; color: var(--azul); border: 2px solid var(--azul); } .btn-s:hover { background: var(--fondo); }
+.btn-v { background: var(--verde); color: #fff; }
+.btn-x { background: #fff; color: var(--rojo); border: 2px solid #E7B5AF; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.acc { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 1.2rem; align-items: center; }
+.acc .der { margin-left: auto; }
+
+label { display: block; font-weight: 700; color: var(--azul); margin: .7rem 0 .3rem; }
+input[type=text], select { width: 100%; border: 2px solid var(--borde); border-radius: 10px; padding: .7rem .85rem; background: #fff; color: var(--texto); -webkit-text-fill-color: var(--texto); }
+input[type=text]:focus, select:focus { border-color: var(--turq); outline: none; }
+input::placeholder { color: #8A99A8; -webkit-text-fill-color: #8A99A8; }
+.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.aviso { font-size: .85rem; color: var(--tenue); margin-top: .5rem; }
+.error { color: var(--rojo); font-weight: 600; font-size: .9rem; min-height: 1.2rem; margin-top: .4rem; }
+
+.mods { display: grid; gap: .8rem; }
+.mod { display: flex; gap: 1rem; align-items: center; background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 1rem 1.1rem; }
+.mod .n { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 1.2rem; background: var(--turq-cl); color: #0E5A6B; flex: none; }
+.mod.hecho .n { background: var(--verde); color: #fff; }
+.mod.bloq { opacity: .6; }
+.mod .info { flex: 1; min-width: 0; }
+.mod .info b { display: block; color: var(--azul); font-size: 1.05rem; }
+.mod .info small { color: var(--tenue); }
+.estado { display: inline-block; font-size: .78rem; font-weight: 700; border-radius: 99px; padding: .1rem .6rem; margin-top: .2rem; }
+.e-ok { background: var(--verde-cl); color: #1E6B3E; } .e-cur { background: var(--ambar-cl); color: #7A4F0E; } .e-no { background: #EEF1F4; color: #5B6B7A; }
+
+.paso { font-size: .85rem; color: var(--tenue); font-weight: 600; }
+table.t { width: 100%; border-collapse: collapse; margin: .2rem 0 1rem; font-size: .95rem; }
+table.t th { background: var(--azul); color: #fff; text-align: left; padding: .5rem .7rem; }
+table.t td { padding: .5rem .7rem; border-bottom: 1px solid var(--borde); vertical-align: top; }
+table.t tr:nth-child(even) td { background: #F8FAFC; }
+.nota, .alerta, .pend { border-radius: 10px; padding: .8rem 1rem; margin: .4rem 0 1rem; border-left: 5px solid; }
+.nota { background: var(--turq-cl); border-color: var(--turq); }
+.alerta { background: var(--rojo-cl); border-color: var(--rojo); }
+.pend { background: var(--ambar-cl); border-color: #D69E2E; font-size: .9rem; }
+.pend b:first-child { color: #7A4F0E; }
+
+.preg { font-size: 1.12rem; font-weight: 700; margin-bottom: .9rem; }
+.ops { display: grid; gap: .6rem; }
+.op { text-align: left; display: flex; gap: .7rem; align-items: flex-start; background: #fff; border: 2px solid var(--borde); border-radius: 12px; padding: .75rem .9rem; cursor: pointer; min-height: 50px; }
+.op:hover:not([disabled]) { border-color: var(--turq); }
+.op .l { width: 28px; height: 28px; border-radius: 7px; background: var(--fondo); color: var(--azul); display: grid; place-items: center; font-weight: 800; flex: none; font-size: .88rem; }
+.op.sel { border-color: var(--azul); background: #F1F6FB; } .op.sel .l { background: var(--azul); color: #fff; }
+.op.bien { border-color: var(--verde); background: var(--verde-cl); } .op.bien .l { background: var(--verde); color: #fff; }
+.op.mal { border-color: var(--rojo); background: var(--rojo-cl); } .op.mal .l { background: var(--rojo); color: #fff; }
+.op[disabled] { cursor: default; }
+.fb { margin-top: 1rem; border-radius: 12px; padding: .9rem 1rem; }
+.fb.ok { background: var(--verde-cl); color: #1E5233; } .fb.no { background: var(--rojo-cl); color: #6E1F17; }
+.evq { border-top: 1px solid var(--borde); padding-top: 1.1rem; margin-top: 1.1rem; }
+.evq:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+.resultado { text-align: center; padding: 1rem 0; }
+.resultado .cal { font-size: 3rem; font-weight: 800; line-height: 1; }
+.cal.ok { color: var(--verde); } .cal.no { color: var(--rojo); }
+
+ol.pasos { counter-reset: p; list-style: none; margin: 0 0 1rem; padding: 0; }
+ol.pasos li { counter-increment: p; position: relative; padding: .55rem .7rem .55rem 3rem; border-bottom: 1px solid var(--borde); }
+ol.pasos li::before { content: counter(p); position: absolute; left: .4rem; top: .45rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--turq-cl); color: #0E5A6B; font-weight: 800; display: grid; place-items: center; font-size: .9rem; }
+.reloj { display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; background: #F1F6FB; border: 2px dashed #9DB8D3; border-radius: 12px; padding: .9rem 1rem; margin: .4rem 0 1rem; }
+.reloj > div:first-child { flex: 1 1 260px; font-size: .95rem; }
+.reloj-c { display: flex; align-items: center; gap: .8rem; }
+.reloj .seg { font-size: 1.8rem; font-weight: 800; color: var(--azul); min-width: 4.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.reloj.corre { border-color: var(--turq); background: var(--turq-cl); }
+.reloj.fin { border-color: var(--verde); background: var(--verde-cl); } .reloj.fin .seg { color: var(--verde); font-size: 1.3rem; }
+
+/* constancia */
+.comp h1 { font-size: 1.5rem; text-align: center; }
+.comp .inst { text-align: center; color: var(--tenue); margin-bottom: 1rem; }
+.chk { display: flex; gap: .6rem; align-items: flex-start; padding: .3rem 0; border-bottom: 1px dashed var(--borde); font-size: .95rem; }
+.chk .c { width: 18px; height: 18px; border: 2px solid #7F8C99; border-radius: 4px; flex: none; margin-top: .2rem; }
+.firmas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 2.5rem; text-align: center; font-size: .85rem; }
+.firmas div { border-top: 1px solid #555; padding-top: .3rem; }
+
+footer { text-align: center; color: var(--tenue); font-size: .8rem; padding: 1rem; }
+.toast { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); background: var(--azul); color: #fff; padding: .7rem 1.1rem; border-radius: 10px; z-index: 30; box-shadow: 0 6px 20px rgba(0,0,0,.18); max-width: 90vw; }
+.velo { position: fixed; inset: 0; background: rgba(16,32,48,.45); display: grid; place-items: center; padding: 1rem; z-index: 40; }
+.modal { background: #fff; border-radius: 14px; padding: 1.4rem; max-width: 520px; width: 100%; }
+
+@media (max-width: 640px) {
+  html { font-size: 17px; }
+  .card { padding: 1.1rem; }
+  .campos { grid-template-columns: 1fr; }
+  .acc .btn { flex: 1 1 auto; } .acc .der { margin-left: 0; }
+  h1 { font-size: 1.55rem; }
+  .firmas { grid-template-columns: 1fr; gap: 2rem; }
+  table.t { font-size: .88rem; }
+  table.t td { overflow-wrap: anywhere; }
+  table.t3 thead { display: none; }
+  table.t3, table.t3 tbody, table.t3 tr, table.t3 td { display: block; width: 100%; }
+  table.t3 tr { border: 1px solid var(--borde); border-radius: 10px; margin-bottom: .7rem; overflow: hidden; }
+  table.t3 td { border-bottom: 1px solid var(--borde); background: #fff !important; }
+  table.t3 td:first-child { background: #F1F6FB !important; }
+  table.t3 td:last-child { border-bottom: 0; }
+  table.t3 td:not(:first-child)::before { content: attr(data-h); display: block; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--tenue); }
+}
+@media print {
+  html, body { background: #fff; font-size: 11pt; }
+  header.barra, footer, .no-imp, .toast, .reloj { display: none !important; }
+  main { padding: 0; max-width: none; }
+  .card { border: 0; box-shadow: none; padding: 0; }
+  table.t th { background: #1F4E79 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { margin: 12mm; }
+  .comp h1 { font-size: 1.3rem; margin-bottom: .2rem; } .comp .inst { margin-bottom: .3rem; }
+  .comp table.t { margin-bottom: .5rem; font-size: 9.5pt; } .comp table.t th, .comp table.t td { padding: .22rem .5rem; }
+  .comp h3 { margin: .4rem 0 .2rem; font-size: 10.5pt; } .chk { padding: .12rem 0; font-size: 9.5pt; }
+  .firmas { margin-top: 1.6rem; } .comp > p.tenue { margin-top: .6rem !important; }
+}
+
+</style>
+</head>
+<body>
+<header class="barra oculto" id="barra"><div class="barra-in">
+  <div class="marca">Prevención de caídas<small>CV-OBL-011 · Hospital Tonalá Centro, SESAT</small></div>
+  <div class="prog"><div class="t" id="ptxt"></div><div class="pbar" role="progressbar" aria-label="Avance del curso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="pbar"></span></div></div>
+</div></header>
+<main id="app"></main>
+<input type="file" id="archivo" accept=".json,application/json" hidden>
+<footer>HTC-SESAT-ENS-CV-OBL-011-V1 · Jefatura de Enseñanza e Investigación · Hospital Tonalá Centro, SESAT</footer>
+<script>
+/* ==========================================================================
+   CONTENIDO — CV-OBL-011 Prevención de caídas
+   Acción Esencial para la Seguridad del Paciente 6 (AESP 6): Reducción del
+   riesgo de daño al paciente por causa de caídas.
+   Fuentes: Acuerdo DOF 08/09/2017, Anexo Único modificado por Acuerdo DOF
+   16/06/2023 (AESP 6A, 6B y 6C); CSG, Manual de hospitales MOCEBPASS
+   versión 19.03.26, Estándar 6/31 y Estándar C 1/6.
+   Fuente única para el curso HTML y para el documento de sustento (.docx).
+   Bloques: ["p"] · ["lista"] · ["pasos"] · ["tabla", encabezados, filas] · ["nota"]
+   · ["alerta"] · ["pendiente"] · ["reloj", segundos, texto]
+   Preguntas: la PRIMERA opción es la correcta (el curso las baraja al mostrarlas).
+   Casos clínicos: todos ficticios.
+   ========================================================================== */
+const CURSO = {
+  clave: "HTC-SESAT-ENS-CV-OBL-011-V1",
+  corta: "CV-OBL-011",
+  titulo: "Prevención de caídas",
+  subtitulo: "Reducción del riesgo de daño al paciente por causa de caídas (Acción Esencial para la Seguridad del Paciente 6)",
+  institucion: "Hospital Tonalá Centro, SESAT · Jefatura de Enseñanza e Investigación",
+  duracion: "1 hora 10 minutos",
+  aprobacion: 80,
+  tipo: "Curso obligatorio para el personal en contacto con pacientes",
+  presentacion: "Una caída puede convertir una estancia breve en una fractura, un traumatismo de cráneo o una cirugía que nadie esperaba. La mayoría se pueden prevenir con acciones sencillas que se aplican todos los días. Este curso le enseña a evaluar el riesgo, a aplicar las medidas de seguridad, a mantener un entorno seguro y a actuar si un paciente se cae. Es obligatorio para **todo el personal en contacto con pacientes**: enfermería, medicina, camillería, intendencia, conservación, hemodiálisis, imagen y personal en formación. Se renueva cada año.",
+  guardado: "caidas_CV-OBL-011_v1",
+  appId: "CAIDAS_CV-OBL-011",
+  archivo: "Caidas",
+  constancia: "Constancia de acreditación · Prevención de caídas",
+  vigenciaMeses: 12,
+  vigenciaNota: "o antes, si en su servicio ocurren caídas o la supervisión detecta fallas que requieran reforzar la capacitación",
+  firmas: ["Trabajador(a)", "Jefe(a) inmediato(a)", "Jefatura de Enseñanza e Investigación"],
+  notaConstancia: "Entregue esta constancia firmada a su jefe inmediato. La Jefatura de Enseñanza conserva el registro y lo comparte con el Comité de Calidad y Seguridad del Paciente (COCASEP) como evidencia de la capacitación en la Acción Esencial 6. Esta constancia es institucional; no es una certificación profesional.",
+};
+
+const MODULOS = [
+  /* ------------------------------------------------------------------ 1 */
+  { id: 1, titulo: "Las caídas y la seguridad del paciente", min: 10,
+    objetivo: "Explicar por qué las caídas son un riesgo prioritario, qué establece la normativa y qué le corresponde a cada integrante del personal.",
+    paginas: [
+      { t: "Por qué importan las caídas", b: [
+        ["p", "Una **caída** es un suceso no intencionado en el que la persona pierde el equilibrio y termina en el piso o en otra superficie más baja que la que ocupaba. En un hospital ocurre sobre todo al levantarse de la cama, al ir al baño, durante los traslados y al incorporarse después de un procedimiento."],
+        ["p", "El Consejo de Salubridad General reconoce las caídas como **una de las causas más frecuentes de daño evitable** en los establecimientos de atención médica."],
+        ["tabla", ["Consecuencia", "Ejemplo"], [
+          ["**Lesión física**", "Fractura de cadera o de muñeca, heridas, traumatismo de cráneo; en pacientes con anticoagulante, hemorragia."],
+          ["**Más días de estancia**", "Estudios, interconsultas o cirugía que no estaban previstos."],
+          ["**Pérdida de confianza y de autonomía**", "Miedo a volver a caminar; el paciente deja de moverse y se debilita."],
+          ["**Para el hospital**", "Eventos adversos o centinela, quejas y costos que se pudieron evitar."]]]] },
+      { t: "Qué establece la normativa", b: [
+        ["tabla", ["Nivel", "Fuente", "Qué establece"], [
+          ["**Disposición obligatoria**", "Acuerdo que hace obligatorias las Acciones Esenciales para la Seguridad del Paciente (DOF 08/09/2017); su Anexo se actualizó por Acuerdo publicado en el DOF el 16/06/2023", "**Acción Esencial 6:** 6A, evaluación y reevaluación del riesgo; 6B, acciones de seguridad; 6C, acciones de la organización. Toda caída se registra y se notifica conforme a la Acción Esencial 7."],
+          ["**Estándar de certificación**", "Consejo de Salubridad General, Manual de hospitales (MOCEBPASS), Estándar 6/31, indispensable", "Proceso institucional estandarizado con seis componentes, medidas individualizadas, educación al paciente, supervisión y acciones de mejora."],
+          ["**Procedimiento institucional**", "Hospital Tonalá Centro", "Herramienta de evaluación, formato de registro, identificación visual del riesgo y responsables."]]],
+        ["nota", "**Objetivo de la Acción Esencial 6:** prevenir el daño al paciente asociado a las caídas, mediante la evaluación y la reducción del riesgo."],
+        ["pendiente", "Procedimiento institucional de prevención de caídas, con su clave en el sistema de control documental (HTC-SESAT-CAL-PNO-001-V1)."]] },
+      { t: "Quién participa", b: [
+        ["tabla", ["Quién", "Qué le corresponde"], [
+          ["**Enfermería**", "Evaluar y reevaluar el riesgo, aplicar las medidas, registrar, identificar el riesgo e informar al paciente y a su familia."],
+          ["**Medicina**", "Considerar el riesgo de caída al prescribir, valorar al paciente después de una caída e indicar la sujeción solo cuando sea necesaria, conforme al protocolo."],
+          ["**Camillería**", "Trasladar con barandales elevados o en silla de ruedas con frenos que funcionen; revisar el equipo antes de cada traslado."],
+          ["**Intendencia**", "Mantener los pisos secos y colocar la señalización cuando estén mojados; dejar libres las áreas de tránsito."],
+          ["**Conservación y mantenimiento**", "Reparar barandales, frenos, timbres, luminarias y barras de sujeción."],
+          ["**Todo el personal**", "Reportar de inmediato las fallas de equipo y las condiciones inseguras, y avisar si ve a un paciente en riesgo."],
+          ["**Paciente y familia**", "Pedir ayuda para movilizarse y no dejar solo al paciente sin avisar a enfermería."]]]] },
+    ],
+    repaso: [
+      { q: "¿Cuál es el objetivo de la Acción Esencial 6?", ops: ["Prevenir el daño al paciente asociado a las caídas", "Reducir los costos de hospitalización", "Evitar quejas de los familiares", "Llevar una bitácora de caídas"], exp: "La Acción Esencial 6 busca prevenir el daño asociado a las caídas evaluando y reduciendo el riesgo." },
+      { q: "Una auxiliar de intendencia termina de trapear el pasillo de Hospitalización. ¿Qué le corresponde para prevenir caídas?", ops: ["Colocar la señalización de piso mojado hasta que el piso esté seco", "Nada; la prevención de caídas es tarea de enfermería", "Avisar al terminar el turno", "Abrir las ventanas"], exp: "La Acción Esencial 6C pide al personal de limpieza mantener los pisos secos y señalizarlos cuando estén mojados." }],
+  },
+
+  /* ------------------------------------------------------------------ 2 */
+  { id: 2, titulo: "Evaluación y reevaluación del riesgo", min: 15,
+    objetivo: "Evaluar y reevaluar el riesgo de caída en los momentos que establece la Acción Esencial 6, registrar el resultado e informar al paciente y a su familia.",
+    paginas: [
+      { t: "A quién y con qué se evalúa", b: [
+        ["lista", [
+          "**Obligatorio (AESP 6A):** el personal de salud evalúa el riesgo de caídas **en todos los pacientes**, con una herramienta validada acorde a las características de los pacientes del establecimiento. Esto incluye Urgencias, Hospitalización, Hemodiálisis y los servicios ambulatorios.",
+          "**Estándar de certificación (CSG 6/31):** la evaluación se hace **al ingreso**, como parte de la valoración clínica inicial, con una herramienta validada o con criterios clínicos definidos por el hospital.",
+          "La edad por sí sola no excluye el riesgo: un paciente joven con dolor intenso, sedación o sangrado también puede caer."]],
+        ["nota", "**Recomendación:** en la literatura existen herramientas validadas, como la escala de Morse y la de Downton para adultos y la escala Humpty Dumpty para pacientes pediátricos. El hospital elige la suya según el perfil de sus pacientes; el puntaje y los niveles de riesgo los define esa herramienta."],
+        ["pendiente", "Herramienta institucional de evaluación del riesgo de caídas para adultos, pacientes pediátricos, obstétricas y pacientes de Hemodiálisis, y formato de registro con su clave."]] },
+      { t: "Los cinco criterios de riesgo", b: [
+        ["p", "El protocolo de prevención de caídas de las Acciones Esenciales se basa en cinco criterios. La herramienta del hospital debe permitir identificarlos:"],
+        ["tabla", ["Criterio", "Ejemplos"], [
+          ["**I. Limitación física**", "Debilidad, dificultad para caminar, uso de bastón o andadera, amputación, déficit visual o auditivo."],
+          ["**II. Estado mental alterado**", "Confusión, desorientación, agitación, somnolencia o efecto de la anestesia."],
+          ["**III. Tratamiento farmacológico que implique riesgo**", "Sedantes e hipnóticos, opioides, antihipertensivos, diuréticos, hipoglucemiantes, laxantes."],
+          ["**IV. Problemas de idioma o socioculturales**", "No comprende las indicaciones, habla otra lengua o no acostumbra pedir ayuda."],
+          ["**V. Pacientes sin factores de riesgo evidentes**", "También reciben las acciones generales de seguridad."]]],
+        ["nota", "Los ejemplos ilustran cada criterio. Lo que decide el nivel de riesgo es la herramienta institucional, aplicada y registrada."]] },
+      { t: "Cuándo reevaluar", b: [
+        ["p", "**Obligatorio (AESP 6A):** el riesgo se reevalúa en cuatro momentos:"],
+        ["pasos", [
+          "**Al cambio de turno.**",
+          "**Al cambio de área o servicio** (por ejemplo, de Urgencias a Hospitalización, o al regresar de quirófano).",
+          "**Ante un cambio en el estado de salud** (dolor, sangrado, fiebre, mareo, confusión, sedación).",
+          "**Ante un cambio o modificación del tratamiento farmacológico.**"]],
+        ["nota", "**Estándar de certificación (CSG, Estándar C 1/6):** la evaluación del riesgo de caídas se hace desde el primer contacto, **al menos una vez por turno** y según la necesidad del paciente."],
+        ["tabla", ["Situación", "Por qué se reevalúa"], [
+          ["Una paciente regresa de quirófano todavía somnolienta", "Cambio de área y del estado de salud"],
+          ["A un paciente se le indica un diurético por la tarde", "Cambio del tratamiento farmacológico"],
+          ["Un paciente refiere mareo al terminar su sesión de hemodiálisis", "Cambio del estado de salud"],
+          ["Llega el turno nocturno", "Cambio de turno"]]]] },
+      { t: "Registrar, identificar e informar", b: [
+        ["lista", [
+          "**Registre** el resultado de cada evaluación en el expediente clínico (hoja de enfermería), con la fecha, la hora y las medidas aplicadas, de modo que el siguiente turno pueda dar seguimiento (CSG 6/31, inciso d; NOM-004-SSA3-2012).",
+          "**Identifique** el riesgo de caídas en la tarjeta de cabecera o a pie de cama, o con otro medio que lo muestre durante los traslados (AESP 6B; CSG 6/31, inciso e).",
+          "**Informe** al paciente, al familiar, al cuidador o al acompañante cuál es el riesgo y qué medidas se aplican, incluido que pida ayuda al personal para movilizarse (AESP 6A; CSG 6/31, inciso f). Compruebe que entendió."]],
+        ["alerta", "Una evaluación que no se traduce en medidas no protege al paciente. El resultado siempre debe convertirse en acciones."],
+        ["pendiente", "Medio de identificación visual del riesgo (color, símbolo o etiqueta) y material educativo para el paciente y su familia."]] },
+    ],
+    repaso: [
+      { q: "¿A qué pacientes se les evalúa el riesgo de caída?", ops: ["A todos los pacientes", "Solo a los mayores de 65 años", "Solo a los que ya se cayeron antes", "Solo a los hospitalizados más de 24 horas"], exp: "La Acción Esencial 6A establece que la evaluación se realiza en todos los pacientes." },
+      { q: "A un paciente hospitalizado se le indica un diurético por la tarde. ¿Qué procede?", ops: ["Reevaluar su riesgo de caída", "Esperar a la reevaluación semanal", "No hacer nada hasta el egreso", "Solo avisar a la familia"], exp: "Un cambio o modificación del tratamiento farmacológico es uno de los cuatro momentos de reevaluación." }],
+  },
+
+  /* ------------------------------------------------------------------ 3 */
+  { id: 3, titulo: "Medidas de seguridad para prevenir caídas", min: 15,
+    objetivo: "Aplicar las acciones de seguridad para todos los pacientes y las específicas para pacientes pediátricos y con agitación psicomotora, e individualizarlas según el riesgo.",
+    paginas: [
+      { t: "Para todos los pacientes: cama, camilla y traslados", b: [
+        ["p", "**Obligatorio (AESP 6B).** Acciones para todos los pacientes:"],
+        ["lista", [
+          "**Levante siempre los barandales** cuando el paciente esté en cama o camilla, y verifique que funcionen.",
+          "Verifique que funcionen los **descansabrazos y descansapiés** de las sillas de ruedas.",
+          "Traslade en **camilla con barandales elevados** o en **silla de ruedas con frenos** que funcionen.",
+          "**Acompañe al baño** al paciente, según su condición clínica y su edad.",
+          "Realice la **sujeción solo si es necesaria** y conforme al protocolo del establecimiento.",
+          "**Identifique el riesgo** en la tarjeta de cabecera o a pie de cama."]],
+        ["nota", "**Recomendación:** mantenga la cama en su posición más baja cuando el paciente está en reposo y los frenos aplicados siempre que la cama, la camilla o la silla estén detenidas."],
+        ["pendiente", "Protocolo institucional de sujeción de pacientes (indicación, técnica, vigilancia y registro)."]] },
+      { t: "Para todos los pacientes: entorno inmediato y movilización", b: [
+        ["lista", [
+          "Acerque al paciente sus **apoyos**: bastón, andadera, silla de ruedas, lentes.",
+          "Deje el **timbre de llamado y el interruptor de la luz al alcance** del paciente.",
+          "Mantenga **iluminación nocturna** y puertas abiertas, sin cortinas que impidan la vigilancia.",
+          "Coloque un **banco de altura** cerca de la cama y, si es necesario, una **silla de baño** en la regadera.",
+          "Recomiende **calzado cerrado y antiderrapante**.",
+          "**Incorpore al paciente de forma gradual**, sobre todo si estuvo mucho tiempo acostado, y explíquele a él y a su familia cómo hacerlo.",
+          "Informe a la familia que **movilizar al paciente requiere ayuda** del personal o de otra persona, y que no debe separarse de él sin avisar a enfermería.",
+          "**Reporte de inmediato** las fallas o faltantes de equipo y pida que se retire de la habitación el equipo o mobiliario que no se usa."]],
+        ["p", "**Recomendación: incorporación gradual en cuatro pasos.**"],
+        ["pasos", [
+          "Eleve la cabecera y espere unos momentos.",
+          "Ayude al paciente a sentarse en la orilla de la cama, con los pies apoyados en el piso.",
+          "Pregúntele si siente mareo o visión borrosa; si es así, vuelva a recostarlo y avise.",
+          "Ayúdelo a ponerse de pie con apoyo y espere unos segundos antes de caminar."]],
+        ["reloj", 20, "Imagine la habitación de un paciente y nombre cinco medidas que revisaría antes de que termine el tiempo: barandales, frenos, timbre, luz y calzado."]] },
+      { t: "Pacientes pediátricos y con agitación psicomotora", b: [
+        ["tabla", ["Grupo", "Acciones (AESP 6B)"], [
+          ["**Pacientes pediátricos**", "Si el menor debe permanecer en la cuna: barandales elevados y frenos colocados. Si se le saca de la cuna, siempre acompañado por personal de salud o por un familiar, cuidador o acompañante."],
+          ["**Agitación psicomotora o alteraciones psiquiátricas**", "Barandales elevados. Un familiar, cuidador o acompañante permanece siempre con el paciente."]]],
+        ["nota", "La Acción Esencial 6 no fija acciones específicas para pacientes obstétricas; el hospital las define en su procedimiento según el perfil de sus pacientes."],
+        ["tabla", ["Situación del hospital", "Medidas recomendadas"], [
+          ["**Urgencias**: paciente en camilla, en pasillo u observación", "Barandales elevados siempre, frenos aplicados, timbre o forma de llamar al personal, acompañante informado."],
+          ["**Hemodiálisis**: fin de la sesión", "Incorporación gradual por el riesgo de hipotensión, frenos del sillón aplicados y acompañamiento al levantarse y al salir."],
+          ["**Posquirúrgico o sedación**", "Reevaluación al llegar al servicio, barandales elevados y no levantarse sin ayuda."],
+          ["**Traslados a estudios**", "Camilla con barandales o silla con frenos, y riesgo identificado durante el traslado."]]],
+        ["pendiente", "Medidas específicas para pacientes obstétricas y para la Unidad de Hemodiálisis en el procedimiento institucional."]] },
+      { t: "Medidas individualizadas según el riesgo", b: [
+        ["p", "Además de las acciones generales, cada paciente recibe medidas según sus factores de riesgo y el nivel que arroje la herramienta (CSG 6/31, requisito 4):"],
+        ["tabla", ["Factor de riesgo", "Medida adicional"], [
+          ["Limitación física", "Ayuda para movilizarse y apoyos al alcance."],
+          ["Estado mental alterado", "Vigilancia estrecha, acompañante permanente y barandales elevados."],
+          ["Fármacos de riesgo", "Incorporación gradual, vigilancia de mareo o somnolencia y comentario con el médico para revisar la medicación."],
+          ["Idioma o barreras socioculturales", "Comunicación con apoyo de un familiar o intérprete y comprobación de lo que entendió."],
+          ["Sin factores evidentes", "Acciones generales para todos los pacientes."]]],
+        ["nota", "**Caso (ficticio):** un paciente de 78 años, con diurético y uso de andadera, ingresa a Hospitalización. La enfermera aplica la herramienta: riesgo alto. Coloca la identificación en la tarjeta de cabecera, deja la andadera y el timbre al alcance, baja la cama, explica a la hija que debe pedir ayuda para llevarlo al baño y registra todo en la hoja de enfermería. En el cambio de turno, la enfermera que recibe reevalúa y confirma las medidas."]] },
+    ],
+    repaso: [
+      { q: "Un paciente está en camilla en el pasillo de Urgencias esperando cama. ¿Cómo deben estar los barandales?", ops: ["Levantados siempre, verificando que funcionen", "Abajo, para que pueda bajar solo", "Solo uno levantado", "Levantados solo durante la noche"], exp: "La Acción Esencial 6B pide levantar siempre los barandales cuando el paciente está en cama o camilla." },
+      { q: "¿Cuándo se realiza la sujeción de un paciente para prevenir caídas?", ops: ["Solo si es necesaria y conforme al protocolo del establecimiento", "Siempre que el paciente tenga riesgo alto", "Cuando la familia lo pide", "Nunca está permitida"], exp: "La sujeción es una medida de excepción: solo si es necesaria y conforme al protocolo institucional." }],
+  },
+
+  /* ------------------------------------------------------------------ 4 */
+  { id: 4, titulo: "Un entorno seguro: acciones de la organización", min: 10,
+    objetivo: "Identificar las condiciones del entorno que aumentan el riesgo de caídas, reportarlas y participar en su corrección.",
+    paginas: [
+      { t: "Lo que verifica el hospital (AESP 6C)", b: [
+        ["p", "**Obligatorio (AESP 6C):** una persona designada por el establecimiento verifica las condiciones del entorno arquitectónico y de limpieza:"],
+        ["lista", [
+          "Baños y regaderas con **barras de sujeción**, y piso y tapetes **antiderrapantes** en las regaderas.",
+          "**Señalización** de rutas de evacuación, escaleras, rampas y desniveles.",
+          "**Sin escalones** a la entrada o a la salida del baño.",
+          "Escaleras y rampas con material antiderrapante y **barandales**, y escalones de la misma altura.",
+          "Áreas de tránsito **libres de obstáculos** para el personal, los pacientes en silla de ruedas y las camillas.",
+          "Mobiliario y **cables en su lugar**.",
+          "Bastones, muletas y andaderas con **gomas** en los puntos de apoyo.",
+          "**Iluminación** adecuada en las áreas de atención y en la central de enfermeras.",
+          "Personal de limpieza que mantiene los **pisos secos** y los **señaliza** cuando están mojados."]],
+        ["pendiente", "Persona designada para la verificación del entorno, lista de verificación y frecuencia."]] },
+      { t: "El papel de cada área", b: [
+        ["tabla", ["Área", "Qué hace"], [
+          ["**Intendencia**", "Trapea por secciones y deja siempre un paso seco; coloca la señalización y la retira cuando el piso ya está seco; no deja cubetas ni equipo en el paso."],
+          ["**Conservación y mantenimiento**", "Atiende con prioridad los reportes de barandales, frenos, timbres, luminarias y barras de sujeción."],
+          ["**Camillería**", "Revisa frenos, barandales, descansabrazos y descansapiés antes de cada traslado; retira de uso el equipo dañado."],
+          ["**Enfermería y medicina**", "Revisan la unidad del paciente en cada turno y piden el retiro del mobiliario que no se usa."],
+          ["**Todo el personal**", "Retira obstáculos del paso y reporta cualquier condición insegura que observe."]]]] },
+      { t: "Reportar fallas y condiciones inseguras", b: [
+        ["pasos", [
+          "**Detecte:** un barandal que no sube, un freno que no sujeta, un timbre que no suena, un foco fundido, un derrame en el piso.",
+          "**Proteja:** retire de uso el equipo, señalice el área o reubique al paciente en un lugar seguro.",
+          "**Reporte de inmediato** a su jefe inmediato y a Conservación (AESP 6B).",
+          "**Notifique** la condición insegura en el sistema de notificación de eventos (Acción Esencial 7; curso HTC-SESAT-ENS-CV-OBL-004).",
+          "**Verifique** que la falla se corrigió antes de volver a usar el equipo."]],
+        ["alerta", "Un equipo con falla no se usa «solo por esta vez». Una camilla sin frenos o un barandal que no sube es una caída esperando a ocurrir."]] },
+    ],
+    repaso: [
+      { q: "El freno de una silla de ruedas no sujeta. ¿Qué hace?", ops: ["La retira de uso, la señaliza y reporta la falla de inmediato", "La usa con cuidado hasta que termine el turno", "La deja en el pasillo sin avisar", "Pide al paciente que la sostenga"], exp: "Las fallas de equipo relacionadas con la seguridad del paciente se reportan de inmediato y el equipo no se usa." },
+      { q: "¿Qué acción corresponde al personal de limpieza según la Acción Esencial 6C?", ops: ["Mantener los pisos secos y señalizar cuando estén mojados", "Evaluar el riesgo de caída", "Indicar la sujeción del paciente", "Modificar la medicación del paciente"], exp: "El personal de limpieza mantiene los pisos secos y coloca la señalización cuando están mojados." }],
+  },
+
+  /* ------------------------------------------------------------------ 5 */
+  { id: 5, titulo: "Si ocurre una caída: atención, notificación y mejora", min: 10,
+    objetivo: "Actuar de forma segura ante la caída de un paciente, registrarla y notificarla, y conocer cómo se supervisa el proceso para mejorarlo.",
+    paginas: [
+      { t: "Qué hacer ante una caída", b: [
+        ["pasos", [
+          "**No levante al paciente de inmediato.** Pida ayuda y permanezca con él.",
+          "**Valore:** estado de alerta, respiración, dolor, deformidades, sangrado y si se golpeó la cabeza; tome los signos vitales si es personal clínico.",
+          "**Avise al médico responsable** para que valore al paciente.",
+          "**Movilice con ayuda** y con la técnica adecuada solo cuando sea seguro. Si sospecha fractura o lesión de columna, no lo mueva y espere la indicación médica.",
+          "**Dé seguimiento clínico** al paciente durante su estancia, hasta el egreso (obligatorio, AESP 6).",
+          "**Reevalúe el riesgo** y refuerce las medidas.",
+          "**Informe** a la familia lo ocurrido y las medidas que se tomaron."]],
+        ["alerta", "Si el paciente se golpeó la cabeza y toma anticoagulante o antiagregante, avise de inmediato al médico y vigílelo estrechamente, aunque se vea bien: puede presentar sangrado dentro del cráneo horas después."],
+        ["pendiente", "Protocolo institucional de atención posterior a una caída (valoración, estudios, vigilancia y registro)."]] },
+      { t: "Registrar y notificar", b: [
+        ["lista", [
+          "**Obligatorio (AESP 6):** toda caída se **registra y se notifica de inmediato**, siguiendo el protocolo del establecimiento para el reporte de eventos (Acción Esencial 7).",
+          "**Registre en el expediente clínico** la hora, las circunstancias, los hallazgos, la atención brindada y el aviso al médico.",
+          "**Notifique aunque no haya lesión.** Si la caída causa daño, es un evento adverso; si causa la muerte o un daño grave, se analiza como evento centinela. Si el paciente estuvo a punto de caer y se evitó a tiempo, es una cuasifalla y también se notifica (curso HTC-SESAT-ENS-CV-OBL-004)."]],
+        ["nota", "Notificar no es acusar. Cada notificación permite encontrar qué falló en el proceso (un freno, la iluminación, una reevaluación omitida) y corregirlo para que no le pase a otro paciente."]] },
+      { t: "Supervisión y mejora", b: [
+        ["lista", [
+          "**Estándar de certificación (CSG 6/31):** el hospital supervisa el proceso de forma sistemática mediante **observación directa, auditoría documental o verificación cruzada**.",
+          "Los resultados se analizan **con participación del personal** involucrado.",
+          "Las acciones de mejora se incluyen en el **plan de mejora de la calidad y seguridad del paciente**.",
+          "El **Comité de Calidad y Seguridad del Paciente (COCASEP)** analiza los datos y da seguimiento a los acuerdos."]],
+        ["tabla", ["Tipo", "Ejemplo de indicador (recomendación)"], [
+          ["Proceso", "Pacientes con evaluación del riesgo al ingreso ÷ pacientes ingresados × 100"],
+          ["Proceso", "Pacientes reevaluados en el cambio de turno ÷ pacientes revisados × 100"],
+          ["Resultado", "Caídas notificadas por cada 1 000 días-paciente"]]],
+        ["nota", "Lo esencial: evaluar a todos los pacientes; reevaluar en cada cambio de turno, de área, de estado de salud o de tratamiento; registrar e identificar el riesgo; informar al paciente y a su familia; barandales, frenos, timbre, luz y calzado; un entorno sin obstáculos ni pisos mojados; y ante una caída, no levantar de inmediato, avisar, dar seguimiento y notificar."],
+        ["p", "Al aprobar la evaluación final obtendrá su **constancia de acreditación**. Imprímala, fírmela y entréguela a su jefe inmediato."]] },
+    ],
+    repaso: [
+      { q: "Encuentra a una paciente en el piso junto a su cama. ¿Qué hace primero?", ops: ["Pide ayuda, permanece con ella y la valora antes de moverla", "La levanta de inmediato y la acuesta", "Va a buscar al médico y la deja sola", "Espera a que se levante sola"], exp: "No se levanta al paciente de inmediato: primero se pide ayuda, se le acompaña y se valora si hay lesiones." },
+      { q: "Un paciente se cayó pero no presenta lesión. ¿Se notifica?", ops: ["Sí; toda caída se registra y se notifica de inmediato", "No; solo se notifican las caídas con lesión", "Solo si la familia se queja", "Solo si ocurre de noche"], exp: "La Acción Esencial 6 indica registrar y notificar de inmediato toda caída, conforme a la Acción Esencial 7." }],
+  },
+];
+
+/* Evaluación final: 15 reactivos, 3 por módulo. Primera opción = correcta. */
+const EVALUACION = [
+  { m: 1, q: "¿Qué disposición hace obligatoria la Acción Esencial 6 para todos los integrantes del Sistema Nacional de Salud?", ops: ["El Acuerdo publicado en el DOF el 8 de septiembre de 2017, cuyo Anexo se actualizó en junio de 2023", "Una recomendación opcional de cada hospital", "La NOM-087-SEMARNAT-SSA1-2002", "El reglamento interior de trabajo"], exp: "Las Acciones Esenciales son obligatorias por Acuerdo publicado en el DOF el 08/09/2017; su Anexo se modificó por Acuerdo del 16/06/2023." },
+  { m: 1, q: "¿Quién participa en la prevención de caídas?", ops: ["Todo el personal en contacto con el paciente o con su entorno, además del paciente y su familia", "Solo el personal de enfermería", "Solo el personal médico", "Solo el personal de mantenimiento"], exp: "Enfermería, medicina, camillería, intendencia, conservación, el paciente y la familia tienen tareas en la prevención." },
+  { m: 1, q: "Según el Consejo de Salubridad General, ¿con qué debe contar el hospital para la evaluación del riesgo de caídas?", ops: ["Un proceso institucional estandarizado de evaluación y reevaluación, supervisado y con acciones de mejora", "Una bitácora de caídas sin análisis", "Un letrero en cada piso", "Un seguro contra accidentes"], exp: "El Estándar 6/31 exige un proceso estandarizado, medidas individualizadas, educación, supervisión y mejora." },
+  { m: 2, q: "¿Cuál de los siguientes es uno de los cinco criterios de riesgo de caída?", ops: ["Tratamiento farmacológico que implique riesgo", "Grupo sanguíneo", "Tipo de dieta", "Número de visitas"], exp: "Los criterios son limitación física, estado mental alterado, fármacos de riesgo, problemas de idioma o socioculturales, y pacientes sin factores evidentes." },
+  { m: 2, q: "Un paciente de 30 años pasa de Urgencias a Hospitalización después de recibir un analgésico opioide. ¿Qué procede?", ops: ["Reevaluar su riesgo de caída por el cambio de área y de tratamiento", "No evaluarlo porque es joven", "Evaluarlo hasta el día siguiente", "Solo informar a la familia"], exp: "El cambio de área y el cambio de tratamiento son momentos de reevaluación; la edad no excluye el riesgo." },
+  { m: 2, q: "Según la Acción Esencial 6, ¿dónde se identifica el riesgo de caída del paciente?", ops: ["En la tarjeta de cabecera o a pie de cama, o con otro medio visible durante los traslados", "Solo en la libreta personal de la enfermera", "En la puerta del baño", "No se identifica"], exp: "La identificación visible permite que todo el personal reconozca el riesgo, también durante los traslados." },
+  { m: 3, q: "¿Qué calzado se recomienda al paciente?", ops: ["Cerrado y antiderrapante", "Calcetines sin suela", "Sandalias con tacón", "Ninguno; es mejor caminar descalzo"], exp: "La Acción Esencial 6B recomienda calzado cerrado antiderrapante." },
+  { m: 3, q: "Un niño de 3 años debe permanecer en la cuna. ¿Qué acción corresponde?", ops: ["Barandales elevados y frenos colocados; si sale de la cuna, siempre acompañado", "Barandales abajo para que pueda salir", "Dejarlo solo si está dormido", "Sujetarlo siempre"], exp: "En pacientes pediátricos: cuna con barandales y frenos, y acompañamiento al sacarlo." },
+  { m: 3, q: "Un paciente con agitación psicomotora está en cama. ¿Qué acción de la Acción Esencial 6 aplica?", ops: ["Elevar los barandales y que un familiar, cuidador o acompañante permanezca siempre con él", "Dejar la habitación a oscuras", "Retirar el timbre", "Dejarlo solo para que se tranquilice"], exp: "Para agitación psicomotora o alteraciones psiquiátricas: barandales elevados y acompañante permanente." },
+  { m: 4, q: "¿Cuál de estas condiciones del entorno aumenta el riesgo de caídas?", ops: ["Un cable atravesado en el área de tránsito", "Barandales en la rampa", "Iluminación nocturna en la habitación", "Barras de sujeción en el baño"], exp: "Las áreas de tránsito deben estar libres de obstáculos, con el mobiliario y los cables en su lugar." },
+  { m: 4, q: "El timbre de llamado de una habitación no funciona. ¿Qué hace?", ops: ["Reporta la falla de inmediato y refuerza la vigilancia del paciente mientras se repara", "Lo ignora porque el paciente puede gritar", "Espera a la supervisión mensual", "Retira el timbre de la habitación"], exp: "Las fallas de equipo relacionadas con la seguridad del paciente se reportan de inmediato." },
+  { m: 4, q: "¿Qué incluye la verificación del entorno de la Acción Esencial 6C?", ops: ["Barras de sujeción y pisos antiderrapantes en baños y regaderas", "El menú de los pacientes", "Los horarios de visita", "La temperatura del agua para beber"], exp: "La 6C se refiere al entorno arquitectónico y a la limpieza." },
+  { m: 5, q: "Una paciente se cae y se golpea la cabeza; toma anticoagulante. ¿Qué es lo prioritario?", ops: ["Avisar de inmediato al médico para su valoración y vigilarla estrechamente", "Acostarla y no avisar si no sangra", "Esperar al cambio de turno", "Darle un analgésico sin indicación"], exp: "Con anticoagulante, un golpe en la cabeza puede causar sangrado dentro del cráneo horas después." },
+  { m: 5, q: "¿Cómo se notifica una caída?", ops: ["De inmediato, conforme al protocolo de reporte de eventos de la Acción Esencial 7", "Al final del mes", "Solo de forma verbal a un compañero", "No se notifica si no hubo daño"], exp: "Toda caída se registra y se notifica de inmediato conforme a la Acción Esencial 7." },
+  { m: 5, q: "Un camillero sostiene a tiempo a un paciente que se resbalaba y este no llega a caer. ¿Cómo se considera?", ops: ["Una cuasifalla, que también se notifica", "Un evento centinela", "Un hecho sin importancia que no se reporta", "Una queja"], exp: "El evento que se evitó a tiempo es una cuasifalla; notificarla ayuda a corregir la causa." },
+];
+
+/* Verificación práctica en el servicio (jefe inmediato). */
+const LISTA = {
+  titulo: "Verificación práctica en el servicio (la realiza el jefe inmediato)",
+  items: [
+    "(Personal clínico) Aplica la herramienta institucional de riesgo de caídas a un paciente y registra el resultado en el expediente.",
+    "(Personal clínico) Menciona los cuatro momentos de reevaluación del riesgo.",
+    "(Personal clínico) Coloca o verifica la identificación visual del riesgo e informa al paciente o a su familiar las medidas, comprobando que entendió.",
+    "Verifica en la unidad del paciente: barandales, frenos, timbre y luz al alcance, iluminación y apoyos de movilidad.",
+    "Explica qué hacer y a quién avisar si un paciente se cae, y cómo se notifica la caída.",
+    "Sabe a quién y cómo reportar una falla de equipo o una condición insegura del entorno.",
+    "(Personal no clínico) Demuestra las medidas de su función: frenos y barandales en los traslados, señalización de piso mojado o atención prioritaria de fallas.",
+  ],
+};
+
+if (typeof module !== "undefined") module.exports = { CURSO, MODULOS, EVALUACION, LISTA };
+/* ==========================================================================
+   MOTOR GENÉRICO DE CURSO VIRTUAL SENCILLO — HTC-SESAT · Enseñanza
+   Registro → módulos (lecturas + preguntas de repaso) → evaluación final
+   (aprobación configurable) → constancia imprimible.
+   Todo lo específico del curso está en contenido.js (CURSO, MODULOS,
+   EVALUACION y, opcionalmente, LISTA).
+   El avance se guarda en el navegador (localStorage) y puede descargarse
+   como archivo de respaldo.
+   ========================================================================== */
+"use strict";
+const CLAVE_GUARDADO = CURSO.guardado;
+const APP_ID = CURSO.appId;
+const LISTA_V = typeof LISTA !== "undefined" ? LISTA : null;
+let RELOJ = null;
+const LET = ["A", "B", "C", "D"];
+let S = null;
+
+/* ---------- utilidades ---------- */
+const $ = (s) => document.querySelector(s);
+const app = () => document.getElementById("app");
+function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function fmt(t) { return esc(t).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>"); }
+function hoy(iso) { try { return new Date(iso).toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return iso; } }
+function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+/** Orden de opciones estable para una misma clave (no cambia al recargar). */
+function orden(n, clave) { const a = [...Array(n).keys()]; let s = hash(clave) || 1; for (let i = n - 1; i > 0; i--) { s = (Math.imul(s, 1103515245) + 12345) >>> 0; const j = s % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function vence(iso, meses) { const d = new Date(iso); d.setMonth(d.getMonth() + meses); return d.toISOString(); }
+function arriba() { window.scrollTo(0, 0); }
+function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.setAttribute("role", "status"); d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3500); }
+
+/* ---------- guardado ---------- */
+function guardar() { if (!S) return; S.mod = Date.now(); try { localStorage.setItem(CLAVE_GUARDADO, JSON.stringify(S)); } catch (e) { /* sin almacenamiento: usar respaldo */ } }
+function cargar() { try { const t = localStorage.getItem(CLAVE_GUARDADO); const o = t ? JSON.parse(t) : null; return valido(o) ? o : null; } catch (e) { return null; } }
+function valido(o) { return o && typeof o.nombre === "string" && o.mods && o.ev; }
+function nuevo(datos) { return Object.assign({ v: 1, inicio: new Date().toISOString(), mods: {}, ev: { intentos: [], actual: null, aprobado: false }, pantalla: "menu" }, datos); }
+function M(id) { if (!S.mods[id]) S.mods[id] = { pag: 0, resp: {}, hecho: false, fecha: null }; return S.mods[id]; }
+function ir(p, extra) { S.pantalla = p; Object.assign(S, extra || {}); guardar(); render(); arriba(); }
+
+function descargarRespaldo() {
+  guardar();
+  const datos = JSON.stringify({ app: APP_ID, guardado: new Date().toISOString(), estado: S });
+  const nombre = "Respaldo_" + CURSO.archivo + "_" + (S.nombre || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]+/g, "_").slice(0, 40) + ".json";
+  try { const url = URL.createObjectURL(new Blob([datos], { type: "application/json" })); const a = document.createElement("a"); a.href = url; a.download = nombre; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1500); toast("Respaldo descargado."); }
+  catch (e) { toast("Este navegador no permitió descargar el respaldo."); }
+}
+function cargarRespaldo() {
+  const inp = $("#archivo"); inp.value = "";
+  inp.onchange = () => {
+    const f = inp.files && inp.files[0]; if (!f || f.size > 1024 * 1024) return toast("El archivo no es un respaldo válido.");
+    const r = new FileReader();
+    r.onload = () => { let o = null; try { o = JSON.parse(r.result); } catch (e) { /* inválido */ }
+      if (!o || o.app !== APP_ID || !valido(o.estado)) return toast("El archivo no es un respaldo válido de este curso.");
+      S = o.estado; S.pantalla = "menu"; guardar(); render(); arriba(); toast("Avance recuperado: " + S.nombre); };
+    r.readAsText(f);
+  };
+  inp.click();
+}
+function confirmar(texto, boton, alAceptar) {
+  const v = document.createElement("div"); v.className = "velo";
+  v.innerHTML = '<div class="modal" role="dialog" aria-modal="true"><p>' + texto + '</p><div class="acc"><button class="btn btn-x" id="mSi">' + esc(boton) + '</button><button class="btn btn-s" id="mNo">Cancelar</button></div></div>';
+  document.body.appendChild(v); $("#mNo").focus();
+  $("#mNo").onclick = () => v.remove(); $("#mSi").onclick = () => { v.remove(); alAceptar(); };
+}
+
+/* ---------- progreso ---------- */
+const hechos = () => MODULOS.filter((m) => S.mods[m.id] && S.mods[m.id].hecho).length;
+function progreso() { if (!S) return 0; return Math.round((hechos() + (S.ev.aprobado ? 1 : 0)) / (MODULOS.length + 1) * 100); }
+function barra() {
+  const b = $("#barra"); if (!S) { b.classList.add("oculto"); return; }
+  b.classList.remove("oculto"); const p = progreso();
+  $("#pbar").style.width = p + "%"; $("#pbar").parentElement.setAttribute("aria-valuenow", p);
+  $("#ptxt").textContent = p + " % · " + hechos() + " de " + MODULOS.length + " módulos" + (S.ev.aprobado ? " · evaluación aprobada" : "");
+}
+
+/* ---------- pantallas ---------- */
+function render() {
+  if (RELOJ) { clearInterval(RELOJ); RELOJ = null; }
+  barra();
+  if (!S) return pRegistro();
+  ({ menu: pMenu, modulo: pModulo, evaluacion: pEvaluacion, comprobante: pComprobante }[S.pantalla] || pMenu)();
+}
+
+function pRegistro() {
+  const previo = cargar();
+  let h = '<div class="card"><div class="kicker">' + CURSO.corta + ' · ' + esc(CURSO.tipo) + '</div><h1>' + CURSO.titulo + '</h1>' +
+    '<p class="tenue"><b>' + esc(CURSO.subtitulo) + '</b></p><p>' + fmt(CURSO.presentacion) + '</p>' +
+    '<ul class="lst"><li>' + MODULOS.length + ' módulos breves de lectura, con preguntas de repaso.</li><li>Una evaluación final de ' + EVALUACION.length + ' preguntas; se aprueba con ' + CURSO.aprobacion + ' % o más.</li><li>Duración aproximada: ' + CURSO.duracion + '. Puede hacer pausas: su avance se guarda en este navegador.</li><li>Al aprobar, imprima su constancia y entréguela a su jefe inmediato.</li></ul></div>';
+  if (previo) h += '<div class="card"><h2>Continuar</h2><p>Hay un avance guardado de <b>' + esc(previo.nombre) + '</b>.</p><div class="acc"><button class="btn btn-p" id="bCont">Continuar mi curso</button><button class="btn btn-x" id="bOtro">Empezar como otra persona</button></div></div>';
+  else h += '<div class="card"><h2>Sus datos</h2>' +
+    '<div class="campos"><div><label for="fNom">Nombre completo</label><input type="text" id="fNom" maxlength="80" autocomplete="name"></div>' +
+    '<div><label for="fEmp">Número de empleado</label><input type="text" id="fEmp" maxlength="20" inputmode="numeric"></div>' +
+    '<div><label for="fPue">Puesto</label><input type="text" id="fPue" maxlength="60" placeholder="Por ejemplo: enfermera general"></div>' +
+    '<div><label for="fAre">Área o servicio</label><input type="text" id="fAre" maxlength="60" placeholder="Por ejemplo: Urgencias"></div></div>' +
+    '<p class="aviso">Estos datos solo aparecen en su constancia. No escriba información de pacientes.</p><p class="error" id="err" role="alert"></p>' +
+    '<div class="acc"><button class="btn btn-p" id="bIni">Comenzar el curso</button></div></div>';
+  h += '<div class="card"><p class="tenue" style="margin:0">¿Tiene un archivo de respaldo de otro equipo? <button class="btn btn-s" id="bCarg" style="min-height:40px;padding:.4rem .9rem;margin-left:.4rem">Cargar respaldo</button></p></div>';
+  app().innerHTML = h;
+  $("#bCarg").onclick = cargarRespaldo;
+  if (previo) {
+    $("#bCont").onclick = () => { S = previo; render(); arriba(); };
+    $("#bOtro").onclick = () => confirmar("Se borrará el avance guardado de " + esc(previo.nombre) + ". ¿Desea continuar?", "Borrar y empezar", () => { try { localStorage.removeItem(CLAVE_GUARDADO); } catch (e) { /* sin acción */ } render(); });
+  } else {
+    $("#bIni").onclick = () => {
+      const v = (id) => $(id).value.trim().replace(/\s+/g, " ");
+      const d = { nombre: v("#fNom"), empleado: v("#fEmp"), puesto: v("#fPue"), area: v("#fAre") };
+      if (d.nombre.length < 5) return ($("#err").textContent = "Escriba su nombre completo.", $("#fNom").focus());
+      if (!d.puesto || !d.area) return ($("#err").textContent = "Escriba su puesto y su área o servicio.", (d.puesto ? $("#fAre") : $("#fPue")).focus());
+      S = nuevo(d); guardar(); render(); arriba();
+    };
+  }
+}
+
+function pMenu() {
+  const todos = hechos() === MODULOS.length;
+  let h = '<div class="card"><div class="kicker">' + esc(CURSO.titulo) + ' · ' + CURSO.corta + '</div><h1>Hola, ' + esc(S.nombre.split(" ")[0]) + '</h1><p class="tenue" style="margin:0">Realice los módulos en orden. Cuando termine los ' + MODULOS.length + ', se habilita la evaluación final.</p></div><div class="mods" style="margin-top:1rem">';
+  MODULOS.forEach((m, i) => {
+    const st = S.mods[m.id]; const bloq = i > 0 && !(S.mods[MODULOS[i - 1].id] && S.mods[MODULOS[i - 1].id].hecho);
+    const estado = st && st.hecho ? '<span class="estado e-ok">Completado</span>' : (bloq ? '<span class="estado e-no">Disponible al terminar el módulo ' + (i) + '</span>' : (st && st.pag ? '<span class="estado e-cur">En curso</span>' : '<span class="estado e-cur">Pendiente</span>'));
+    h += '<div class="mod' + (st && st.hecho ? " hecho" : "") + (bloq ? " bloq" : "") + '"><div class="n">' + (st && st.hecho ? "✓" : m.id) + '</div><div class="info"><b>' + esc(m.titulo) + '</b><small>' + m.min + ' minutos</small><br>' + estado + '</div>' +
+      (bloq ? "" : '<button class="btn ' + (st && st.hecho ? "btn-s" : "btn-p") + '" data-m="' + m.id + '">' + (st && st.hecho ? "Repasar" : (st && st.pag ? "Continuar" : "Iniciar")) + '</button>') + '</div>';
+  });
+  const ev = S.ev;
+  h += '<div class="mod' + (ev.aprobado ? " hecho" : "") + (todos ? "" : " bloq") + '"><div class="n">' + (ev.aprobado ? "✓" : "★") + '</div><div class="info"><b>Evaluación final</b><small>' + EVALUACION.length + ' preguntas · aprobación ' + CURSO.aprobacion + ' %</small><br>' +
+    (ev.aprobado ? '<span class="estado e-ok">Aprobada · ' + ev.cal + ' %</span>' : (todos ? '<span class="estado e-cur">' + (ev.intentos.length ? "Intentos: " + ev.intentos.length : "Disponible") + '</span>' : '<span class="estado e-no">Disponible al terminar los ' + MODULOS.length + ' módulos</span>')) + '</div>' +
+    (ev.aprobado ? '<button class="btn btn-v" id="bComp">Ver constancia</button>' : (todos ? '<button class="btn btn-p" id="bEv">' + (ev.actual ? "Continuar" : "Presentar") + '</button>' : "")) + '</div></div>';
+  h += '<div class="acc no-imp"><button class="btn btn-s" id="bResp">Descargar respaldo</button><button class="btn btn-s" id="bCarg">Cargar respaldo</button><button class="btn btn-x der" id="bReset">Reiniciar curso</button></div>';
+  app().innerHTML = h;
+  app().querySelectorAll("[data-m]").forEach((b) => b.onclick = () => { const st = M(+b.dataset.m); if (st.hecho) st.pag = 0; ir("modulo", { mid: +b.dataset.m }); });
+  if ($("#bEv")) $("#bEv").onclick = () => ir("evaluacion");
+  if ($("#bComp")) $("#bComp").onclick = () => ir("comprobante");
+  $("#bResp").onclick = descargarRespaldo; $("#bCarg").onclick = cargarRespaldo;
+  $("#bReset").onclick = () => confirmar("Se borrará todo su avance en este navegador. ¿Desea reiniciar el curso?", "Reiniciar", () => { try { localStorage.removeItem(CLAVE_GUARDADO); } catch (e) { /* sin acción */ } S = null; render(); arriba(); });
+}
+
+function bloque(b) {
+  const [t, v, w] = b;
+  if (t === "p") return "<p>" + fmt(v) + "</p>";
+  if (t === "pasos") return '<ol class="pasos">' + v.map((x) => "<li>" + fmt(x) + "</li>").join("") + "</ol>";
+  if (t === "reloj") return '<div class="reloj"><div><b>Práctica guiada</b><br>' + fmt(w) + '</div><div class="reloj-c"><span class="seg" data-s="' + v + '">' + v + ' s</span><button class="btn btn-p" data-reloj="' + v + '">Iniciar</button></div></div>';
+  if (t === "lista") return '<ul class="lst">' + v.map((x) => "<li>" + fmt(x) + "</li>").join("") + "</ul>";
+  if (t === "tabla") return '<table class="t' + (v.length > 2 ? " t3" : "") + '"><thead><tr>' + v.map((x) => "<th>" + esc(x) + "</th>").join("") + "</tr></thead><tbody>" + w.map((r) => "<tr>" + r.map((c, k) => '<td data-h="' + esc(v[k]) + '">' + fmt(c) + "</td>").join("") + "</tr>").join("") + "</tbody></table>";
+  if (t === "nota") return '<div class="nota">' + fmt(v) + "</div>";
+  if (t === "alerta") return '<div class="alerta">' + fmt(v) + "</div>";
+  if (t === "pendiente") return '<div class="pend"><b>Pendiente de definición institucional:</b> ' + fmt(v) + "</div>";
+  return "";
+}
+function pModulo() {
+  const m = MODULOS.find((x) => x.id === S.mid); if (!m) return ir("menu");
+  const st = M(m.id); const nL = m.paginas.length, nQ = m.repaso.length, total = nL + nQ + 1;
+  const i = Math.min(st.pag, total - 1);
+  let h = '<div class="card"><div class="kicker">Módulo ' + m.id + ' de ' + MODULOS.length + ' · ' + esc(m.titulo) + '</div>' +
+    '<div class="pbar" style="margin:.3rem 0 1rem"><span style="width:' + Math.round((i + 1) / total * 100) + '%"></span></div>';
+  let puede = true;
+  if (i < nL) {
+    const pg = m.paginas[i];
+    if (i === 0) h += '<p class="tenue"><b>Objetivo:</b> ' + esc(m.objetivo) + '</p>';
+    h += '<h2>' + esc(pg.t) + '</h2>' + pg.b.map(bloque).join("");
+  } else if (i < nL + nQ) {
+    const qi = i - nL, q = m.repaso[qi], r = st.resp[qi], ord = orden(q.ops.length, "r" + m.id + "-" + qi);
+    const resp = r && r.listo;
+    h += '<h2>Repaso ' + (qi + 1) + ' de ' + nQ + '</h2><div class="preg">' + esc(q.q) + '</div><div class="ops">' +
+      ord.map((oi, k) => { let c = "op"; if (resp) { if (oi === 0) c += " bien"; else if (r.sel === oi) c += " mal"; } else if (r && r.sel === oi) c += " sel";
+        return '<button class="' + c + '" data-o="' + oi + '"' + (resp ? " disabled" : "") + '><span class="l">' + LET[k] + '</span><span>' + esc(q.ops[oi]) + '</span></button>'; }).join("") + '</div>';
+    if (resp) h += '<div class="fb ' + (r.sel === 0 ? "ok" : "no") + '" role="status"><b>' + (r.sel === 0 ? "¡Correcto! " : "La respuesta correcta es: " + esc(q.ops[0]) + ". ") + '</b>' + esc(q.exp) + '</div>';
+    else { h += '<div class="acc"><button class="btn btn-p" id="bRev"' + (r && r.sel != null ? "" : " disabled") + '>Comprobar</button></div>'; puede = false; }
+  } else {
+    h += '<h2>¡Módulo completado!</h2><p>Terminó el módulo <b>' + esc(m.titulo) + '</b>.</p><ul class="lst"><li>' + m.paginas.map((p) => esc(p.t)).join("</li><li>") + '</li></ul>';
+    if (!st.hecho) { st.hecho = true; st.fecha = new Date().toISOString(); guardar(); barra(); }
+  }
+  const ult = i === total - 1;
+  h += '<div class="acc no-imp">' + (i > 0 ? '<button class="btn btn-s" id="bAnt">Anterior</button>' : "") +
+    (ult ? '<button class="btn btn-p" id="bMenu">' + (MODULOS[m.id] && !(S.mods[m.id + 1] && S.mods[m.id + 1].hecho) ? "Ir al módulo " + (m.id + 1) : (hechos() === MODULOS.length && !S.ev.aprobado ? "Ir a la evaluación final" : "Volver al menú")) + '</button>'
+      : '<button class="btn btn-p" id="bSig"' + (puede ? "" : " disabled") + '>Siguiente</button>') +
+    '<button class="btn btn-s der" id="bSalir">Guardar y salir</button><span class="paso">Página ' + (i + 1) + ' de ' + total + '</span></div></div>';
+  app().innerHTML = h;
+  app().querySelectorAll(".op[data-o]").forEach((b) => b.onclick = () => { const qi = i - nL; st.resp[qi] = { sel: +b.dataset.o }; guardar(); render(); });
+  if ($("#bRev")) $("#bRev").onclick = () => { st.resp[i - nL].listo = true; guardar(); render(); const f = app().querySelector(".fb"); if (f) f.scrollIntoView({ block: "nearest" }); };
+  if ($("#bAnt")) $("#bAnt").onclick = () => { st.pag = i - 1; guardar(); render(); arriba(); };
+  if ($("#bSig")) $("#bSig").onclick = () => { st.pag = i + 1; guardar(); render(); arriba(); };
+  if ($("#bMenu")) $("#bMenu").onclick = () => {
+    const sig = MODULOS[m.id];
+    if (sig && !(S.mods[sig.id] && S.mods[sig.id].hecho)) ir("modulo", { mid: sig.id });
+    else if (hechos() === MODULOS.length && !S.ev.aprobado) ir("evaluacion"); else ir("menu");
+  };
+  $("#bSalir").onclick = () => ir("menu");
+  app().querySelectorAll("[data-reloj]").forEach((b) => b.onclick = () => iniciarReloj(b));
+}
+
+/** Cuenta regresiva para practicar la técnica (no se guarda). */
+function iniciarReloj(b) {
+  if (RELOJ) { clearInterval(RELOJ); RELOJ = null; }
+  const caja = b.closest(".reloj"), seg = caja.querySelector(".seg"); let n = +b.dataset.reloj;
+  app().querySelectorAll(".reloj").forEach((c) => c.classList.remove("fin", "corre"));
+  caja.classList.add("corre"); b.textContent = "Reiniciar"; seg.textContent = n + " s";
+  RELOJ = setInterval(() => { n -= 1; seg.textContent = n + " s";
+    if (n <= 0) { clearInterval(RELOJ); RELOJ = null; caja.classList.remove("corre"); caja.classList.add("fin"); seg.textContent = "¡Listo!"; b.textContent = "Repetir"; } }, 1000);
+}
+
+function pEvaluacion() {
+  if (hechos() < MODULOS.length) return ir("menu");
+  const ev = S.ev;
+  if (!ev.actual) { ev.actual = { n: ev.intentos.length + 1, resp: {}, enviado: false }; guardar(); }
+  const a = ev.actual;
+  let h = '<div class="card"><div class="kicker">Evaluación final · intento ' + a.n + '</div><h1>Evaluación final: ' + esc(CURSO.titulo) + '</h1>';
+  if (!a.enviado) h += '<p>Responda las ' + EVALUACION.length + ' preguntas y pulse «Enviar respuestas». Se aprueba con <b>' + CURSO.aprobacion + ' %</b> (' + Math.ceil(CURSO.aprobacion * EVALUACION.length / 100) + ' aciertos o más).</p>';
+  else {
+    const ok = EVALUACION.filter((q, k) => a.resp[k] === 0).length, cal = Math.round(ok / EVALUACION.length * 100), aprueba = cal >= CURSO.aprobacion;
+    h += '<div class="resultado"><div class="cal ' + (aprueba ? "ok" : "no") + '">' + cal + ' %</div><p><b>' + ok + ' de ' + EVALUACION.length + '</b> respuestas correctas · ' + (aprueba ? "Evaluación aprobada" : "Evaluación no aprobada") + '</p></div>' +
+      '<div class="acc no-imp" style="justify-content:center;margin-top:0">' + (aprueba ? '<button class="btn btn-v" id="bComp">Ver e imprimir mi constancia</button>' : '<button class="btn btn-p" id="bOtra">Volver a intentarlo</button><button class="btn btn-s" id="bMenu">Repasar los módulos</button>') + '</div>';
+  }
+  EVALUACION.forEach((q, k) => {
+    const ord = orden(q.ops.length, "e" + a.n + "-" + k), sel = a.resp[k];
+    h += '<div class="evq"><div class="preg">' + (k + 1) + '. ' + esc(q.q) + '</div><div class="ops">' +
+      ord.map((oi, j) => { let c = "op"; if (a.enviado) { if (oi === 0) c += " bien"; else if (sel === oi) c += " mal"; } else if (sel === oi) c += " sel";
+        return '<button class="' + c + '" data-q="' + k + '" data-o="' + oi + '"' + (a.enviado ? " disabled" : "") + ' aria-pressed="' + (sel === oi) + '"><span class="l">' + LET[j] + '</span><span>' + esc(q.ops[oi]) + '</span></button>'; }).join("") + '</div>' +
+      (a.enviado ? '<div class="fb ' + (sel === 0 ? "ok" : "no") + '">' + (sel === 0 ? "<b>Correcto.</b> " : "<b>Correcta: " + esc(q.ops[0]) + ".</b> ") + esc(q.exp) + '</div>' : "") + '</div>';
+  });
+  const cont = Object.keys(a.resp).length;
+  if (!a.enviado) h += '<div class="acc no-imp"><button class="btn btn-p" id="bEnv"' + (cont === EVALUACION.length ? "" : " disabled") + '>Enviar respuestas</button><span class="paso">Contestadas: ' + cont + ' de ' + EVALUACION.length + '</span><button class="btn btn-s der" id="bSalir">Guardar y salir</button></div>';
+  h += '</div>';
+  app().innerHTML = h;
+  app().querySelectorAll("[data-q]").forEach((b) => b.onclick = () => {
+    a.resp[+b.dataset.q] = +b.dataset.o; guardar();
+    const y = window.scrollY; render(); window.scrollTo(0, y);
+  });
+  if ($("#bEnv")) $("#bEnv").onclick = () => {
+    a.enviado = true; const ok = EVALUACION.filter((q, k) => a.resp[k] === 0).length, cal = Math.round(ok / EVALUACION.length * 100);
+    ev.intentos.push({ n: a.n, fecha: new Date().toISOString(), aciertos: ok, cal });
+    if (cal >= CURSO.aprobacion) { ev.aprobado = true; ev.cal = cal; ev.fecha = new Date().toISOString(); }
+    guardar(); render(); arriba();
+  };
+  if ($("#bOtra")) $("#bOtra").onclick = () => { ev.actual = null; ir("evaluacion"); };
+  if ($("#bMenu")) $("#bMenu").onclick = () => { ev.actual = null; ir("menu"); };
+  if ($("#bComp")) $("#bComp").onclick = () => { ev.actual = null; ir("comprobante"); };
+  if ($("#bSalir")) $("#bSalir").onclick = () => ir("menu");
+}
+
+function pComprobante() {
+  if (!S.ev.aprobado) return ir("menu");
+  const ev = S.ev;
+  let h = '<div class="card comp"><div class="inst">' + esc(CURSO.institucion) + '</div><h1>' + esc(CURSO.constancia) + '</h1>' +
+    '<p style="text-align:center" class="tenue">' + CURSO.clave + ' · Curso virtual · ' + CURSO.duracion + '</p>' +
+    '<table class="t"><tbody>' +
+    '<tr><th style="width:38%">Nombre</th><td>' + esc(S.nombre) + '</td></tr>' +
+    '<tr><th>Número de empleado</th><td>' + esc(S.empleado || "—") + '</td></tr>' +
+    '<tr><th>Puesto</th><td>' + esc(S.puesto) + '</td></tr>' +
+    '<tr><th>Área o servicio</th><td>' + esc(S.area) + '</td></tr>' +
+    '<tr><th>Fecha de inicio</th><td>' + hoy(S.inicio) + '</td></tr>' +
+    '<tr><th>Fecha de acreditación</th><td>' + hoy(ev.fecha) + '</td></tr>' +
+    '<tr><th>Calificación final</th><td><b>' + ev.cal + ' %</b> (mínimo aprobatorio ' + CURSO.aprobacion + ' %) · intentos: ' + ev.intentos.length + '</td></tr>' +
+    (CURSO.vigenciaMeses ? '<tr><th>Vigencia</th><td>Hasta el ' + hoy(vence(ev.fecha, CURSO.vigenciaMeses)) + (CURSO.vigenciaNota ? ', ' + esc(CURSO.vigenciaNota) : '') + '</td></tr>' : '') +
+    '</tbody></table>' +
+    '<h3>Módulos concluidos</h3><table class="t"><thead><tr><th>Módulo</th><th>Fecha</th></tr></thead><tbody>' +
+    MODULOS.map((m) => '<tr><td>' + m.id + '. ' + esc(m.titulo) + '</td><td>' + (S.mods[m.id] && S.mods[m.id].fecha ? hoy(S.mods[m.id].fecha) : "—") + '</td></tr>').join("") + '</tbody></table>' +
+    (LISTA_V ? '<h3>' + esc(LISTA_V.titulo) + '</h3>' + LISTA_V.items.map((x) => '<div class="chk"><span class="c"></span><span>' + esc(x) + '</span></div>').join("") : '') +
+    '<div class="firmas">' + CURSO.firmas.map((f, k) => '<div>' + esc(f) + '<br>' + (k === 0 ? esc(S.nombre) : 'Nombre y firma') + '</div>').join("") + '</div>' +
+    '<p class="tenue" style="font-size:.8rem;margin-top:1.5rem">' + esc(CURSO.notaConstancia) + '</p>' +
+    '<div class="acc no-imp"><button class="btn btn-p" id="bImp">Imprimir o guardar como PDF</button><button class="btn btn-s" id="bResp">Descargar respaldo</button><button class="btn btn-s der" id="bMenu">Volver al menú</button></div></div>';
+  app().innerHTML = h;
+  $("#bImp").onclick = () => window.print(); $("#bResp").onclick = descargarRespaldo; $("#bMenu").onclick = () => ir("menu");
+}
+
+/* ---------- arranque ---------- */
+document.addEventListener("DOMContentLoaded", () => { S = null; render(); });
+</script>
+</body>
+</html>

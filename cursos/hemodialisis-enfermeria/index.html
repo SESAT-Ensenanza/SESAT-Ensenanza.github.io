@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hemodiálisis para el personal de enfermería · CV-OBL-016</title>
+<!-- CV-OBL-016 Hemodiálisis para el personal de enfermería — Hospital Tonalá Centro, SESAT.
+     Archivo único (HTML + CSS + JavaScript), funciona sin servidor.
+     Para editar textos: constantes CURSO, MODULOS, EVALUACION y LISTA. -->
+<style>
+/* Cursos virtuales sencillos HTC-SESAT — estilos, fondo claro */
+:root {
+  color-scheme: light;
+  --azul: #1F4E79; --azul2: #2D6CA3; --turq: #14A3A6; --turq-cl: #E3F5F5;
+  --verde: #2E9D5B; --verde-cl: #E6F5EC; --rojo: #B83227; --rojo-cl: #FBEAE8;
+  --ambar-cl: #FFF5E0; --fondo: #F4F7FA; --borde: #D9E2EA; --texto: #1B2733; --tenue: #536373;
+}
+* { box-sizing: border-box; }
+html { font-size: 18px; background: var(--fondo); }
+body { margin: 0; background: var(--fondo); color: var(--texto); font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; line-height: 1.6; }
+button, input, select { font: inherit; color: inherit; }
+.oculto { display: none !important; }
+:focus-visible { outline: 3px solid var(--turq); outline-offset: 2px; }
+
+header.barra { background: #fff; border-bottom: 1px solid var(--borde); position: sticky; top: 0; z-index: 10; }
+.barra-in { max-width: 900px; margin: 0 auto; padding: .6rem 1rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.marca { font-weight: 800; color: var(--azul); line-height: 1.2; }
+.marca small { display: block; font-weight: 600; color: var(--tenue); font-size: .72rem; }
+.prog { flex: 1 1 200px; }
+.prog .t { font-size: .75rem; color: var(--tenue); font-weight: 600; }
+.pbar { height: 10px; background: #E5ECF2; border-radius: 99px; overflow: hidden; }
+.pbar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--turq), var(--verde)); transition: width .5s; }
+
+main { max-width: 900px; margin: 0 auto; padding: 1.4rem 1rem 3rem; }
+.card { background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 1.5rem; box-shadow: 0 2px 10px rgba(16,42,67,.06); }
+.card + .card { margin-top: 1rem; }
+h1, h2, h3 { color: var(--azul); line-height: 1.25; margin: 0 0 .6rem; }
+h1 { font-size: 1.9rem; } h2 { font-size: 1.4rem; } h3 { font-size: 1.12rem; }
+p { margin: 0 0 .8rem; }
+.kicker { text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; font-weight: 800; color: var(--turq); margin-bottom: .2rem; }
+.tenue { color: var(--tenue); }
+ul.lst { margin: 0 0 .9rem; padding-left: 1.3rem; } ul.lst li { margin-bottom: .4rem; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border: 0; border-radius: 12px; padding: .75rem 1.3rem; font-weight: 700; cursor: pointer; min-height: 48px; font-size: 1rem; }
+.btn-p { background: var(--azul); color: #fff; } .btn-p:hover { background: #183F63; }
+.btn-s { background: #fff; color: var(--azul); border: 2px solid var(--azul); } .btn-s:hover { background: var(--fondo); }
+.btn-v { background: var(--verde); color: #fff; }
+.btn-x { background: #fff; color: var(--rojo); border: 2px solid #E7B5AF; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.acc { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 1.2rem; align-items: center; }
+.acc .der { margin-left: auto; }
+
+label { display: block; font-weight: 700; color: var(--azul); margin: .7rem 0 .3rem; }
+input[type=text], select { width: 100%; border: 2px solid var(--borde); border-radius: 10px; padding: .7rem .85rem; background: #fff; color: var(--texto); -webkit-text-fill-color: var(--texto); }
+input[type=text]:focus, select:focus { border-color: var(--turq); outline: none; }
+input::placeholder { color: #8A99A8; -webkit-text-fill-color: #8A99A8; }
+.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.aviso { font-size: .85rem; color: var(--tenue); margin-top: .5rem; }
+.error { color: var(--rojo); font-weight: 600; font-size: .9rem; min-height: 1.2rem; margin-top: .4rem; }
+
+.mods { display: grid; gap: .8rem; }
+.mod { display: flex; gap: 1rem; align-items: center; background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 1rem 1.1rem; }
+.mod .n { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 1.2rem; background: var(--turq-cl); color: #0E5A6B; flex: none; }
+.mod.hecho .n { background: var(--verde); color: #fff; }
+.mod.bloq { opacity: .6; }
+.mod .info { flex: 1; min-width: 0; }
+.mod .info b { display: block; color: var(--azul); font-size: 1.05rem; }
+.mod .info small { color: var(--tenue); }
+.estado { display: inline-block; font-size: .78rem; font-weight: 700; border-radius: 99px; padding: .1rem .6rem; margin-top: .2rem; }
+.e-ok { background: var(--verde-cl); color: #1E6B3E; } .e-cur { background: var(--ambar-cl); color: #7A4F0E; } .e-no { background: #EEF1F4; color: #5B6B7A; }
+
+.paso { font-size: .85rem; color: var(--tenue); font-weight: 600; }
+table.t { width: 100%; border-collapse: collapse; margin: .2rem 0 1rem; font-size: .95rem; }
+table.t th { background: var(--azul); color: #fff; text-align: left; padding: .5rem .7rem; }
+table.t td { padding: .5rem .7rem; border-bottom: 1px solid var(--borde); vertical-align: top; }
+table.t tr:nth-child(even) td { background: #F8FAFC; }
+.nota, .alerta, .pend { border-radius: 10px; padding: .8rem 1rem; margin: .4rem 0 1rem; border-left: 5px solid; }
+.nota { background: var(--turq-cl); border-color: var(--turq); }
+.alerta { background: var(--rojo-cl); border-color: var(--rojo); }
+.pend { background: var(--ambar-cl); border-color: #D69E2E; font-size: .9rem; }
+.pend b:first-child { color: #7A4F0E; }
+
+.preg { font-size: 1.12rem; font-weight: 700; margin-bottom: .9rem; }
+.ops { display: grid; gap: .6rem; }
+.op { text-align: left; display: flex; gap: .7rem; align-items: flex-start; background: #fff; border: 2px solid var(--borde); border-radius: 12px; padding: .75rem .9rem; cursor: pointer; min-height: 50px; }
+.op:hover:not([disabled]) { border-color: var(--turq); }
+.op .l { width: 28px; height: 28px; border-radius: 7px; background: var(--fondo); color: var(--azul); display: grid; place-items: center; font-weight: 800; flex: none; font-size: .88rem; }
+.op.sel { border-color: var(--azul); background: #F1F6FB; } .op.sel .l { background: var(--azul); color: #fff; }
+.op.bien { border-color: var(--verde); background: var(--verde-cl); } .op.bien .l { background: var(--verde); color: #fff; }
+.op.mal { border-color: var(--rojo); background: var(--rojo-cl); } .op.mal .l { background: var(--rojo); color: #fff; }
+.op[disabled] { cursor: default; }
+.fb { margin-top: 1rem; border-radius: 12px; padding: .9rem 1rem; }
+.fb.ok { background: var(--verde-cl); color: #1E5233; } .fb.no { background: var(--rojo-cl); color: #6E1F17; }
+.evq { border-top: 1px solid var(--borde); padding-top: 1.1rem; margin-top: 1.1rem; }
+.evq:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+.resultado { text-align: center; padding: 1rem 0; }
+.resultado .cal { font-size: 3rem; font-weight: 800; line-height: 1; }
+.cal.ok { color: var(--verde); } .cal.no { color: var(--rojo); }
+
+ol.pasos { counter-reset: p; list-style: none; margin: 0 0 1rem; padding: 0; }
+ol.pasos li { counter-increment: p; position: relative; padding: .55rem .7rem .55rem 3rem; border-bottom: 1px solid var(--borde); }
+ol.pasos li::before { content: counter(p); position: absolute; left: .4rem; top: .45rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--turq-cl); color: #0E5A6B; font-weight: 800; display: grid; place-items: center; font-size: .9rem; }
+.reloj { display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; background: #F1F6FB; border: 2px dashed #9DB8D3; border-radius: 12px; padding: .9rem 1rem; margin: .4rem 0 1rem; }
+.reloj > div:first-child { flex: 1 1 260px; font-size: .95rem; }
+.reloj-c { display: flex; align-items: center; gap: .8rem; }
+.reloj .seg { font-size: 1.8rem; font-weight: 800; color: var(--azul); min-width: 4.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.reloj.corre { border-color: var(--turq); background: var(--turq-cl); }
+.reloj.fin { border-color: var(--verde); background: var(--verde-cl); } .reloj.fin .seg { color: var(--verde); font-size: 1.3rem; }
+
+/* constancia */
+.comp h1 { font-size: 1.5rem; text-align: center; }
+.comp .inst { text-align: center; color: var(--tenue); margin-bottom: 1rem; }
+.chk { display: flex; gap: .6rem; align-items: flex-start; padding: .3rem 0; border-bottom: 1px dashed var(--borde); font-size: .95rem; }
+.chk .c { width: 18px; height: 18px; border: 2px solid #7F8C99; border-radius: 4px; flex: none; margin-top: .2rem; }
+.firmas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 2.5rem; text-align: center; font-size: .85rem; }
+.firmas div { border-top: 1px solid #555; padding-top: .3rem; }
+
+footer { text-align: center; color: var(--tenue); font-size: .8rem; padding: 1rem; }
+.toast { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); background: var(--azul); color: #fff; padding: .7rem 1.1rem; border-radius: 10px; z-index: 30; box-shadow: 0 6px 20px rgba(0,0,0,.18); max-width: 90vw; }
+.velo { position: fixed; inset: 0; background: rgba(16,32,48,.45); display: grid; place-items: center; padding: 1rem; z-index: 40; }
+.modal { background: #fff; border-radius: 14px; padding: 1.4rem; max-width: 520px; width: 100%; }
+
+@media (max-width: 640px) {
+  html { font-size: 17px; }
+  .card { padding: 1.1rem; }
+  .campos { grid-template-columns: 1fr; }
+  .acc .btn { flex: 1 1 auto; } .acc .der { margin-left: 0; }
+  h1 { font-size: 1.55rem; }
+  .firmas { grid-template-columns: 1fr; gap: 2rem; }
+  table.t { font-size: .88rem; }
+  table.t td { overflow-wrap: anywhere; }
+  table.t3 thead { display: none; }
+  table.t3, table.t3 tbody, table.t3 tr, table.t3 td { display: block; width: 100%; }
+  table.t3 tr { border: 1px solid var(--borde); border-radius: 10px; margin-bottom: .7rem; overflow: hidden; }
+  table.t3 td { border-bottom: 1px solid var(--borde); background: #fff !important; }
+  table.t3 td:first-child { background: #F1F6FB !important; }
+  table.t3 td:last-child { border-bottom: 0; }
+  table.t3 td:not(:first-child)::before { content: attr(data-h); display: block; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--tenue); }
+}
+@media print {
+  html, body { background: #fff; font-size: 11pt; }
+  header.barra, footer, .no-imp, .toast, .reloj { display: none !important; }
+  main { padding: 0; max-width: none; }
+  .card { border: 0; box-shadow: none; padding: 0; }
+  table.t th { background: #1F4E79 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { margin: 12mm; }
+  .comp h1 { font-size: 1.3rem; margin-bottom: .2rem; } .comp .inst { margin-bottom: .3rem; }
+  .comp table.t { margin-bottom: .5rem; font-size: 9.5pt; } .comp table.t th, .comp table.t td { padding: .22rem .5rem; }
+  .comp h3 { margin: .4rem 0 .2rem; font-size: 10.5pt; } .chk { padding: .12rem 0; font-size: 9.5pt; }
+  .firmas { margin-top: 1.6rem; } .comp > p.tenue { margin-top: .6rem !important; }
+}
+
+</style>
+</head>
+<body>
+<header class="barra oculto" id="barra"><div class="barra-in">
+  <div class="marca">Hemodiálisis para el personal de enfermería<small>CV-OBL-016 · Hospital Tonalá Centro, SESAT</small></div>
+  <div class="prog"><div class="t" id="ptxt"></div><div class="pbar" role="progressbar" aria-label="Avance del curso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="pbar"></span></div></div>
+</div></header>
+<main id="app"></main>
+<input type="file" id="archivo" accept=".json,application/json" hidden>
+<footer>HTC-SESAT-ENS-CV-OBL-016-V1 · Jefatura de Enseñanza e Investigación · Hospital Tonalá Centro, SESAT</footer>
+<script>
+/* ==========================================================================
+   CONTENIDO — CV-OBL-016 Hemodiálisis para el personal de enfermería
+   Curso institucional MIXTO, COMPLEMENTARIO de la formación que exigen
+   la NOM-003-SSA3-2010 (5.2: especialidad en nefrología o capacitación y
+   adiestramiento de al menos seis meses en unidad certificada) y el
+   Estándar 10/38 (≥ 55 h teóricas y 80 h prácticas supervisadas, con aval
+   universitario y de órgano colegiado). No los sustituye.
+   Fuentes: Consejo de Salubridad General, Manual de hospitales (MOCEBPASS)
+   v. 19.03.26, Estándar 10/38 (indispensable); NOM-003-SSA3-2010 (5.2, 5.4,
+   5.5, apéndices A y B); NOM-087-SEMARNAT-SSA1-2002; AESP (Anexo vigente).
+   Contenido técnico pendiente de validación por el nefrólogo responsable
+   y la Jefatura de Enfermería de Hemodiálisis.
+   Preguntas: la PRIMERA opción es la correcta (el curso las baraja al mostrarlas).
+   Casos: todos ficticios.
+   ========================================================================== */
+const CURSO = {
+  clave: "HTC-SESAT-ENS-CV-OBL-016-V1",
+  corta: "CV-OBL-016",
+  titulo: "Hemodiálisis para el personal de enfermería",
+  subtitulo: "Inducción institucional y seguridad del paciente en hemodiálisis para el personal de enfermería, complementaria a la formación de la NOM-003-SSA3-2010 y del Estándar 10/38",
+  institucion: "Hospital Tonalá Centro, SESAT · Jefatura de Enseñanza e Investigación",
+  duracion: "1 h 20 min en línea + verificación en sala",
+  aprobacion: 80,
+  tipo: "Curso institucional mixto obligatorio para el personal de enfermería de la Unidad de Hemodiálisis",
+  presentacion: "En la Unidad de Hemodiálisis, el personal de enfermería es quien conecta y desconecta al paciente, cuida su acceso vascular, vigila cada minuto de la sesión y actúa primero cuando algo falla. Este curso presenta los procesos del hospital y refuerza los puntos críticos de seguridad de esa atención, conforme a la NOM-003-SSA3-2010 y al Estándar 10/38. Es **mixto**: termina con una verificación de competencias en sala. **Complementa, pero no sustituye**, la especialidad en nefrología o la capacitación y adiestramiento de al menos seis meses que exige la norma, ni el programa de 55 horas teóricas y 80 prácticas que exige el Consejo de Salubridad General.",
+  guardado: "hd_enf_CV-OBL-016_v1",
+  appId: "HDENF_CV-OBL-016",
+  archivo: "HD_enfermeria",
+  constancia: "Constancia de acreditación · Hemodiálisis para el personal de enfermería",
+  vigenciaMeses: 12,
+  vigenciaNota: "con la verificación en sala firmada",
+  firmas: ["Enfermero(a) participante", "Jefatura de Enfermería de Hemodiálisis", "Jefatura de Enseñanza e Investigación"],
+  notaConstancia: "Curso institucional complementario; no sustituye la formación de la NOM-003 (5.2) ni el programa de 55 h teóricas y 80 prácticas del Estándar 10/38.",
+};
+
+const MODULOS = [
+  /* ------------------------------------------------------------------ 1 */
+  { id: 1, titulo: "Marco normativo, papel de enfermería y fundamentos", min: 14,
+    objetivo: "Explicar los requisitos de formación y las funciones del personal de enfermería en hemodiálisis conforme a la NOM-003-SSA3-2010 y al Estándar 10/38, y los fundamentos del tratamiento sustitutivo renal.",
+    paginas: [
+      { t: "Quién puede intervenir y qué le corresponde", b: [
+        ["p", "La NOM-003-SSA3-2010 (5.2) establece que en los procedimientos de hemodiálisis intervenga, preferentemente, personal con **especialidad en nefrología** o personal profesional y técnico que demuestre documentalmente haber recibido **cursos de capacitación y adiestramiento en hemodiálisis por un periodo mínimo de seis meses**, en un centro de atención médica o unidad de hemodiálisis certificada."],
+        ["tabla", ["Función de enfermería (NOM-003, 5.4)", "En la práctica"], [
+          ["Valorar al paciente antes de la sesión", "Peso, signos vitales, estado del acceso, síntomas"],
+          ["Vigilar el tratamiento conforme a la indicación", "Parámetros, signos vitales, síntomas y alarmas"],
+          ["Puncionar el acceso y realizar la conexión", "Técnica aséptica y verificación de la prescripción"],
+          ["Llenar la hoja de seguimiento", "Datos mínimos del numeral 5.4.4"],
+          ["Cuidar el acceso vascular", "Curación, vigilancia, educación"],
+          ["Mantener listo el equipo de reanimación", "Carro rojo revisado"],
+          ["Verificar la calidad del agua y el funcionamiento del equipo", "Reportar cualquier anomalía"]]],
+        ["alerta", "La prescripción de la sesión (tiempo, ultrafiltración, flujos, anticoagulación, solución) es del nefrólogo (NOM-003, 5.1). Enfermería la aplica y la verifica; no la modifica por su cuenta."]] },
+      { t: "Lo que exige el Consejo de Salubridad General", b: [
+        ["p", "El **Estándar 10/38 (indispensable)** pide que el personal de enfermería **sin especialización en nefrología** haya cursado un programa de formación estructurada con **al menos 55 horas teóricas y 80 horas prácticas supervisadas**, avalado por una institución universitaria y un órgano colegiado de profesionales con competencia en atención nefrológica, con evaluación teórica y práctica documentada."],
+        ["tabla", ["Requisito auditable", "Cómo lo cumple el hospital"], [
+          ["Competencias clínicas definidas", "Perfil de competencias de enfermería en hemodiálisis (sustento del curso)"],
+          ["Programa de 55 h teóricas y 80 prácticas con aval (y seis meses de adiestramiento según la NOM-003)", "Verificación documental; en establecimientos públicos, el aval puede darlo la entidad de educación en salud de la institución"],
+          ["Registro actualizado del personal autorizado", "Registro de la Jefatura de Enfermería de Hemodiálisis, con constancias en el expediente laboral"]]],
+        ["nota", "Este curso es la **inducción institucional**: cubre los once ejes del estándar con enfoque en la seguridad y en los procesos del hospital, pero **no sustituye** la formación anterior."]] },
+      { t: "Fundamentos del tratamiento sustitutivo renal", b: [
+        ["tabla", ["Concepto", "Qué significa para su trabajo"], [
+          ["**Difusión**", "Los solutos (urea, potasio) pasan a la solución de diálisis; la eficacia depende del flujo de sangre y del tiempo efectivo."],
+          ["**Ultrafiltración**", "Extrae el agua ganada entre sesiones; una ultrafiltración alta aumenta el riesgo de hipotensión y calambres."],
+          ["**Peso seco**", "Peso sin sobrecarga ni hipovolemia; lo fija el nefrólogo y se usa para calcular la ultrafiltración."],
+          ["**Tiempo efectivo**", "Las interrupciones y los retrasos reducen la dosis de diálisis: regístrelos."]]],
+        ["p", "Cada minuto perdido de sesión y cada flujo de sangre menor al prescrito restan diálisis al paciente. Si no se puede cumplir la prescripción, avise al nefrólogo y regístrelo."]] },
+    ],
+    repaso: [
+      { q: "Según la NOM-003-SSA3-2010, ¿qué formación mínima debe demostrar el personal de enfermería sin especialidad en nefrología?", ops: ["Capacitación y adiestramiento en hemodiálisis de al menos seis meses en unidad certificada", "Un curso en línea de una hora", "Ninguna, basta la licenciatura", "Solo la experiencia en el servicio"], exp: "Es el numeral 5.2 de la norma." },
+      { q: "¿Cuántas horas mínimas exige el Estándar 10/38 para el programa de enfermería?", ops: ["55 horas teóricas y 80 prácticas supervisadas", "100 horas teóricas y 15 prácticas", "20 horas teóricas", "80 horas teóricas y 55 prácticas"], exp: "Las 100/15 horas corresponden al médico de primer contacto (Estándar 9/38)." }],
+  },
+
+  /* ------------------------------------------------------------------ 2 */
+  { id: 2, titulo: "Conexión, desconexión y monitorización de la sesión", min: 16,
+    objetivo: "Aplicar las verificaciones de seguridad en la preparación, conexión y desconexión del paciente, y monitorizarlo antes, durante y después de la sesión con el registro completo de la hoja de seguimiento.",
+    paginas: [
+      { t: "Antes de conectar: las verificaciones que salvan vidas", b: [
+        ["pasos", [
+          "**Identifique al paciente** con dos identificadores (Acción Esencial 1) y confirme que la prescripción corresponde a él.",
+          "**Verifique la máquina:** pruebas de funcionamiento superadas, desinfección registrada, máquina asignada según el estado serológico del paciente.",
+          "**Verifique la solución de diálisis** prescrita y la conductividad y temperatura dentro de rango.",
+          "**Verifique el dializador y las líneas:** tipo prescrito, integridad, cebado completo sin aire; si es de reúso, que corresponda al paciente y cumpla el apéndice B.",
+          "**Valore al paciente:** peso y ganancia frente al peso seco, signos vitales, temperatura, síntomas y estado del acceso.",
+          "**Programe** los parámetros prescritos (tiempo, ultrafiltración, flujos, anticoagulación) y realice **doble verificación** cuando el procedimiento institucional lo indique."]],
+        ["alerta", "Un dializador de reúso de otro paciente, una máquina no asignada al estado serológico o una solución equivocada son errores graves. Ante cualquier duda, no conecte y consulte."]] },
+      { t: "Conexión y desconexión seguras", b: [
+        ["lista", [
+          "Higiene de manos y equipo de protección personal (guantes, cubrebocas, protección ocular y bata impermeable) en cada conexión y desconexión.",
+          "**Fístula o injerto:** antisepsia de la piel, punción con la técnica institucional, fijación segura de las agujas y **sitios de punción visibles** durante toda la sesión.",
+          "**Catéter:** técnica aséptica estricta; el paciente y el personal con cubrebocas; manipulación mínima de las conexiones.",
+          "Al iniciar, aumente el flujo de sangre de forma progresiva y vigile presiones y síntomas.",
+          "**Desconexión:** retorno de la sangre conforme al procedimiento, sin introducir aire; retiro de agujas y hemostasia sin ocluir el acceso; sellado del catéter según la indicación.",
+          "Deseche los punzocortantes en el contenedor rígido de inmediato (NOM-087-SEMARNAT-SSA1-2002)."]],
+        ["pendiente", "Procedimientos institucionales de conexión y desconexión por fístula, injerto y catéter, de punción del acceso y de sellado del catéter (biblioteca HTC-SESAT-HD)."]] },
+      { t: "Monitorización durante la sesión", b: [
+        ["tabla", ["Qué vigila", "Cómo", "Por qué"], [
+          ["Signos vitales", "Con la frecuencia indicada y ante cualquier síntoma", "Detectar hipotensión, arritmias o fiebre"],
+          ["Síntomas", "Pregunte activamente: mareo, calambres, náusea, dolor torácico, cefalea, prurito", "Anticipar complicaciones"],
+          ["Sitios de punción y líneas", "Siempre visibles y bien fijados", "Una desconexión de la aguja venosa causa hemorragia grave en minutos"],
+          ["Presiones y alarmas", "Arterial, venosa, transmembrana, detector de aire, fuga de sangre, conductividad", "Cada alarma tiene una causa que se identifica antes de reanudar"],
+          ["Parámetros", "Flujos, ultrafiltración acumulada, tiempo efectivo", "Cumplir la prescripción"]]],
+        ["alerta", "Nunca cubra con sábanas el brazo de la fístula ni las líneas, y nunca silencie una alarma sin revisar al paciente y el circuito."]] },
+      { t: "Después de la sesión y registro", b: [
+        ["lista", [
+          "Peso final, signos vitales (incluida la presión de pie si hubo hipotensión) y hemostasia completa antes del egreso.",
+          "Valore la tolerancia y oriente al paciente sobre signos de alarma.",
+          "Complete la **hoja de seguimiento** con los datos de la NOM-003 (5.4.4): peso antes y después; presión, temperatura y frecuencia antes, durante y al final; heparinización; tipo de filtro; flujos; tiempo; ultrafiltración; y síntomas antes, durante y después.",
+          "Registre los incidentes y avise al nefrólogo de cualquier complicación."]],
+        ["reloj", 20, "Repase mentalmente los datos de la hoja de seguimiento del numeral 5.4.4, de arriba abajo, sin mirar la lista."],
+        ["pendiente", "Clave del formato institucional de hoja de seguimiento de la sesión (biblioteca HTC-SESAT-HD-FMT)."]] },
+    ],
+    repaso: [
+      { q: "¿Qué debe verificar antes de conectar a un paciente con un dializador de reúso?", ops: ["Que corresponda a ese paciente y cumpla el apéndice B de la NOM-003", "Solo que esté limpio por fuera", "Nada, si ya se usó antes", "Que sea del mismo modelo"], exp: "El reúso es individual y tiene condiciones y límites." },
+      { q: "¿Por qué los sitios de punción deben estar siempre visibles durante la sesión?", ops: ["Porque una desconexión de la aguja venosa puede causar hemorragia grave en minutos", "Por comodidad del paciente", "Para que la máquina los detecte", "No es necesario"], exp: "La alarma de presión venosa no siempre detecta una desconexión." }],
+  },
+
+  /* ------------------------------------------------------------------ 3 */
+  { id: 3, titulo: "Acceso vascular y anticoagulación", min: 14,
+    objetivo: "Cuidar y vigilar la fístula, el injerto y el catéter de hemodiálisis, reconocer sus complicaciones y aplicar con seguridad la anticoagulación del circuito.",
+    paginas: [
+      { t: "Cuidado y vigilancia de la fístula o injerto", b: [
+        ["pasos", [
+          "Antes de cada punción: **observe, palpe el frémito y ausculte el soplo**; compare con la sesión anterior.",
+          "Rote los sitios de punción según la técnica institucional y evite puncionar zonas de aneurisma o piel adelgazada.",
+          "Tras la sesión, haga hemostasia sin ocluir el flujo del acceso.",
+          "Eduque al paciente: revisar el frémito a diario, no cargar peso ni dormir sobre el brazo, no usar ropa ni objetos que compriman."]],
+        ["alerta", "En el brazo de la fístula o del injerto **no se toma la presión arterial, no se toman muestras ni se colocan venoclisis**. Señalícelo."]] },
+      { t: "Cuidado del catéter de hemodiálisis", b: [
+        ["lista", [
+          "El catéter es de **uso exclusivo para hemodiálisis**: no se usa para administrar soluciones ni tomar muestras fuera de la sesión, salvo indicación expresa.",
+          "Curación del orificio con técnica aséptica y el antiséptico institucional; apósito limpio, seco e íntegro.",
+          "Conexión y desconexión con técnica aséptica estricta y mínima manipulación.",
+          "Vigile el orificio y el túnel: enrojecimiento, secreción, dolor.",
+          "Ante **fiebre o escalofríos** al conectar, sospeche bacteriemia: avise al médico y tome hemocultivos según el protocolo."]],
+        ["pendiente", "Protocolo institucional de prevención de bacteriemia relacionada con catéter de hemodiálisis (paquete de medidas y vigilancia de tasas)."]] },
+      { t: "Complicaciones del acceso", b: [
+        ["tabla", ["Hallazgo", "Sospecha", "Qué hace"], [
+          ["Sin frémito ni soplo", "Trombosis", "No puncione; avise de inmediato al nefrólogo"],
+          ["Sangrado prolongado tras retirar agujas", "Estenosis o exceso de anticoagulación", "Compresión, registro y aviso"],
+          ["Mano fría, pálida o dolorosa", "Síndrome de robo", "Aviso"],
+          ["Aneurisma con piel brillante o ulcerada", "Riesgo de rotura", "No puncione esa zona; aviso urgente"],
+          ["Presión arterial muy negativa o flujo insuficiente", "Disfunción del acceso o mala posición de la aguja", "Reposicione según técnica; si persiste, aviso"]]]] },
+      { t: "Anticoagulación del circuito", b: [
+        ["lista", [
+          "La anticoagulación (tipo, dosis y forma de administración) es **prescripción del nefrólogo**; registre lo administrado en la hoja de seguimiento.",
+          "La **heparina** es un medicamento de alto riesgo: prepárela y verifíquela con doble verificación según el procedimiento institucional (Acción Esencial 3).",
+          "Antes de iniciar, pregunte por **sangrado reciente, cirugías o procedimientos** el mismo día, caídas o traumatismos: avise al nefrólogo para ajustar.",
+          "Vigile signos de sangrado durante y después de la sesión y signos de coagulación del circuito (presión venosa en aumento, cambio de color del dializador, coágulos en la cámara)."]],
+        ["nota", "Un circuito coagulado significa pérdida de sangre para el paciente. Detecte los signos temprano y avise."]] },
+    ],
+    repaso: [
+      { q: "¿Para qué se usa el catéter de hemodiálisis?", ops: ["Exclusivamente para la hemodiálisis, salvo indicación expresa", "Para cualquier solución intravenosa", "Para tomar todas las muestras del día", "Para medir la presión venosa central de rutina"], exp: "El uso exclusivo reduce el riesgo de infección y disfunción." },
+      { q: "Antes de administrar la heparina de la sesión, ¿qué pregunta al paciente?", ops: ["Si ha tenido sangrado, cirugías o procedimientos recientes", "Su comida favorita", "Su horario de sueño", "Nada, se administra siempre igual"], exp: "Puede requerirse un ajuste de la anticoagulación." }],
+  },
+
+  /* ------------------------------------------------------------------ 4 */
+  { id: 4, titulo: "Complicaciones agudas y emergencias", min: 16,
+    objetivo: "Reconocer y realizar las acciones iniciales de enfermería ante las complicaciones agudas y las emergencias durante la sesión, incluido el uso del carro rojo.",
+    paginas: [
+      { t: "Hipotensión intradiálisis", b: [
+        ["pasos", [
+          "Coloque al paciente en Trendelenburg o con las piernas elevadas, si su condición lo permite.",
+          "**Reduzca o suspenda la ultrafiltración** y, según la indicación, disminuya el flujo de sangre.",
+          "Administre la solución salina conforme al protocolo o a la indicación médica.",
+          "Avise al médico; si no responde, se buscan otras causas (sangrado, arritmia, infección, reacción al dializador).",
+          "Registre el evento y la respuesta."]],
+        ["nota", "La hipotensión es la complicación aguda más frecuente. Ganancias de peso altas y ultrafiltraciones rápidas la favorecen: reporte las ganancias excesivas."]] },
+      { t: "Otras complicaciones frecuentes", b: [
+        ["tabla", ["Complicación", "Acción inicial de enfermería"], [
+          ["**Calambres**", "Reducir la ultrafiltración, estiramiento, avisar"],
+          ["**Náusea y vómito**", "Valorar presión; posición lateral para proteger la vía aérea; avisar"],
+          ["**Dolor torácico**", "Detener la ultrafiltración, signos vitales, avisar al médico, electrocardiograma según indicación"],
+          ["**Fiebre o escalofríos**", "Signos vitales, avisar, hemocultivos según protocolo"],
+          ["**Prurito o urticaria**", "Valorar reacción al dializador o a medicamentos; avisar"]]]] },
+      { t: "Emergencias del circuito", b: [
+        ["tabla", ["Emergencia", "Datos", "Acción inmediata de enfermería"], [
+          ["**Embolia gaseosa**", "Disnea súbita, tos, dolor torácico, cianosis, alteración neurológica; alarma de aire", "**Pinzar la línea venosa y detener la bomba**; decúbito lateral izquierdo con la cabeza más baja; oxígeno al 100 %; aviso urgente"],
+          ["**Hemólisis**", "Sangre color «vino» en la línea venosa, dolor torácico o lumbar", "Detener la bomba, pinzar las líneas y **no regresar la sangre**; aviso; muestras según indicación"],
+          ["**Desconexión de la aguja venosa**", "Sangrado en el sitio; alarma de presión venosa baja", "Detener la bomba, comprimir el sitio, aviso; vigilar choque"],
+          ["**Reacción grave al dializador**", "Al inicio: urticaria, broncoespasmo, hipotensión", "Detener la sesión **sin regresar la sangre**; aviso; carro rojo"],
+          ["**Ruptura del dializador (fuga de sangre)**", "Alarma de fuga de sangre", "Detener y avisar; no regresar sangre contaminada"]]],
+        ["alerta", "Conozca la ubicación de las pinzas, del oxígeno y del carro rojo de la Unidad antes de que los necesite."]] },
+      { t: "Paro y carro rojo", b: [
+        ["pasos", [
+          "Active el código de emergencia y llame al médico.",
+          "Inicie RCP de alta calidad (curso HTC-SESAT-ENS-CV-OBL-012).",
+          "Detenga la ultrafiltración y maneje el circuito según el procedimiento de la Unidad.",
+          "Lleve el carro rojo y el desfibrilador; prepare la vía para medicamentos.",
+          "Registre las horas de cada intervención."]],
+        ["lista", [
+          "El carro rojo se revisa con la frecuencia y la lista institucionales, y siempre después de cada uso (NOM-003, 5.4.6).",
+          "En el paciente en hemodiálisis, piense en hiperpotasemia, hipovolemia, embolia gaseosa, hemólisis y taponamiento como causas del paro."]],
+        ["pendiente", "Procedimiento institucional de emergencias durante la sesión de hemodiálisis y lista de verificación del carro rojo de la Unidad."]] },
+    ],
+    repaso: [
+      { q: "¿Qué es lo primero que hace ante una alarma de aire con disnea súbita del paciente?", ops: ["Pinzar la línea venosa y detener la bomba", "Silenciar la alarma y observar", "Aumentar el flujo", "Sentar al paciente"], exp: "Después, decúbito lateral izquierdo con la cabeza más baja y oxígeno al 100 %." },
+      { q: "En una reacción grave al dializador al inicio de la sesión, ¿qué hace con la sangre del circuito?", ops: ["No la regresa", "La regresa de inmediato", "La regresa a mitad de velocidad", "La envía a laboratorio y luego la regresa"], exp: "Regresar la sangre expone al paciente al agente de la reacción." }],
+  },
+
+  /* ------------------------------------------------------------------ 5 */
+  { id: 5, titulo: "Bioseguridad, higiene del equipo, educación y calidad", min: 12,
+    objetivo: "Aplicar las medidas de bioseguridad y prevención de infecciones de la NOM-003-SSA3-2010, la higiene del equipo, circuitos y superficies, la educación al paciente y al cuidador y la gestión de calidad y seguridad del paciente en hemodiálisis.",
+    paginas: [
+      { t: "Prevención de hepatitis B, C y VIH (NOM-003, 5.5)", b: [
+        ["lista", [
+          "Serología a todo paciente de nuevo ingreso (antígeno de superficie de hepatitis B, anti-VHC y VIH).",
+          "Pacientes: AST mensual y antígeno de superficie y anti-VHC cada cuatro meses; VIH cada seis meses.",
+          "Personal: antígeno de superficie y anti-VHC cada seis meses; vacunación contra hepatitis B de pacientes y personal susceptibles, con titulación de anticuerpos.",
+          "**Aislamiento** de pacientes infectados y **máquinas, equipo e instrumental separados** para seronegativos y seropositivos.",
+          "Reúso de filtros solo conforme al apéndice B, **máximo 12 reúsos** y **prohibido** en pacientes seropositivos a hepatitis B o VIH."]],
+        ["nota", "Mantenga al día su propio esquema de vacunación y sus controles serológicos."]] },
+      { t: "Higiene del equipo, circuitos y superficies", b: [
+        ["lista", [
+          "Desinfección de las máquinas después de cada uso conforme a la norma y al fabricante (la NOM-003 indica desinfección de al menos 6 horas con formaldehído o hipoclorito, o según las especificaciones del producto), con registro.",
+          "Limpieza y desinfección de la superficie externa de la máquina, el sillón o la cama y la mesa entre pacientes.",
+          "Las líneas y los dializadores desechables no se reúsan; los de reúso se reprocesan solo conforme al apéndice B.",
+          "Manejo de RPBI conforme a la NOM-087-SEMARNAT-SSA1-2002: punzocortantes en contenedor rígido; sangre y material contaminado en bolsa roja.",
+          "**Calidad del agua:** verifique y reporte la operación del sistema de tratamiento de agua conforme al procedimiento de la Unidad (NOM-003, 5.4.9 y apéndice A)."]],
+        ["pendiente", "Procedimientos institucionales de desinfección de máquinas, reprocesamiento de dializadores y control de calidad del agua (biblioteca HTC-SESAT-HD)."]] },
+      { t: "Educación al paciente y al cuidador", b: [
+        ["tabla", ["Tema", "Mensaje clave"], [
+          ["Acceso vascular", "Revisar el frémito a diario; no comprimir ni cargar peso con el brazo; mantener limpio el apósito del catéter"],
+          ["Líquidos y dieta", "Respetar la restricción de líquidos, potasio, sodio y fósforo indicada por el equipo y nutrición"],
+          ["Medicamentos", "Tomarlos como se indicó; no automedicarse (en especial antiinflamatorios)"],
+          ["Signos de alarma", "Fiebre, sangrado del acceso, ausencia de frémito, falta de aire, debilidad intensa: acudir de inmediato"],
+          ["Asistencia", "No faltar a las sesiones: una sesión omitida aumenta el riesgo de hiperpotasemia y sobrecarga"]]],
+        ["p", "Use lenguaje claro, verifique la comprensión pidiendo al paciente que repita con sus palabras y registre la educación brindada."]] },
+      { t: "Calidad, seguridad y verificación en sala", b: [
+        ["lista", [
+          "Aplique las Acciones Esenciales: identificación, comunicación efectiva, medicamentos de alto riesgo (heparina, potasio), higiene de manos, prevención de caídas al levantarse del sillón y notificación de eventos.",
+          "Notifique los eventos adversos, cuasifallas e incidentes con equipos (cursos HTC-SESAT-ENS-CV-OBL-004 y 018).",
+          "Participe en la medición de indicadores de la Unidad (por ejemplo, bacteriemias relacionadas con catéter, complicaciones durante la sesión, cumplimiento de la serología)."]],
+        ["nota", "Lo esencial: verifique paciente, prescripción, máquina, solución y dializador antes de conectar; mantenga visibles los sitios de punción; registre la hoja de seguimiento completa; cuide el acceso y use el catéter solo para hemodiálisis; ante embolia gaseosa o hemólisis, pince y detenga sin regresar sangre; aplique la serología, el aislamiento y la desinfección de la NOM-003; eduque al paciente."],
+        ["p", "Al aprobar, imprima su constancia y solicite a la Jefatura de Enfermería de Hemodiálisis la **verificación en sala** de sus competencias, que se registra junto con la evidencia de su formación (seis meses de adiestramiento y programa de 55/80 horas, o especialidad en nefrología)."]] },
+    ],
+    repaso: [
+      { q: "¿Qué medida exige la NOM-003 para pacientes seropositivos a hepatitis B?", ops: ["Aislamiento y máquinas y equipo separados; prohibido el reúso de filtros", "Ninguna medida especial", "Solo usar guantes dobles", "Dializar al final del día en cualquier máquina"], exp: "Es parte del numeral 5.5 y del apéndice B." },
+      { q: "¿Cómo verifica que el paciente entendió la educación brindada?", ops: ["Pidiéndole que la explique con sus palabras", "Preguntando «¿entendió?»", "Entregando un folleto sin comentarios", "No es necesario verificar"], exp: "La técnica de repetición confirma la comprensión real." }],
+  },
+];
+
+/* Evaluación final: 15 reactivos, 3 por módulo. Primera opción = correcta. */
+const EVALUACION = [
+  { m: 1, q: "¿Quién modifica la prescripción de la sesión de hemodiálisis?", ops: ["El nefrólogo", "El personal de enfermería según su criterio", "El técnico de la máquina", "El paciente"], exp: "La NOM-003 (5.1) reserva la prescripción al nefrólogo." },
+  { m: 1, q: "¿A qué personal de enfermería aplica el programa de 55/80 horas del Estándar 10/38?", ops: ["Al que no cuenta con especialización en nefrología", "Solo a la jefatura", "Al personal administrativo", "A todo el hospital"], exp: "El personal con especialidad en nefrología ya cuenta con la formación." },
+  { m: 1, q: "¿Qué efecto tienen las interrupciones de la sesión?", ops: ["Reducen el tiempo efectivo y la dosis de diálisis", "Ninguno", "Aumentan la dosis", "Mejoran la ultrafiltración"], exp: "Se registran y se avisa si no se cumple la prescripción." },
+  { m: 2, q: "¿Con cuántos identificadores se confirma la identidad del paciente antes de conectar?", ops: ["Dos", "Uno", "Ninguno si es paciente conocido", "Tres siempre"], exp: "Es la Acción Esencial 1." },
+  { m: 2, q: "¿Qué debe cumplir la máquina asignada a un paciente?", ops: ["Pruebas superadas, desinfección registrada y asignación según su estado serológico", "Solo estar encendida", "Ser la más nueva", "Estar cerca de la ventana"], exp: "La asignación por serología previene la transmisión de hepatitis y VIH." },
+  { m: 2, q: "¿Qué dato NO forma parte de la hoja de seguimiento de la NOM-003 (5.4.4)?", ops: ["La religión del paciente", "El peso antes y después", "La heparinización", "Los síntomas durante la sesión"], exp: "La hoja registra datos clínicos y de la sesión." },
+  { m: 3, q: "¿Qué hace si la fístula no tiene frémito ni soplo antes de puncionar?", ops: ["No puncionar y avisar de inmediato al nefrólogo", "Puncionar con más presión", "Usar el otro brazo sin avisar", "Aplicar calor y puncionar"], exp: "Puede tratarse de una trombosis." },
+  { m: 3, q: "¿Por qué la heparina requiere doble verificación?", ops: ["Porque es un medicamento de alto riesgo", "Porque es barata", "Porque lo pide el paciente", "No la requiere"], exp: "Un error de dosis puede causar sangrado grave." },
+  { m: 3, q: "¿Qué signo sugiere coagulación del circuito?", ops: ["Presión venosa en aumento y coágulos en la cámara", "Presión venosa baja", "Conductividad normal", "Peso estable"], exp: "La coagulación del circuito causa pérdida de sangre para el paciente." },
+  { m: 4, q: "¿Cuál es la primera acción ante una hipotensión intradiálisis?", ops: ["Piernas elevadas y reducir o suspender la ultrafiltración", "Aumentar la ultrafiltración", "Retirar las agujas sin avisar", "Dar líquidos por vía oral"], exp: "Después, la solución salina según protocolo y el aviso al médico." },
+  { m: 4, q: "¿Qué indica sangre color «vino» en la línea venosa?", ops: ["Hemólisis", "Buena oxigenación", "Coagulación del circuito", "Hipotensión"], exp: "Se detiene la bomba, se pinzan las líneas y no se regresa la sangre." },
+  { m: 4, q: "¿Cuándo debe revisarse el carro rojo además de la revisión periódica?", ops: ["Después de cada uso", "Solo una vez al año", "Cuando lo pida el proveedor", "Nunca"], exp: "Debe estar listo para el siguiente evento." },
+  { m: 5, q: "¿Cuál es el máximo de reúsos de un dializador según la NOM-003?", ops: ["12", "5", "30", "Ilimitado"], exp: "Y está prohibido en pacientes seropositivos a hepatitis B o VIH." },
+  { m: 5, q: "¿Dónde se desechan las agujas de punción de la fístula?", ops: ["En el contenedor rígido para punzocortantes", "En la bolsa roja", "En la basura común", "En la bolsa amarilla"], exp: "Conforme a la NOM-087-SEMARNAT-SSA1-2002." },
+  { m: 5, q: "¿Qué mensaje es correcto en la educación de un paciente con fístula?", ops: ["Revisar el frémito a diario y no comprimir el brazo", "Dormir sobre el brazo de la fístula", "Tomarse la presión en ese brazo", "Usar reloj apretado en esa muñeca"], exp: "La compresión favorece la trombosis del acceso." },
+];
+
+/* Verificación en sala (la firma la Jefatura de Enfermería de HD). Se imprime en la constancia. */
+const LISTA = {
+  titulo: "Verificación en sala por la Jefatura de Enfermería de Hemodiálisis (ficha del Anexo A) y evidencia de la formación (NOM-003, 5.2, y Estándar 10/38).",
+  items: [
+    "Realiza las verificaciones previas a la conexión (paciente, prescripción, máquina, solución, dializador).",
+    "Conecta y desconecta con técnica aséptica por fístula o catéter.",
+    "Monitoriza la sesión y llena la hoja de seguimiento completa.",
+    "Actúa ante una complicación o emergencia simulada (hipotensión, embolia gaseosa o hemólisis).",
+    "Formación: ☐ Especialidad en nefrología  ☐ Seis meses + programa 55/80 h con aval  ☐ En trámite.",
+    "Resultado: ☐ Competente  ☐ Requiere nueva verificación.",
+  ],
+};
+
+/* Ficha de verificación en sala para el documento de sustento (no se usa en el HTML). */
+const FICHA = {
+  criterios: [
+    "Identifica al paciente con dos identificadores y verifica que la prescripción le corresponde.",
+    "Verifica máquina (pruebas, desinfección, asignación serológica), solución y conductividad.",
+    "Verifica el dializador y las líneas; si es de reúso, que corresponda al paciente y cumpla el apéndice B.",
+    "Valora al paciente antes de la sesión (peso, ganancia, signos vitales, acceso, síntomas).",
+    "Explora el acceso y realiza la punción o la conexión del catéter con técnica aséptica.",
+    "Programa los parámetros prescritos con doble verificación cuando corresponde.",
+    "Prepara y verifica la anticoagulación; pregunta por sangrado o procedimientos recientes.",
+    "Monitoriza signos, síntomas, sitios de punción, presiones y alarmas durante la sesión.",
+    "Actúa ante hipotensión y ante una emergencia del circuito simulada (embolia gaseosa, hemólisis o desconexión).",
+    "Realiza la desconexión segura, la hemostasia y el sellado del catéter según indicación.",
+    "Completa la hoja de seguimiento con los datos del numeral 5.4.4.",
+    "Aplica la bioseguridad, la desinfección de la máquina y el manejo de RPBI.",
+    "Localiza y verifica el carro rojo, las pinzas y el oxígeno de la Unidad.",
+    "Educa al paciente o al cuidador y verifica su comprensión.",
+  ],
+};
+
+if (typeof module !== "undefined") module.exports = { CURSO, MODULOS, EVALUACION, LISTA, FICHA };
+/* ==========================================================================
+   MOTOR GENÉRICO DE CURSO VIRTUAL SENCILLO — HTC-SESAT · Enseñanza
+   Registro → módulos (lecturas + preguntas de repaso) → evaluación final
+   (aprobación configurable) → constancia imprimible.
+   Todo lo específico del curso está en contenido.js (CURSO, MODULOS,
+   EVALUACION y, opcionalmente, LISTA).
+   El avance se guarda en el navegador (localStorage) y puede descargarse
+   como archivo de respaldo.
+   ========================================================================== */
+"use strict";
+const CLAVE_GUARDADO = CURSO.guardado;
+const APP_ID = CURSO.appId;
+const LISTA_V = typeof LISTA !== "undefined" ? LISTA : null;
+let RELOJ = null;
+const LET = ["A", "B", "C", "D"];
+let S = null;
+
+/* ---------- utilidades ---------- */
+const $ = (s) => document.querySelector(s);
+const app = () => document.getElementById("app");
+function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function fmt(t) { return esc(t).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>"); }
+function hoy(iso) { try { return new Date(iso).toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return iso; } }
+function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+/** Orden de opciones estable para una misma clave (no cambia al recargar). */
+function orden(n, clave) { const a = [...Array(n).keys()]; let s = hash(clave) || 1; for (let i = n - 1; i > 0; i--) { s = (Math.imul(s, 1103515245) + 12345) >>> 0; const j = s % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function vence(iso, meses) { const d = new Date(iso); d.setMonth(d.getMonth() + meses); return d.toISOString(); }
+function arriba() { window.scrollTo(0, 0); }
+function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.setAttribute("role", "status"); d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3500); }
+
+/* ---------- guardado ---------- */
+function guardar() { if (!S) return; S.mod = Date.now(); try { localStorage.setItem(CLAVE_GUARDADO, JSON.stringify(S)); } catch (e) { /* sin almacenamiento: usar respaldo */ } }
+function cargar() { try { const t = localStorage.getItem(CLAVE_GUARDADO); const o = t ? JSON.parse(t) : null; return valido(o) ? o : null; } catch (e) { return null; } }
+function valido(o) { return o && typeof o.nombre === "string" && o.mods && o.ev; }
+function nuevo(datos) { return Object.assign({ v: 1, inicio: new Date().toISOString(), mods: {}, ev: { intentos: [], actual: null, aprobado: false }, pantalla: "menu" }, datos); }
+function M(id) { if (!S.mods[id]) S.mods[id] = { pag: 0, resp: {}, hecho: false, fecha: null }; return S.mods[id]; }
+function ir(p, extra) { S.pantalla = p; Object.assign(S, extra || {}); guardar(); render(); arriba(); }
+
+function descargarRespaldo() {
+  guardar();
+  const datos = JSON.stringify({ app: APP_ID, guardado: new Date().toISOString(), estado: S });
+  const nombre = "Respaldo_" + CURSO.archivo + "_" + (S.nombre || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]+/g, "_").slice(0, 40) + ".json";
+  try { const url = URL.createObjectURL(new Blob([datos], { type: "application/json" })); const a = document.createElement("a"); a.href = url; a.download = nombre; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1500); toast("Respaldo descargado."); }
+  catch (e) { toast("Este navegador no permitió descargar el respaldo."); }
+}
+function cargarRespaldo() {
+  const inp = $("#archivo"); inp.value = "";
+  inp.onchange = () => {
+    const f = inp.files && inp.files[0]; if (!f || f.size > 1024 * 1024) return toast("El archivo no es un respaldo válido.");
+    const r = new FileReader();
+    r.onload = () => { let o = null; try { o = JSON.parse(r.result); } catch (e) { /* inválido */ }
+      if (!o || o.app !== APP_ID || !valido(o.estado)) return toast("El archivo no es un respaldo válido de este curso.");
+      S = o.estado; S.pantalla = "menu"; guardar(); render(); arriba(); toast("Avance recuperado: " + S.nombre); };
+    r.readAsText(f);
+  };
+  inp.click();
+}
+function confirmar(texto, boton, alAceptar) {
+  const v = document.createElement("div"); v.className = "velo";
+  v.innerHTML = '<div class="modal" role="dialog" aria-modal="true"><p>' + texto + '</p><div class="acc"><button class="btn btn-x" id="mSi">' + esc(boton) + '</button><button class="btn btn-s" id="mNo">Cancelar</button></div></div>';
+  document.body.appendChild(v); $("#mNo").focus();
+  $("#mNo").onclick = () => v.remove(); $("#mSi").onclick = () => { v.remove(); alAceptar(); };
+}
+
+/* ---------- progreso ---------- */
+const hechos = () => MODULOS.filter((m) => S.mods[m.id] && S.mods[m.id].hecho).length;
+function progreso() { if (!S) return 0; return Math.round((hechos() + (S.ev.aprobado ? 1 : 0)) / (MODULOS.length + 1) * 100); }
+function barra() {
+  const b = $("#barra"); if (!S) { b.classList.add("oculto"); return; }
+  b.classList.remove("oculto"); const p = progreso();
+  $("#pbar").style.width = p + "%"; $("#pbar").parentElement.setAttribute("aria-valuenow", p);
+  $("#ptxt").textContent = p + " % · " + hechos() + " de " + MODULOS.length + " módulos" + (S.ev.aprobado ? " · evaluación aprobada" : "");
+}
+
+/* ---------- pantallas ---------- */
+function render() {
+  if (RELOJ) { clearInterval(RELOJ); RELOJ = null; }
+  barra();
+  if (!S) return pRegistro();
+  ({ menu: pMenu, modulo: pModulo, evaluacion: pEvaluacion, comprobante: pComprobante }[S.pantalla] || pMenu)();
+}
+
+function pRegistro() {
+  const previo = cargar();
+  let h = '<div class="card"><div class="kicker">' + CURSO.corta + ' · ' + esc(CURSO.tipo) + '</div><h1>' + CURSO.titulo + '</h1>' +
+    '<p class="tenue"><b>' + esc(CURSO.subtitulo) + '</b></p><p>' + fmt(CURSO.presentacion) + '</p>' +
+    '<ul class="lst"><li>' + MODULOS.length + ' módulos breves de lectura, con preguntas de repaso.</li><li>Una evaluación final de ' + EVALUACION.length + ' preguntas; se aprueba con ' + CURSO.aprobacion + ' % o más.</li><li>Duración aproximada: ' + CURSO.duracion + '. Puede hacer pausas: su avance se guarda en este navegador.</li><li>Al aprobar, imprima su constancia y entréguela a su jefe inmediato.</li></ul></div>';
+  if (previo) h += '<div class="card"><h2>Continuar</h2><p>Hay un avance guardado de <b>' + esc(previo.nombre) + '</b>.</p><div class="acc"><button class="btn btn-p" id="bCont">Continuar mi curso</button><button class="btn btn-x" id="bOtro">Empezar como otra persona</button></div></div>';
+  else h += '<div class="card"><h2>Sus datos</h2>' +
+    '<div class="campos"><div><label for="fNom">Nombre completo</label><input type="text" id="fNom" maxlength="80" autocomplete="name"></div>' +
+    '<div><label for="fEmp">Número de empleado</label><input type="text" id="fEmp" maxlength="20" inputmode="numeric"></div>' +
+    '<div><label for="fPue">Puesto</label><input type="text" id="fPue" maxlength="60" placeholder="Por ejemplo: enfermera general"></div>' +
+    '<div><label for="fAre">Área o servicio</label><input type="text" id="fAre" maxlength="60" placeholder="Por ejemplo: Urgencias"></div></div>' +
+    '<p class="aviso">Estos datos solo aparecen en su constancia. No escriba información de pacientes.</p><p class="error" id="err" role="alert"></p>' +
+    '<div class="acc"><button class="btn btn-p" id="bIni">Comenzar el curso</button></div></div>';
+  h += '<div class="card"><p class="tenue" style="margin:0">¿Tiene un archivo de respaldo de otro equipo? <button class="btn btn-s" id="bCarg" style="min-height:40px;padding:.4rem .9rem;margin-left:.4rem">Cargar respaldo</button></p></div>';
+  app().innerHTML = h;
+  $("#bCarg").onclick = cargarRespaldo;
+  if (previo) {
+    $("#bCont").onclick = () => { S = previo; render(); arriba(); };
+    $("#bOtro").onclick = () => confirmar("Se borrará el avance guardado de " + esc(previo.nombre) + ". ¿Desea continuar?", "Borrar y empezar", () => { try { localStorage.removeItem(CLAVE_GUARDADO); } catch (e) { /* sin acción */ } render(); });
+  } else {
+    $("#bIni").onclick = () => {
+      const v = (id) => $(id).value.trim().replace(/\s+/g, " ");
+      const d = { nombre: v("#fNom"), empleado: v("#fEmp"), puesto: v("#fPue"), area: v("#fAre") };
+      if (d.nombre.length < 5) return ($("#err").textContent = "Escriba su nombre completo.", $("#fNom").focus());
+      if (!d.puesto || !d.area) return ($("#err").textContent = "Escriba su puesto y su área o servicio.", (d.puesto ? $("#fAre") : $("#fPue")).focus());
+      S = nuevo(d); guardar(); render(); arriba();
+    };
+  }
+}
+
+function pMenu() {
+  const todos = hechos() === MODULOS.length;
+  let h = '<div class="card"><div class="kicker">' + esc(CURSO.titulo) + ' · ' + CURSO.corta + '</div><h1>Hola, ' + esc(S.nombre.split(" ")[0]) + '</h1><p class="tenue" style="margin:0">Realice los módulos en orden. Cuando termine los ' + MODULOS.length + ', se habilita la evaluación final.</p></div><div class="mods" style="margin-top:1rem">';
+  MODULOS.forEach((m, i) => {
+    const st = S.mods[m.id]; const bloq = i > 0 && !(S.mods[MODULOS[i - 1].id] && S.mods[MODULOS[i - 1].id].hecho);
+    const estado = st && st.hecho ? '<span class="estado e-ok">Completado</span>' : (bloq ? '<span class="estado e-no">Disponible al terminar el módulo ' + (i) + '</span>' : (st && st.pag ? '<span class="estado e-cur">En curso</span>' : '<span class="estado e-cur">Pendiente</span>'));
+    h += '<div class="mod' + (st && st.hecho ? " hecho" : "") + (bloq ? " bloq" : "") + '"><div class="n">' + (st && st.hecho ? "✓" : m.id) + '</div><div class="info"><b>' + esc(m.titulo) + '</b><small>' + m.min + ' minutos</small><br>' + estado + '</div>' +
+      (bloq ? "" : '<button class="btn ' + (st && st.hecho ? "btn-s" : "btn-p") + '" data-m="' + m.id + '">' + (st && st.hecho ? "Repasar" : (st && st.pag ? "Continuar" : "Iniciar")) + '</button>') + '</div>';
+  });
+  const ev = S.ev;
+  h += '<div class="mod' + (ev.aprobado ? " hecho" : "") + (todos ? "" : " bloq") + '"><div class="n">' + (ev.aprobado ? "✓" : "★") + '</div><div class="info"><b>Evaluación final</b><small>' + EVALUACION.length + ' preguntas · aprobación ' + CURSO.aprobacion + ' %</small><br>' +
+    (ev.aprobado ? '<span class="estado e-ok">Aprobada · ' + ev.cal + ' %</span>' : (todos ? '<span class="estado e-cur">' + (ev.intentos.length ? "Intentos: " + ev.intentos.length : "Disponible") + '</span>' : '<span class="estado e-no">Disponible al terminar los ' + MODULOS.length + ' módulos</span>')) + '</div>' +
+    (ev.aprobado ? '<button class="btn btn-v" id="bComp">Ver constancia</button>' : (todos ? '<button class="btn btn-p" id="bEv">' + (ev.actual ? "Continuar" : "Presentar") + '</button>' : "")) + '</div></div>';
+  h += '<div class="acc no-imp"><button class="btn btn-s" id="bResp">Descargar respaldo</button><button class="btn btn-s" id="bCarg">Cargar respaldo</button><button class="btn btn-x der" id="bReset">Reiniciar curso</button></div>';
+  app().innerHTML = h;
+  app().querySelectorAll("[data-m]").forEach((b) => b.onclick = () => { const st = M(+b.dataset.m); if (st.hecho) st.pag = 0; ir("modulo", { mid: +b.dataset.m }); });
+  if ($("#bEv")) $("#bEv").onclick = () => ir("evaluacion");
+  if ($("#bComp")) $("#bComp").onclick = () => ir("comprobante");
+  $("#bResp").onclick = descargarRespaldo; $("#bCarg").onclick = cargarRespaldo;
+  $("#bReset").onclick = () => confirmar("Se borrará todo su avance en este navegador. ¿Desea reiniciar el curso?", "Reiniciar", () => { try { localStorage.removeItem(CLAVE_GUARDADO); } catch (e) { /* sin acción */ } S = null; render(); arriba(); });
+}
+
+function bloque(b) {
+  const [t, v, w] = b;
+  if (t === "p") return "<p>" + fmt(v) + "</p>";
+  if (t === "pasos") return '<ol class="pasos">' + v.map((x) => "<li>" + fmt(x) + "</li>").join("") + "</ol>";
+  if (t === "reloj") return '<div class="reloj"><div><b>Práctica guiada</b><br>' + fmt(w) + '</div><div class="reloj-c"><span class="seg" data-s="' + v + '">' + v + ' s</span><button class="btn btn-p" data-reloj="' + v + '">Iniciar</button></div></div>';
+  if (t === "lista") return '<ul class="lst">' + v.map((x) => "<li>" + fmt(x) + "</li>").join("") + "</ul>";
+  if (t === "tabla") return '<table class="t' + (v.length > 2 ? " t3" : "") + '"><thead><tr>' + v.map((x) => "<th>" + esc(x) + "</th>").join("") + "</tr></thead><tbody>" + w.map((r) => "<tr>" + r.map((c, k) => '<td data-h="' + esc(v[k]) + '">' + fmt(c) + "</td>").join("") + "</tr>").join("") + "</tbody></table>";
+  if (t === "nota") return '<div class="nota">' + fmt(v) + "</div>";
+  if (t === "alerta") return '<div class="alerta">' + fmt(v) + "</div>";
+  if (t === "pendiente") return '<div class="pend"><b>Pendiente de definición institucional:</b> ' + fmt(v) + "</div>";
+  return "";
+}
+function pModulo() {
+  const m = MODULOS.find((x) => x.id === S.mid); if (!m) return ir("menu");
+  const st = M(m.id); const nL = m.paginas.length, nQ = m.repaso.length, total = nL + nQ + 1;
+  const i = Math.min(st.pag, total - 1);
+  let h = '<div class="card"><div class="kicker">Módulo ' + m.id + ' de ' + MODULOS.length + ' · ' + esc(m.titulo) + '</div>' +
+    '<div class="pbar" style="margin:.3rem 0 1rem"><span style="width:' + Math.round((i + 1) / total * 100) + '%"></span></div>';
+  let puede = true;
+  if (i < nL) {
+    const pg = m.paginas[i];
+    if (i === 0) h += '<p class="tenue"><b>Objetivo:</b> ' + esc(m.objetivo) + '</p>';
+    h += '<h2>' + esc(pg.t) + '</h2>' + pg.b.map(bloque).join("");
+  } else if (i < nL + nQ) {
+    const qi = i - nL, q = m.repaso[qi], r = st.resp[qi], ord = orden(q.ops.length, "r" + m.id + "-" + qi);
+    const resp = r && r.listo;
+    h += '<h2>Repaso ' + (qi + 1) + ' de ' + nQ + '</h2><div class="preg">' + esc(q.q) + '</div><div class="ops">' +
+      ord.map((oi, k) => { let c = "op"; if (resp) { if (oi === 0) c += " bien"; else if (r.sel === oi) c += " mal"; } else if (r && r.sel === oi) c += " sel";
+        return '<button class="' + c + '" data-o="' + oi + '"' + (resp ? " disabled" : "") + '><span class="l">' + LET[k] + '</span><span>' + esc(q.ops[oi]) + '</span></button>'; }).join("") + '</div>';
+    if (resp) h += '<div class="fb ' + (r.sel === 0 ? "ok" : "no") + '" role="status"><b>' + (r.sel === 0 ? "¡Correcto! " : "La respuesta correcta es: " + esc(q.ops[0]) + ". ") + '</b>' + esc(q.exp) + '</div>';
+    else { h += '<div class="acc"><button class="btn btn-p" id="bRev"' + (r && r.sel != null ? "" : " disabled") + '>Comprobar</button></div>'; puede = false; }
+  } else {
+    h += '<h2>¡Módulo completado!</h2><p>Terminó el módulo <b>' + esc(m.titulo) + '</b>.</p><ul class="lst"><li>' + m.paginas.map((p) => esc(p.t)).join("</li><li>") + '</li></ul>';
+    if (!st.hecho) { st.hecho = true; st.fecha = new Date().toISOString(); guardar(); barra(); }
+  }
+  const ult = i === total - 1;
+  h += '<div class="acc no-imp">' + (i > 0 ? '<button class="btn btn-s" id="bAnt">Anterior</button>' : "") +
+    (ult ? '<button class="btn btn-p" id="bMenu">' + (MODULOS[m.id] && !(S.mods[m.id + 1] && S.mods[m.id + 1].hecho) ? "Ir al módulo " + (m.id + 1) : (hechos() === MODULOS.length && !S.ev.aprobado ? "Ir a la evaluación final" : "Volver al menú")) + '</button>'
+      : '<button class="btn btn-p" id="bSig"' + (puede ? "" : " disabled") + '>Siguiente</button>') +
+    '<button class="btn btn-s der" id="bSalir">Guardar y salir</button><span class="paso">Página ' + (i + 1) + ' de ' + total + '</span></div></div>';
+  app().innerHTML = h;
+  app().querySelectorAll(".op[data-o]").forEach((b) => b.onclick = () => { const qi = i - nL; st.resp[qi] = { sel: +b.dataset.o }; guardar(); render(); });
+  if ($("#bRev")) $("#bRev").onclick = () => { st.resp[i - nL].listo = true; guardar(); render(); const f = app().querySelector(".fb"); if (f) f.scrollIntoView({ block: "nearest" }); };
+  if ($("#bAnt")) $("#bAnt").onclick = () => { st.pag = i - 1; guardar(); render(); arriba(); };
+  if ($("#bSig")) $("#bSig").onclick = () => { st.pag = i + 1; guardar(); render(); arriba(); };
+  if ($("#bMenu")) $("#bMenu").onclick = () => {
+    const sig = MODULOS[m.id];
+    if (sig && !(S.mods[sig.id] && S.mods[sig.id].hecho)) ir("modulo", { mid: sig.id });
+    else if (hechos() === MODULOS.length && !S.ev.aprobado) ir("evaluacion"); else ir("menu");
+  };
+  $("#bSalir").onclick = () => ir("menu");
+  app().querySelectorAll("[data-reloj]").forEach((b) => b.onclick = () => iniciarReloj(b));
+}
+
+/** Cuenta regresiva para practicar la técnica (no se guarda). */
+function iniciarReloj(b) {
+  if (RELOJ) { clearInterval(RELOJ); RELOJ = null; }
+  const caja = b.closest(".reloj"), seg = caja.querySelector(".seg"); let n = +b.dataset.reloj;
+  app().querySelectorAll(".reloj").forEach((c) => c.classList.remove("fin", "corre"));
+  caja.classList.add("corre"); b.textContent = "Reiniciar"; seg.textContent = n + " s";
+  RELOJ = setInterval(() => { n -= 1; seg.textContent = n + " s";
+    if (n <= 0) { clearInterval(RELOJ); RELOJ = null; caja.classList.remove("corre"); caja.classList.add("fin"); seg.textContent = "¡Listo!"; b.textContent = "Repetir"; } }, 1000);
+}
+
+function pEvaluacion() {
+  if (hechos() < MODULOS.length) return ir("menu");
+  const ev = S.ev;
+  if (!ev.actual) { ev.actual = { n: ev.intentos.length + 1, resp: {}, enviado: false }; guardar(); }
+  const a = ev.actual;
+  let h = '<div class="card"><div class="kicker">Evaluación final · intento ' + a.n + '</div><h1>Evaluación final: ' + esc(CURSO.titulo) + '</h1>';
+  if (!a.enviado) h += '<p>Responda las ' + EVALUACION.length + ' preguntas y pulse «Enviar respuestas». Se aprueba con <b>' + CURSO.aprobacion + ' %</b> (' + Math.ceil(CURSO.aprobacion * EVALUACION.length / 100) + ' aciertos o más).</p>';
+  else {
+    const ok = EVALUACION.filter((q, k) => a.resp[k] === 0).length, cal = Math.round(ok / EVALUACION.length * 100), aprueba = cal >= CURSO.aprobacion;
+    h += '<div class="resultado"><div class="cal ' + (aprueba ? "ok" : "no") + '">' + cal + ' %</div><p><b>' + ok + ' de ' + EVALUACION.length + '</b> respuestas correctas · ' + (aprueba ? "Evaluación aprobada" : "Evaluación no aprobada") + '</p></div>' +
+      '<div class="acc no-imp" style="justify-content:center;margin-top:0">' + (aprueba ? '<button class="btn btn-v" id="bComp">Ver e imprimir mi constancia</button>' : '<button class="btn btn-p" id="bOtra">Volver a intentarlo</button><button class="btn btn-s" id="bMenu">Repasar los módulos</button>') + '</div>';
+  }
+  EVALUACION.forEach((q, k) => {
+    const ord = orden(q.ops.length, "e" + a.n + "-" + k), sel = a.resp[k];
+    h += '<div class="evq"><div class="preg">' + (k + 1) + '. ' + esc(q.q) + '</div><div class="ops">' +
+      ord.map((oi, j) => { let c = "op"; if (a.enviado) { if (oi === 0) c += " bien"; else if (sel === oi) c += " mal"; } else if (sel === oi) c += " sel";
+        return '<button class="' + c + '" data-q="' + k + '" data-o="' + oi + '"' + (a.enviado ? " disabled" : "") + ' aria-pressed="' + (sel === oi) + '"><span class="l">' + LET[j] + '</span><span>' + esc(q.ops[oi]) + '</span></button>'; }).join("") + '</div>' +
+      (a.enviado ? '<div class="fb ' + (sel === 0 ? "ok" : "no") + '">' + (sel === 0 ? "<b>Correcto.</b> " : "<b>Correcta: " + esc(q.ops[0]) + ".</b> ") + esc(q.exp) + '</div>' : "") + '</div>';
+  });
+  const cont = Object.keys(a.resp).length;
+  if (!a.enviado) h += '<div class="acc no-imp"><button class="btn btn-p" id="bEnv"' + (cont === EVALUACION.length ? "" : " disabled") + '>Enviar respuestas</button><span class="paso">Contestadas: ' + cont + ' de ' + EVALUACION.length + '</span><button class="btn btn-s der" id="bSalir">Guardar y salir</button></div>';
+  h += '</div>';
+  app().innerHTML = h;
+  app().querySelectorAll("[data-q]").forEach((b) => b.onclick = () => {
+    a.resp[+b.dataset.q] = +b.dataset.o; guardar();
+    const y = window.scrollY; render(); window.scrollTo(0, y);
+  });
+  if ($("#bEnv")) $("#bEnv").onclick = () => {
+    a.enviado = true; const ok = EVALUACION.filter((q, k) => a.resp[k] === 0).length, cal = Math.round(ok / EVALUACION.length * 100);
+    ev.intentos.push({ n: a.n, fecha: new Date().toISOString(), aciertos: ok, cal });
+    if (cal >= CURSO.aprobacion) { ev.aprobado = true; ev.cal = cal; ev.fecha = new Date().toISOString(); }
+    guardar(); render(); arriba();
+  };
+  if ($("#bOtra")) $("#bOtra").onclick = () => { ev.actual = null; ir("evaluacion"); };
+  if ($("#bMenu")) $("#bMenu").onclick = () => { ev.actual = null; ir("menu"); };
+  if ($("#bComp")) $("#bComp").onclick = () => { ev.actual = null; ir("comprobante"); };
+  if ($("#bSalir")) $("#bSalir").onclick = () => ir("menu");
+}
+
+function pComprobante() {
+  if (!S.ev.aprobado) return ir("menu");
+  const ev = S.ev;
+  let h = '<div class="card comp"><div class="inst">' + esc(CURSO.institucion) + '</div><h1>' + esc(CURSO.constancia) + '</h1>' +
+    '<p style="text-align:center" class="tenue">' + CURSO.clave + ' · Curso virtual · ' + CURSO.duracion + '</p>' +
+    '<table class="t"><tbody>' +
+    '<tr><th style="width:38%">Nombre</th><td>' + esc(S.nombre) + '</td></tr>' +
+    '<tr><th>Número de empleado</th><td>' + esc(S.empleado || "—") + '</td></tr>' +
+    '<tr><th>Puesto</th><td>' + esc(S.puesto) + '</td></tr>' +
+    '<tr><th>Área o servicio</th><td>' + esc(S.area) + '</td></tr>' +
+    '<tr><th>Fecha de inicio</th><td>' + hoy(S.inicio) + '</td></tr>' +
+    '<tr><th>Fecha de acreditación</th><td>' + hoy(ev.fecha) + '</td></tr>' +
+    '<tr><th>Calificación final</th><td><b>' + ev.cal + ' %</b> (mínimo aprobatorio ' + CURSO.aprobacion + ' %) · intentos: ' + ev.intentos.length + '</td></tr>' +
+    (CURSO.vigenciaMeses ? '<tr><th>Vigencia</th><td>Hasta el ' + hoy(vence(ev.fecha, CURSO.vigenciaMeses)) + (CURSO.vigenciaNota ? ', ' + esc(CURSO.vigenciaNota) : '') + '</td></tr>' : '') +
+    '</tbody></table>' +
+    '<h3>Módulos concluidos</h3><table class="t"><thead><tr><th>Módulo</th><th>Fecha</th></tr></thead><tbody>' +
+    MODULOS.map((m) => '<tr><td>' + m.id + '. ' + esc(m.titulo) + '</td><td>' + (S.mods[m.id] && S.mods[m.id].fecha ? hoy(S.mods[m.id].fecha) : "—") + '</td></tr>').join("") + '</tbody></table>' +
+    (LISTA_V ? '<h3>' + esc(LISTA_V.titulo) + '</h3>' + LISTA_V.items.map((x) => '<div class="chk"><span class="c"></span><span>' + esc(x) + '</span></div>').join("") : '') +
+    '<div class="firmas">' + CURSO.firmas.map((f, k) => '<div>' + esc(f) + '<br>' + (k === 0 ? esc(S.nombre) : 'Nombre y firma') + '</div>').join("") + '</div>' +
+    '<p class="tenue" style="font-size:.8rem;margin-top:1.5rem">' + esc(CURSO.notaConstancia) + '</p>' +
+    '<div class="acc no-imp"><button class="btn btn-p" id="bImp">Imprimir o guardar como PDF</button><button class="btn btn-s" id="bResp">Descargar respaldo</button><button class="btn btn-s der" id="bMenu">Volver al menú</button></div></div>';
+  app().innerHTML = h;
+  $("#bImp").onclick = () => window.print(); $("#bResp").onclick = descargarRespaldo; $("#bMenu").onclick = () => ir("menu");
+}
+
+/* ---------- arranque ---------- */
+document.addEventListener("DOMContentLoaded", () => { S = null; render(); });
+</script>
+</body>
+</html>

@@ -176,3 +176,15 @@
 
   .franja .botones{display:flex; flex-wrap:wrap; gap:10px}
   .nota-cursos{font-size:14px; color:var(--tenue); max-width:760px; margin:0 0 22px}
+
+  /* Grupos de cursos */
+  .indice-grupos{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 8px}
+  .indice-grupos a{text-decoration:none; font-size:14px; font-weight:600; color:var(--tinta); background:var(--superficie);
+                   border:1px solid var(--linea-fuerte); border-radius:999px; padding:7px 12px}
+  .indice-grupos a:hover{border-color:var(--azul); color:var(--azul)}
+  .indice-grupos span{display:inline-block; min-width:22px; text-align:center; margin-left:4px; font-size:12px;
+                      background:var(--azul-suave); color:var(--azul); border-radius:999px; padding:1px 6px}
+  .grupo{margin:40px 0 18px; padding-top:20px; border-top:1px solid var(--linea)}
+  .grupo-titulo{font-size:clamp(22px, 3.6vw, 26px); margin:0}
+  .grupo-desc{margin:6px 0 0; color:var(--tenue); font-size:15px}
+  .curso .acciones{flex-wrap:wrap}

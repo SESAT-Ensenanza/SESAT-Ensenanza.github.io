@@ -42,6 +42,18 @@ cursos/                            Cursos obligatorios (cada uno en su carpeta, 
   prevencion-de-infecciones/       CV-OBL-005 · Prevención y control de infecciones
   fuego-y-humo/                    CV-OBL-006 · Fuego y humo
   infraestructura-segura/          CV-OBL-007 · Infraestructura segura y seguridad en el trabajo
+  uso-seguro-de-medicamentos/      CV-OBL-009 · Uso seguro de medicamentos (simulador)
+  farmacovigilancia/               CV-OBL-010 · Farmacovigilancia (simulador)
+  prevencion-de-caidas/            CV-OBL-011 · Prevención de caídas
+  soporte-vital-basico/            CV-OBL-012 · Soporte vital básico
+  sva-acls-basico/                 CV-OBL-013 · Soporte vital avanzado, componente A (simulador ACLS)
+  sva-pediatrico-obstetrico/       CV-OBL-013 · Soporte vital avanzado, componente B
+  salud-mental/                    CV-OBL-014 · Salud mental y apoyo psicosocial
+  hemodialisis-medico/             CV-OBL-015 · Hemodiálisis para el médico de primer contacto
+  hemodialisis-enfermeria/         CV-OBL-016 · Hemodiálisis para el personal de enfermería
+  atencion-de-urgencias/           CV-OBL-017 · Atención de urgencias
+  uso-y-mantenimiento-de-equipo/   CV-OBL-018 · Uso, conservación y mantenimiento del equipo
+  plan-de-mejora/                  CV-OBL-019 · Participación en el plan de mejora
 ```
 
 Todas las páginas usan `assets/estilos.css`; si se omite ese archivo, el sitio se ve sin diseño.
