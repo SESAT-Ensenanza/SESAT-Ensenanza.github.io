@@ -46,9 +46,6 @@ cursos/                            Cursos obligatorios (cada uno en su carpeta, 
   uso-seguro-de-medicamentos/      CV-OBL-009 · Uso seguro de medicamentos (simulador)
   farmacovigilancia/               CV-OBL-010 · Farmacovigilancia (simulador)
   prevencion-de-caidas/            CV-OBL-011 · Prevención de caídas
-  soporte-vital-basico/            CV-OBL-012 · Soporte vital básico
-  sva-acls-basico/                 CV-OBL-013 · Soporte vital avanzado, componente A (simulador ACLS)
-  sva-pediatrico-obstetrico/       CV-OBL-013 · Soporte vital avanzado, componente B
   salud-mental/                    CV-OBL-014 · Salud mental y apoyo psicosocial
   hemodialisis-medico/             CV-OBL-015 · Hemodiálisis para el médico de primer contacto
   hemodialisis-enfermeria/         CV-OBL-016 · Hemodiálisis para el personal de enfermería
