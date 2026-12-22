@@ -42,6 +42,7 @@ cursos/                            Cursos obligatorios (cada uno en su carpeta, 
   prevencion-de-infecciones/       CV-OBL-005 · Prevención y control de infecciones
   fuego-y-humo/                    CV-OBL-006 · Fuego y humo
   infraestructura-segura/          CV-OBL-007 · Infraestructura segura y seguridad en el trabajo
+  rpbi/                            CV-OBL-008 · Manejo de residuos peligrosos biológico-infecciosos (RPBI)
   uso-seguro-de-medicamentos/      CV-OBL-009 · Uso seguro de medicamentos (simulador)
   farmacovigilancia/               CV-OBL-010 · Farmacovigilancia (simulador)
   prevencion-de-caidas/            CV-OBL-011 · Prevención de caídas
