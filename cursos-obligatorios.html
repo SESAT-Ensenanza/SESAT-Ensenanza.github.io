@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
 <link rel="stylesheet" href="../assets/estilos.css">
+<script src="../assets/config.js"></script>
 </head>
 <body>
 <div class="regla-superior"></div>
@@ -45,24 +46,326 @@
 
   <section class="bloque">
     <div class="contenedor">
-      <div class="rejilla">
+      <!-- ===== ENTREGA DE EVIDENCIAS (el enlace se configura en assets/config.js) ===== -->
+      <div class="evidencias">
+        <div>
+          <h3>Entrega de evidencias</h3>
+          <p>Al concluir un curso, suba su comprobante o constancia en PDF o imagen. Se solicitará iniciar sesión con una cuenta de Google.</p>
+        </div>
+        <a class="btn btn-primario" data-enlace="evidencias" href="#">Subir evidencia</a>
+      </div>
 
-        <article class="tarjeta curso">
-          <p class="tipo">Obligatorio · En línea · CV-OBL-002</p>
-          <h3>Acciones Esenciales para la Seguridad del Paciente (AESP)</h3>
-          <p>Curso en formato de juego educativo, «Misión AESP: Cero daños evitables», con casos clínicos simulados sobre las ocho acciones esenciales, evaluación diagnóstica y evaluación final.</p>
+      <p class="nota-cursos">Al aprobar cada curso se genera una constancia imprimible. Entréguela firmada a su jefe inmediato y súbala con el botón <b>Subir evidencia</b>. Su avance se guarda en el navegador del equipo donde realiza el curso; use el botón de respaldo para continuar en otro equipo.</p>
+
+      <nav class="indice-grupos" aria-label="Grupos de cursos">
+        <a href="#todo-el-personal">Para todo el personal <span>9</span></a>
+        <a href="#personal-clinico">Personal clínico y en contacto con pacientes <span>5</span></a>
+        <a href="#areas-especificas">Áreas y puestos específicos <span>5</span></a>
+      </nav>
+
+      <div class="grupo" id="todo-el-personal">
+        <h2 class="grupo-titulo">Para todo el personal</h2>
+        <p class="grupo-desc">Cursos de acreditación obligatoria para el personal clínico y no clínico.</p>
+      </div>
+      <div class="rejilla">
+        <article class="tarjeta curso" id="cv-obl-001">
+          <p class="tipo">CV-OBL-001 · En línea</p>
+          <h3>Inducción institucional</h3>
+          <p>Bienvenida al Hospital Tonalá Centro: misión, reglamento, seguridad del paciente, sistemas del modelo de seguridad y respuesta a emergencias. Debe concluirse antes de asumir funciones.</p>
           <dl>
-            <dt>Dirigido a</dt><dd>Todo el personal del hospital</dd>
-            <dt>Modalidad</dt><dd>En línea, a su propio ritmo</dd>
-            <dt>Duración</dt><dd>2 h 50 min aprox. · 8 misiones</dd>
-            <dt>Aprobación</dt><dd>Calificación mínima de 80 en la evaluación final</dd>
+            <dt>Dirigido a</dt><dd>Personal de nuevo ingreso</dd>
+            <dt>Duración</dt><dd>2 horas · 5 módulos</dd>
+            <dt>Vigencia</dt><dd>Al ingreso</dd>
+            <dt>Aprobación</dt><dd>80 % en la evaluación final</dd>
+          </dl>
+          <div class="acciones">
+            <a class="btn btn-primario" href="../cursos/induccion/">Ingresar al curso</a>
+          </div>
+        </article>
+
+        <article class="tarjeta curso" id="cv-obl-002">
+          <p class="tipo">CV-OBL-002 · En línea</p>
+          <h3>Acciones Esenciales para la Seguridad del Paciente (AESP)</h3>
+          <p>Las ocho Acciones Esenciales, una por una, con ejemplos del hospital: las barreras básicas que evitan daños durante la atención.</p>
+          <dl>
+            <dt>Dirigido a</dt><dd>Todo el personal, clínico y no clínico</dd>
+            <dt>Duración</dt><dd>2 h 15 min · 8 módulos</dd>
+            <dt>Vigencia</dt><dd>Al ingreso y cada año</dd>
+            <dt>Aprobación</dt><dd>80 % en la evaluación final</dd>
           </dl>
           <div class="acciones">
             <a class="btn btn-primario" href="../cursos/aesp/">Ingresar al curso</a>
           </div>
         </article>
 
-        <!-- ============================================================
+        <article class="tarjeta curso" id="cv-obl-003">
+          <p class="tipo">CV-OBL-003 · En línea</p>
+          <h3>Higiene de manos</h3>
+          <p>Los cinco momentos y la técnica correcta: cuándo y cómo realizar la higiene de manos, uso de guantes, monitoreo e insumos.</p>
+          <dl>
+            <dt>Dirigido a</dt><dd>Todo el personal, clínico y no clínico</dd>
+            <dt>Duración</dt><dd>1 h 10 min · 5 módulos</dd>
+            <dt>Vigencia</dt><dd>Cada año</dd>
+            <dt>Aprobación</dt><dd>80 % en la evaluación final</dd>
+          </dl>
+          <div class="acciones">
+            <a class="btn btn-primario" href="../cursos/higiene-de-manos/">Ingresar al curso</a>
+          </div>
+        </article>
+
+        <article class="tarjeta curso" id="cv-obl-004">
+          <p class="tipo">CV-OBL-004 · En línea</p>
+          <h3>Notificación de eventos</h3>
+          <p>Reconocer, clasificar y notificar eventos adversos, centinela, cuasifallas, incidentes y condiciones inseguras; qué hacer en los primeros minutos y cultura de seguridad.</p>
+          <dl>
+            <dt>Dirigido a</dt><dd>Todo el personal, clínico y no clínico</dd>
+            <dt>Duración</dt><dd>1 h 10 min · 5 módulos</dd>
+            <dt>Vigencia</dt><dd>Cada año</dd>
+            <dt>Aprobación</dt><dd>80 % en la evaluación final</dd>
+          </dl>
+          <div class="acciones">
+            <a class="btn btn-primario" href="../cursos/notificacion-de-eventos/">Ingresar al curso</a>
+          </div>
+        </article>
+
+        <article class="tarjeta curso" id="cv-obl-005">
+          <p class="tipo">CV-OBL-005 · En línea</p>
+          <h3>Prevención y control de infecciones</h3>
+          <p>Precauciones estándar, precauciones por mecanismo de transmisión, uso correcto del equipo de protección personal, dispositivos, vacunación y vigilancia.</p>
+          <dl>
+            <dt>Dirigido a</dt><dd>Todo el personal, clínico y no clínico</dd>
+            <dt>Duración</dt><dd>1 h 15 min · 5 módulos</dd>
+            <dt>Vigencia</dt><dd>Cada año</dd>
+            <dt>Aprobación</dt><dd>80 % en la evaluación final</dd>
+          </dl>
+          <div class="acciones">
+            <a class="btn btn-primario" href="../cursos/prevencion-de-infecciones/">Ingresar al curso</a>
+          </div>
+        </article>
+
+        <article class="tarjeta curso" id="cv-obl-006">
+          <p class="tipo">CV-OBL-006 · Mixta</p>
+          <h3>Fuego y humo: prevención, actuación y evacuación</h3>
+          <p>Prevención de incendios, respuesta ante fuego y humo (R-A-C-E), uso del extintor y evacuación de pacientes. La teoría se complementa con la participación en un simulacro.</p>
+          <dl>
+            <dt>Dirigido a</dt><dd>Todo el personal</dd>
+            <dt>Duración</dt><dd>1 h 10 min de teoría · 5 módulos + simulacro</dd>
+            <dt>Vigencia</dt><dd>Cada año, con al menos un simulacro</dd>
+            <dt>Aprobación</dt><dd>80 % en la evaluación final</dd>
+          </dl>
+          <div class="acciones">
+            <a class="btn btn-primario" href="../cursos/fuego-y-humo/">Ingresar al curso</a>
+          </div>
+        </article>
+
+        <article class="tarjeta curso" id="cv-obl-007">
+          <p class="tipo">CV-OBL-007 · En línea</p>
+          <h3>Infraestructura segura y seguridad en el trabajo</h3>
+          <p>Reconocer y reportar riesgos del entorno, actuar ante fallas de los servicios, manejar sustancias químicas y radiaciones, y cuidar su salud en el trabajo.</p>
+          <dl>
+            <dt>Dirigido a</dt><dd>Todo el personal, clínico y no clínico</dd>
+            <dt>Duración</dt><dd>1 h 10 min · 5 módulos</dd>
+            <dt>Vigencia</dt><dd>Cada año</dd>
+            <dt>Aprobación</dt><dd>80 % en la evaluación final</dd>
+          </dl>
+          <div class="acciones">
+            <a class="btn btn-primario" href="../cursos/infraestructura-segura/">Ingresar al curso</a>
+          </div>
+        </article>
+
+        <article class="tarjeta curso" id="cv-obl-008">
+          <p class="tipo">CV-OBL-008 · En línea</p>
+          <h3>Manejo de residuos peligrosos biológico-infecciosos (RPBI)</h3>
+          <p>Identificar los RPBI, separarlos y envasarlos por tipo y color conforme a la NOM-087-SEMARNAT-SSA1-2002, su recorrido hasta la disposición final y qué hacer ante una punción o un derrame.</p>
+          <dl>
+            <dt>Dirigido a</dt><dd>Todo el personal, clínico y no clínico</dd>
+            <dt>Duración</dt><dd>1 h 10 min · 5 módulos</dd>
+            <dt>Vigencia</dt><dd>Cada año</dd>
+            <dt>Aprobación</dt><dd>80 % en la evaluación final</dd>
+          </dl>
+          <div class="acciones">
+            <a class="btn btn-primario" href="../cursos/rpbi/">Ingresar al curso</a>
+          </div>
+        </article>
+
+        <article class="tarjeta curso" id="cv-obl-019">
+          <p class="tipo">CV-OBL-019 · En línea</p>
+          <h3>Participación en el plan de mejora</h3>
+          <p>Plan de mejora de la calidad y seguridad del paciente: riesgos, eventos, ciclo de mejora, indicadores y el papel de cada trabajador en el plan.</p>
+          <dl>
+            <dt>Dirigido a</dt><dd>Personal clínico y no clínico, según su rol en el plan</dd>
+            <dt>Duración</dt><dd>1 h 10 min · 5 módulos</dd>
+            <dt>Vigencia</dt><dd>Cada año</dd>
+            <dt>Aprobación</dt><dd>80 % en la evaluación final</dd>
+          </dl>
+          <div class="acciones">
+            <a class="btn btn-primario" href="../cursos/plan-de-mejora/">Ingresar al curso</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="grupo" id="personal-clinico">
+        <h2 class="grupo-titulo">Personal clínico y en contacto con pacientes</h2>
+        <p class="grupo-desc">Cursos para el personal que atiende pacientes o participa en el proceso de medicación.</p>
+      </div>
+      <div class="rejilla">
+        <article class="tarjeta curso" id="cv-obl-009">
+          <p class="tipo">CV-OBL-009 · Simulador</p>
+          <h3>Uso seguro de medicamentos y medicamentos de alto riesgo</h3>
+          <p>Simulador con casos ficticios en ocho niveles: proceso seguro de medicación, alto riesgo, electrolitos, medicamentos de nombre o aspecto parecido, prescripción, preparación, administración y almacenamiento.</p>
+          <dl>
+            <dt>Dirigido a</dt><dd>Personal que prescribe, prepara, dispensa o administra medicamentos</dd>
+            <dt>Duración</dt><dd>10 horas académicas · 8 niveles</dd>
+            <dt>Aprobación</dt><dd>80 % en retos, evaluaciones y examen final</dd>
+          </dl>
+          <div class="acciones">
+            <a class="btn btn-primario" href="../cursos/uso-seguro-de-medicamentos/">Ingresar al simulador</a>
+          </div>
+        </article>
+
+        <article class="tarjeta curso" id="cv-obl-010">
+          <p class="tipo">CV-OBL-010 · Simulador</p>
+          <h3>Farmacovigilancia: detección y notificación de reacciones adversas</h3>
+          <p>Simulador en ocho niveles: detección de sospechas de reacciones adversas, clasificación y gravedad, causalidad, señales de seguridad, notificación e investigación de casos.</p>
+          <dl>
+            <dt>Dirigido a</dt><dd>Personal clínico y de farmacia</dd>
+            <dt>Duración</dt><dd>10 horas académicas · 8 niveles</dd>
+            <dt>Aprobación</dt><dd>80 % en retos, evaluaciones y examen final</dd>
+          </dl>
+          <div class="acciones">
+            <a class="btn btn-primario" href="../cursos/farmacovigilancia/">Ingresar al simulador</a>
+          </div>
+        </article>
+
+        <article class="tarjeta curso" id="cv-obl-011">
+          <p class="tipo">CV-OBL-011 · En línea</p>
+          <h3>Prevención de caídas</h3>
+          <p>Reducción del riesgo de daño al paciente por caídas (AESP 6): valoración del riesgo, medidas preventivas y actuación ante una caída.</p>
+          <dl>
+            <dt>Dirigido a</dt><dd>Personal en contacto con pacientes</dd>
+            <dt>Duración</dt><dd>1 h 10 min · 5 módulos</dd>
+            <dt>Vigencia</dt><dd>Cada año</dd>
+            <dt>Aprobación</dt><dd>80 % en la evaluación final</dd>
+          </dl>
+          <div class="acciones">
+            <a class="btn btn-primario" href="../cursos/prevencion-de-caidas/">Ingresar al curso</a>
+          </div>
+        </article>
+
+        <article class="tarjeta curso" id="cv-obl-012">
+          <p class="tipo">CV-OBL-012 · Mixta</p>
+          <h3>Soporte vital básico: RCP de alta calidad y DEA</h3>
+          <p>Reconocimiento del paro, activación de la respuesta, RCP de alta calidad y uso del DEA en adultos, niños y lactantes. Se completa con práctica con maniquí ante un instructor.</p>
+          <dl>
+            <dt>Dirigido a</dt><dd>Personal clínico</dd>
+            <dt>Duración</dt><dd>1 h 15 min en línea · 5 módulos + práctica con maniquí</dd>
+            <dt>Vigencia</dt><dd>Cada año, con la práctica aprobada</dd>
+            <dt>Aprobación</dt><dd>80 % en la evaluación final + práctica</dd>
+          </dl>
+          <div class="acciones">
+            <a class="btn btn-primario" href="../cursos/soporte-vital-basico/">Ingresar al curso</a>
+          </div>
+        </article>
+
+        <article class="tarjeta curso" id="cv-obl-014">
+          <p class="tipo">CV-OBL-014 · En línea</p>
+          <h3>Salud mental y apoyo psicosocial</h3>
+          <p>Identificación de señales de alerta, primera ayuda psicológica, comunicación en crisis, referencia y derechos humanos, con base en el programa mhGAP de la OMS y la OPS.</p>
+          <dl>
+            <dt>Dirigido a</dt><dd>Personal clínico y no clínico en contacto directo con pacientes</dd>
+            <dt>Duración</dt><dd>1 h 10 min · 5 módulos</dd>
+            <dt>Vigencia</dt><dd>Cada año</dd>
+            <dt>Aprobación</dt><dd>80 % en la evaluación final</dd>
+          </dl>
+          <div class="acciones">
+            <a class="btn btn-primario" href="../cursos/salud-mental/">Ingresar al curso</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="grupo" id="areas-especificas">
+        <h2 class="grupo-titulo">Áreas y puestos específicos</h2>
+        <p class="grupo-desc">Cursos para servicios, unidades o funciones determinadas.</p>
+      </div>
+      <div class="rejilla">
+        <article class="tarjeta curso" id="cv-obl-013">
+          <p class="tipo">CV-OBL-013 · Mixta</p>
+          <h3>Soporte vital avanzado</h3>
+          <p>Se acredita en tres componentes: A, simulador de ACLS del adulto; B, soporte vital avanzado pediátrico y obstétrico, síndrome coronario agudo y evento vascular cerebral; C, evaluación práctica por simulación.</p>
+          <dl>
+            <dt>Dirigido a</dt><dd>Personal clínico de áreas críticas</dd>
+            <dt>Duración</dt><dd>A: 8 h académicas · 6 niveles · B: 1 h 20 min · 5 módulos · C: simulación</dd>
+            <dt>Vigencia</dt><dd>Cada año, con los tres componentes acreditados</dd>
+            <dt>Aprobación</dt><dd>80 % en la evaluación final en A y B + simulación (C)</dd>
+          </dl>
+          <div class="acciones">
+            <a class="btn btn-primario" href="../cursos/sva-acls-basico/">Componente A · ACLS</a>
+            <a class="btn btn-secundario" href="../cursos/sva-pediatrico-obstetrico/">Componente B · Pediátrico y obstétrico</a>
+          </div>
+        </article>
+
+        <article class="tarjeta curso" id="cv-obl-015">
+          <p class="tipo">CV-OBL-015 · Mixta</p>
+          <h3>Hemodiálisis para el médico de primer contacto</h3>
+          <p>Inducción institucional y seguridad del paciente en hemodiálisis para médicos generales y de primer contacto, complementaria al programa de formación del Estándar 9/38.</p>
+          <dl>
+            <dt>Dirigido a</dt><dd>Médicos de primer contacto de la Unidad de Hemodiálisis</dd>
+            <dt>Duración</dt><dd>1 h 20 min en línea · 5 módulos + verificación en sala</dd>
+            <dt>Vigencia</dt><dd>Cada año, con la verificación en sala firmada</dd>
+            <dt>Aprobación</dt><dd>80 % en la evaluación final</dd>
+          </dl>
+          <div class="acciones">
+            <a class="btn btn-primario" href="../cursos/hemodialisis-medico/">Ingresar al curso</a>
+          </div>
+        </article>
+
+        <article class="tarjeta curso" id="cv-obl-016">
+          <p class="tipo">CV-OBL-016 · Mixta</p>
+          <h3>Hemodiálisis para el personal de enfermería</h3>
+          <p>Inducción institucional y seguridad del paciente en hemodiálisis, complementaria a la formación de la NOM-003-SSA3-2010 y del Estándar 10/38.</p>
+          <dl>
+            <dt>Dirigido a</dt><dd>Personal de enfermería de la Unidad de Hemodiálisis</dd>
+            <dt>Duración</dt><dd>1 h 20 min en línea · 5 módulos + verificación en sala</dd>
+            <dt>Vigencia</dt><dd>Cada año, con la verificación en sala firmada</dd>
+            <dt>Aprobación</dt><dd>80 % en la evaluación final</dd>
+          </dl>
+          <div class="acciones">
+            <a class="btn btn-primario" href="../cursos/hemodialisis-enfermeria/">Ingresar al curso</a>
+          </div>
+        </article>
+
+        <article class="tarjeta curso" id="cv-obl-017">
+          <p class="tipo">CV-OBL-017 · Mixta</p>
+          <h3>Atención de urgencias</h3>
+          <p>Capacitación y actualización en atención médica de urgencias conforme a la NOM-027-SSA3-2013, numeral 8.3.</p>
+          <dl>
+            <dt>Dirigido a</dt><dd>Médicos no especialistas del Servicio de Urgencias</dd>
+            <dt>Duración</dt><dd>1 h 15 min en línea · 5 módulos + 3 h presenciales</dd>
+            <dt>Vigencia</dt><dd>Cada año, con el componente presencial aprobado</dd>
+            <dt>Aprobación</dt><dd>80 % en la evaluación final</dd>
+          </dl>
+          <div class="acciones">
+            <a class="btn btn-primario" href="../cursos/atencion-de-urgencias/">Ingresar al curso</a>
+          </div>
+        </article>
+
+        <article class="tarjeta curso" id="cv-obl-018">
+          <p class="tipo">CV-OBL-018 · Mixta</p>
+          <h3>Uso, conservación y mantenimiento del equipo</h3>
+          <p>Uso seguro, conservación y mantenimiento del equipo médico y electromecánico que se opera, conforme a la NOM-016-SSA3-2012, numeral 5.1.13.</p>
+          <dl>
+            <dt>Dirigido a</dt><dd>Personal que opera equipo médico o electromecánico</dd>
+            <dt>Duración</dt><dd>1 h 10 min en línea · 5 módulos + verificación por equipo</dd>
+            <dt>Vigencia</dt><dd>Cada año, por equipo verificado; un equipo nuevo requiere su propia verificación</dd>
+            <dt>Aprobación</dt><dd>80 % en la evaluación final</dd>
+          </dl>
+          <div class="acciones">
+            <a class="btn btn-primario" href="../cursos/uso-y-mantenimiento-de-equipo/">Ingresar al curso</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- ============================================================
              PARA AGREGAR UN CURSO: copie el bloque de abajo (desde <article>
              hasta </article>), quite las marcas de comentario que lo rodean,
              llene los datos y BORRE el recuadro "vacio" que está al final.
@@ -82,9 +385,6 @@
           </div>
         </article>
         ============================================================ -->
-
-      </div>
-
     </div>
   </section>
 </main>
